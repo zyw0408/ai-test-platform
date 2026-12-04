@@ -420,12 +420,15 @@ tail -n 40 "${logPath}"
 exit \$RC
 """)
     } else {
+        // cmd 的 type 不认正斜杠（"results/G01/x.log" 会被当成开关），Windows 下一律换反斜杠
+        def winLog = logPath.replace('/', '\\')
+        def winDir = dir.replace('/', '\\')
         rc = bat(returnStatus: true, script: """
 @echo off
-if not exist "${dir}" mkdir "${dir}"
-${cmd} > "${logPath}" 2>&1
+if not exist "${winDir}" mkdir "${winDir}"
+${cmd} > "${winLog}" 2>&1
 set "RC=%ERRORLEVEL%"
-type "${logPath}"
+if exist "${winLog}" type "${winLog}"
 exit /b %RC%
 """)
     }
