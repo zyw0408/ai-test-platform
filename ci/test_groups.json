@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "note": "流水线分支图的数据源：一个 group = 图上一条分支；cases = 该分支下的叶子节点（每个用例一个节点）。新增测试项只改这个文件 + Jenkinsfile 里对应的一条 booleanParam。",
+  "groups": [
+    {
+      "id": "G01",
+      "name": "对照组 · 3 节点",
+      "type": "compat",
+      "cases": ["control.json", "control.stream", "control.badreq"]
+    },
+    {
+      "id": "G02",
+      "name": "Token 基础 · 7 节点",
+      "type": "compat",
+      "cases": [
+        "tokens.identical",
+        "tokens.ids_present",
+        "tokens.ids_stripped",
+        "tokens.maxtok1",
+        "tokens.maxcompletion_alias",
+        "tokens.truncate_toolcall",
+        "tokens.stop"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "Token 反馈 · 4 节点",
+      "type": "compat",
+      "cases": [
+        "tokens.feedback.short_plain",
+        "tokens.feedback.long_plain",
+        "tokens.feedback.short_tool",
+        "tokens.feedback.long_tool"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "参数与流式 · 3 节点",
+      "type": "compat",
+      "cases": ["conf.seed", "conf.usage_on", "conf.usage_empty_opts"]
+    },
+    {
+      "id": "G05",
+      "name": "工具调用 · 6 节点",
+      "type": "compat",
+      "cases": [
+        "conf.tool_absent",
+        "conf.tool_auto",
+        "conf.tool_required",
+        "conf.tool_nonexistent",
+        "conf.tool_empty_list",
+        "conf.tool_parallel_off"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "工具结果 · 4 节点",
+      "type": "compat",
+      "cases": ["tc.single", "tc.parallel4", "tc.echo_args", "tc.id_history"]
+    },
+    {
+      "id": "G07",
+      "name": "结构化输出 · 2 节点",
+      "type": "compat",
+      "cases": ["conf.rf_json_object", "conf.rf_json_schema"]
+    },
+    {
+      "id": "G08",
+      "name": "消息结构 · 1 节点",
+      "type": "compat",
+      "cases": ["conf.two_system"]
+    },
+    {
+      "id": "G09",
+      "name": "离线自检 · 整组",
+      "type": "self-test",
+      "cases": []
+    },
+    {
+      "id": "G10",
+      "name": "渠道定测 · 整组",
+      "type": "pin",
+      "cases": []
+    },
+    {
+      "id": "G11",
+      "name": "全矩阵 · 整组",
+      "type": "matrix",
+      "cases": []
+    }
+  ]
+}
