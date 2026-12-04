@@ -1,0 +1,38 @@
+{
+  "$comment": [
+    "定渠道测试目标注册表 —— 新增渠道/模型只需在这里追加一条，无需改脚本。",
+    "channel 必填且为纯数字；model 留空则自动取渠道支持的第一个模型。",
+    "cases 留空表示跑全部 30 例；也可写用例 ID 列表。",
+    "凭据永不写在这里，只从环境变量 NEWAPI_ADMIN_ACCESS_TOKEN / NEWAPI_ADMIN_KEY 读取。"
+  ],
+  "defaults": {
+    "base_url": "https://pinducloud.com.cn",
+    "strategy": "full",
+    "min_pass_rate": 90.0,
+    "timeout": 180,
+    "cases": []
+  },
+  "targets": [
+    {
+      "name": "shuyan-k3-pro-391",
+      "channel": 391,
+      "model": "kimi-k3.1-pro",
+      "cases": [],
+      "note": "澜景渠道，kimi-k3.1-pro 官转"
+    },
+    {
+      "name": "smartlai-k3-pro-352",
+      "channel": 352,
+      "model": "kimi-k3.1-pro",
+      "cases": [],
+      "note": "smartlai 官转"
+    },
+    {
+      "name": "deepseek-flash-414",
+      "channel": 414,
+      "model": "deepseek-v4.1-flash",
+      "cases": ["control.json", "control.stream", "tokens.maxtok1", "conf.tool_auto"],
+      "note": "deepseek 轻量模型，用最小用例集"
+    }
+  ]
+}
