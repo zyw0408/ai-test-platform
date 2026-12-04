@@ -296,11 +296,17 @@ def selectedGroups() {
     def all = groups()
     def extra = val(params.GROUPS_EXTRA).split(',').collect { it.trim().toUpperCase() }.findAll { it }
     def allCompat = isTrue(params.ALL_COMPAT)
-    return all.findAll { g ->
+    def sel = all.findAll { g ->
         if (extra.contains(g.id)) { return true }
         if (allCompat && g.type == 'compat') { return true }
         return isTrue(params[g.id])
     }
+    if (!sel) {
+        // 第一次跑（Jenkins 还没解析出新参数）或全没勾时，退到最小的一组，别让链路断在参数上
+        echo 'ℹ️ 未勾选任何分组（或 Jenkins 尚未解析出 G01~G11 参数），默认先跑 G01 对照组 3 个节点。'
+        sel = all.findAll { it.type == 'compat' }.take(1)
+    }
+    return sel
 }
 
 def plannedNodes(List sel) {
