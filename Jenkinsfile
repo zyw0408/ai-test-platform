@@ -100,11 +100,15 @@ pipeline {
             steps {
                 script {
                     def bindings = []
-                    if (keyMode() == 'credential') {
-                        bindings << string(credentialsId: credIdKey(), variable: 'BOUND_KEY')
-                    }
-                    if (patMode() == 'credential') {
-                        bindings << string(credentialsId: credIdPat(), variable: 'BOUND_PAT')
+                    // 离线自测不碰任何凭据：即使 KEY_MODE/PAT_MODE 选了 credential 也不绑定，
+                    // 这样"凭据还没建、只想先验链路"时不会被 Could not find credentials entry 卡住
+                    if (runMode() != 'self-test') {
+                        if (keyMode() == 'credential') {
+                            bindings << string(credentialsId: credIdKey(), variable: 'BOUND_KEY')
+                        }
+                        if (patMode() == 'credential') {
+                            bindings << string(credentialsId: credIdPat(), variable: 'BOUND_PAT')
+                        }
                     }
                     def body = {
                         // 凭据变量只在此闭包内可见：先取到 Groovy 变量，再统一下发成脚本认识的变量名
