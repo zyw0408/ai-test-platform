@@ -445,7 +445,7 @@ def runPinCaseNode(Map g, String cid) {
         cmd += " --out-dir \"${outDir}\""
         if (isTrue(params.DRY_RUN)) { cmd += ' --dry-run' }
         def rc = runCapture(cmd, "${outDir}/pin.log")
-        recordStatus(g.id, cid, rc == 0 ? 'PASS' : 'FAIL')
+        recordStatus(g.id, cid, rc)
     }
 }
 
