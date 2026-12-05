@@ -126,7 +126,8 @@ class Handler(BaseHTTPRequestHandler):
             if q.get("t", [""])[0] == self.token:
                 self.send_response(302)
                 self.send_header("Set-Cookie", f"map_token={self.token}; Path=/; HttpOnly; SameSite=Lax")
-                self.send_header("Location", "/")
+                # 相对跳转：挂在反代子目录（如 /ai-test/）时也能回到本页
+                self.send_header("Location", "./")
                 self.end_headers()
                 return
             return self._send(401, "需要访问口令：在本页地址后加 ?t=<口令> 打开一次即可".encode(), "text/plain; charset=utf-8")
