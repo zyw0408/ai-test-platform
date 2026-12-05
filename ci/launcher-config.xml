@@ -1,32 +1,36 @@
 <?xml version='1.1' encoding='UTF-8'?>
 <flow-definition plugin="workflow-job">
-  <description>应用式入口：选站点 / 渠道 / 模型 / 测试分支，一键派发到 ai-test-platform</description>
+  <description>应用式测试入口：选站点 / 渠道 / 模型 / 测试分支，一键派发到 ai-test-platform 执行</description>
+  <displayName>AI 接入测试 · 快速入口</displayName>
   <keepDependencies>false</keepDependencies>
   <properties>
     <hudson.model.ParametersDefinitionProperty>
       <parameterDefinitions>
-        <hudson.model.ChoiceParameterDefinition>
+        <org.biouno.unochoice.ChoiceParameter plugin="uno-choice@2.8.11">
           <name>SITE</name>
-          <choices class="java.util.Arrays$ArrayList">
-            <a class="string-array">
-              <string>cn</string>
-              <string>global</string>
-              <string>video</string>
-            </a>
-          </choices>
-          <description>站点：cn=国内 pinducloud.com.cn / global=国外 pinducloud.cc / video=视频站</description>
-        </hudson.model.ChoiceParameterDefinition>
+          <description>测试站点（换站点后，下面的模型下拉会自动刷新）</description>
+          <script class="org.biouno.unochoice.model.GroovyScript">
+            <script>return ['cn': '国内站 · pinducloud.com.cn', 'global': '国外站 · pinducloud.cc', 'video': '视频站 · video.pinducloud.com.cn']</script>
+            <fallbackScript>return ['cn']</fallbackScript>
+          </script>
+          <choiceType>PT_SINGLE_SELECT</choiceType>
+          <filterable>false</filterable>
+          <filterLength>1</filterLength>
+          <selectedValue></selectedValue>
+          <visibleItemCount>1</visibleItemCount>
+          <referencedParameters></referencedParameters>
+        </org.biouno.unochoice.ChoiceParameter>
         <hudson.model.StringParameterDefinition>
           <name>CHANNELS</name>
           <defaultValue>391</defaultValue>
           <trim>true</trim>
-          <description>渠道号（逗号分隔可多个，如 391,352）</description>
+          <description>渠道号（多个用英文逗号分隔，例如 391,352）</description>
         </hudson.model.StringParameterDefinition>
         <org.biouno.unochoice.ChoiceParameter plugin="uno-choice@2.8.11">
           <name>MODELS</name>
-          <description>模型（随站点自动切换下拉内容）</description>
+          <description>模型（随站点自动切换。留空则由脚本按渠道元数据取首个模型）</description>
           <script class="org.biouno.unochoice.model.GroovyScript">
-            <script>def m = [cn: ['kimi-k3.1-pro', 'deepseek-v4.1-flash', 'kimi-k3'], global: ['kimi-k3.1-pro', 'deepseek-v4.1-flash'], video: ['seedance-1.0-pro', 'seedance-1.0-lite']]; return m[SITE] ?: ['kimi-k3.1-pro']</script>
+            <script>def m = [cn: ['kimi-k3.1-pro': 'kimi-k3.1-pro · Kimi K3.1 Pro', 'deepseek-v4.1-flash': 'deepseek-v4.1-flash · DeepSeek V4.1 Flash', 'kimi-k3': 'kimi-k3 · Kimi K3'], global: ['kimi-k3.1-pro': 'kimi-k3.1-pro · Kimi K3.1 Pro', 'deepseek-v4.1-flash': 'deepseek-v4.1-flash · DeepSeek V4.1 Flash'], video: ['seedance-1.0-pro': 'seedance-1.0-pro · 视频生成 Pro', 'seedance-1.0-lite': 'seedance-1.0-lite · 视频生成 Lite']]; return m[SITE] ?: [:]</script>
             <fallbackScript>return ['kimi-k3.1-pro']</fallbackScript>
           </script>
           <choiceType>PT_SINGLE_SELECT</choiceType>
@@ -38,10 +42,10 @@
         </org.biouno.unochoice.ChoiceParameter>
         <org.biouno.unochoice.ChoiceParameter plugin="uno-choice@2.8.11">
           <name>GROUPS</name>
-          <description>测试分支（可多选）：每个分支再展开成若干测试节点</description>
+          <description>测试分支（可多选）：每个分支会再展开成若干测试节点</description>
           <script class="org.biouno.unochoice.model.GroovyScript">
-            <script>return ['G01 对照组', 'G02 Token 基础', 'G03 Token 反馈', 'G04 参数与流式', 'G05 工具调用', 'G06 工具结果', 'G07 结构化输出', 'G08 消息结构', 'G09 离线自检', 'G10 渠道定测', 'G11 全矩阵']</script>
-            <fallbackScript>return ['G01 对照组']</fallbackScript>
+            <script>return ['G01': 'G01 对照组（3 例：基础应答 / 流式 / 错误请求）', 'G02': 'G02 Token 基础（7 例：用量一致性、ID 回显、上限）', 'G03': 'G03 Token 反馈（4 例：finish_reason 文案）', 'G04': 'G04 参数与流式（3 例：seed / usage 开关）', 'G05': 'G05 工具调用（6 例：tool 选项组合）', 'G06': 'G06 工具结果（4 例：单调用 / 并行 / 回传）', 'G07': 'G07 结构化输出（2 例：JSON 对象 / schema）', 'G08': 'G08 消息结构（1 例：双 system）', 'G09': 'G09 离线自检（矩阵套件自检，不联网）', 'G10': 'G10 渠道定测（按渠道号钉 Key，可拆成每用例一节点）', 'G11': 'G11 全矩阵（多渠道多模型压测）']</script>
+            <fallbackScript>return ['G01']</fallbackScript>
           </script>
           <choiceType>PT_MULTI_SELECT</choiceType>
           <filterable>false</filterable>
@@ -53,12 +57,12 @@
         <hudson.model.BooleanParameterDefinition>
           <name>PIN_SPLIT_CASES</name>
           <defaultValue>true</defaultValue>
-          <description>渠道分支按用例拆成独立节点（每个用例一个节点）</description>
+          <description>渠道分支按用例拆分：每个用例一个节点（关闭则整个渠道分支只跑一个节点）</description>
         </hudson.model.BooleanParameterDefinition>
         <hudson.model.BooleanParameterDefinition>
           <name>DRY_RUN</name>
           <defaultValue>true</defaultValue>
-          <description>只校验参数、不发真实请求</description>
+          <description>演练模式：只校验参数与用例，不发真实请求（取消勾选才会真正打模型）</description>
         </hudson.model.BooleanParameterDefinition>
       </parameterDefinitions>
     </hudson.model.ParametersDefinitionProperty>
@@ -81,9 +85,9 @@
             booleanParam(name: 'PARALLEL_CASES', value: true)
           ]
           ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11'].each { g -&gt;
-            list.add(booleanParam(name: g, value: gs.any { it.startsWith(g) }))
+            list.add(booleanParam(name: g, value: gs.any { it.trim().startsWith(g) }))
           }
-          echo "站点=${params.SITE} 渠道=${params.CHANNELS} 模型=${params.MODELS} 分支=${gs.join(', ')}"
+          echo "站点=${params.SITE} 渠道=${params.CHANNELS} 模型=${params.MODELS} 分支=${gs.join(' / ')}"
           build job: 'ai-test-platform', parameters: list, wait: true, propagate: true
         }
       }
