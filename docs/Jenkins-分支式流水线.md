@@ -108,3 +108,20 @@ results/
 - 门禁与预览通过 `nodesOf(g)` 统一口径统计，拆分后的每个节点都计入通过率。
 
 对比：`G01~G08` 的节点打的是站点网关 + 注入 SK，**不绑定渠道**（测协议兼容性）；要"选渠道测兼容例"，用 `G10 + PIN_SPLIT_CASES`。
+
+## 应用式入口：ai-test-platform-launch
+
+Jenkins 上新增入口 Job **`ai-test-platform-launch`**（配置源：`ci/launcher-config.xml`），用 Active Choices（uno-choice 2.8.11）做成下拉式表单：
+
+| 参数 | 控件 | 说明 |
+| :--- | :--- | :--- |
+| SITE | 下拉 | cn / global / video |
+| CHANNELS | 输入框 | 渠道号，逗号分隔可多个 |
+| MODELS | 级联下拉 | 换站点自动切换候选模型（脚本里的 map，改 XML 即可） |
+| GROUPS | 多选 | 11 个测试分支，选几个跑几个 |
+| PIN_SPLIT_CASES | 开关 | 渠道分支按用例拆成独立节点 |
+| DRY_RUN | 开关 | 默认开，只校验不发请求 |
+
+点 Build 后自动派发到 `ai-test-platform`，`build job: ..., wait: true`，下游结果即本 Job 结果。
+
+注意：Active Choices 多选参数在 HTTP 提交时是**逗号拼接的单个值**（`GROUPS=G01 对照组,G10 渠道定测`），不要用重复同名参数，否则 500。入口脚本已兼容 List/String 两种形态。
