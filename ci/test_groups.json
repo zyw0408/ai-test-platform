@@ -88,6 +88,12 @@
       "name": "全矩阵 · 整组",
       "type": "matrix",
       "cases": []
+    },
+    {
+      "id": "G12",
+      "name": "缓存写入 · 整组",
+      "type": "cache",
+      "cases": []
     }
   ]
 }

@@ -132,7 +132,8 @@ const GROUPS = [
   {id:'G08', name:'消息结构',    cases:['conf.two_system'], color:'#65a30d'},
   {id:'G09', name:'离线自检',    cases:[], color:'#64748b'},
   {id:'G10', name:'渠道定测',    cases:[], color:'#b45309'},
-  {id:'G11', name:'全矩阵',      cases:[], color:'#475569'}
+  {id:'G11', name:'全矩阵',      cases:[], color:'#475569'},
+  {id:'G12', name:'缓存写入',    cases:[], color:'#0e7490'}
 ];
 const MODELS = {
   cn:     ['kimi-k3.1-pro','deepseek-v4.1-flash','kimi-k3'],
@@ -228,7 +229,7 @@ function openDrawer(gid){
   if(!list.length && g.id==='G10') list = pinPreview();
   if(!list.length && rows.length) list = rows.map(r=>r.node);
   if(!list.length){
-    ul.innerHTML = `<div class="empty">${g.id==='G09'?'这是整组任务：跑 matrix_tier_runner.py --self-test，不拆用例。':g.id==='G11'?'这是整组任务：按渠道 × 模型矩阵跑。':'先在上面勾选要覆盖的分组，这里会列出渠道定测要跑的用例。'}</div>`;
+    ul.innerHTML = `<div class="empty">${g.id==='G09'?'这是整组任务：跑 matrix_tier_runner.py --self-test，不拆用例。':g.id==='G11'?'这是整组任务：按渠道 × 模型矩阵跑。':g.id==='G12'?'这是整组任务：按渠道跑缓存写入档位/字段验证，耗时较长。':'先在上面勾选要覆盖的分组，这里会列出渠道定测要跑的用例。'}</div>`;
   } else {
     list.forEach(c=>{
       const r = rows.find(x=>x.node===c);

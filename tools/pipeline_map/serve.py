@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ENV_FILE = ROOT / ".secrets" / "jenkins.env"
 JOB = "ai-test-platform-launch"   # 入口 Job：收参数、转派下游
 RUN_JOB = "ai-test-platform"      # 真正的流水线 Job：产出 results/** 工件
-GROUPS = ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11"]
+GROUPS = ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11", "G12"]
 
 
 def load_creds(env_file: Path | None = None) -> tuple[str, str, str]:

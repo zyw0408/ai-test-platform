@@ -80,6 +80,8 @@ pipeline {
                 description: '渠道模型名匹配模式（仅 G10 定渠道用）；写法有偏差时用 normalized / fuzzy')
         choice(name: 'STRATEGY', choices: ['compat', 'smoke', 'full'],
                 description: 'smoke=L0预检+L1探活 | compat=兼容回归 | full=含L3日志闭环（G10/G11 用）')
+        choice(name: 'CACHE_ONLY', choices: ['mode', 'all', 'field', 'upgrade'],
+                description: 'G12 缓存写入的范围：mode=档位区分 | field=字段 | upgrade=升级 | all=全跑（耗时最长）')
 
         // ---- ⑤ 凭据占位 --------------------------------------------------------
         choice(name: 'KEY_MODE', choices: ['credential', 'file', 'none'],
@@ -284,7 +286,8 @@ def groups() {
          cases: ['conf.two_system']],
         [id: 'G09', name: '离线自检 · 整组', type: 'self-test', cases: []],
         [id: 'G10', name: '渠道定测 · 整组', type: 'pin', cases: []],
-        [id: 'G11', name: '全矩阵 · 整组', type: 'matrix', cases: []]
+        [id: 'G11', name: '全矩阵 · 整组', type: 'matrix', cases: []],
+        [id: 'G12', name: '缓存写入 · 整组', type: 'cache', cases: []]
     ]
 }
 
@@ -412,6 +415,18 @@ def runGroupNode(Map g) {
         cmd += " --timeout ${timeoutSec()}"
         cmd += " --min-pass-rate ${minPassRate()}"
         cmd += " --out-dir \"${outDir}\" --fail-on-error"
+    } else if (g.type == 'cache') {
+        if (!val(params.CHANNELS)) {
+            echo "⏭️ ${g.id} 跳过：G12 缓存写入需要 CHANNELS（渠道号）"
+            recordStatusRaw(g.id, g.type, 'SKIP', 0)
+            return
+        }
+        def chans = val(params.CHANNELS).split(',').collect { it.trim() }.findAll { it }.join(' ')
+        cmd = "\"${pyExe()}\" scripts/pindu_cache_write_test.py --channels ${chans}"
+        cmd += " --only ${val(params.CACHE_ONLY) ?: 'mode'}"
+        cmd += " --gateway \"${resolveBaseUrl()}\""
+        if (val(params.MODELS)) { cmd += " --model \"${val(params.MODELS)}\"" }
+        if (isTrue(params.DRY_RUN)) { cmd += ' --self-test' } else { cmd += ' --workers 8' }
     } else {
         echo "⏭️ 未知节点类型 ${g.type}，跳过 ${g.id}"
         recordStatusRaw(g.id, g.type, 'SKIP', 0)
