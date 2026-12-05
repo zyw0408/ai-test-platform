@@ -13,7 +13,9 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import re
+import socket
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -100,14 +102,26 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):  # noqa: N802
-        path = urllib.parse.urlparse(self.path).path
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        q = urllib.parse.parse_qs(parsed.query)
+
+        # 访问口令：带 ?t=<token> 打开一次，之后靠 cookie 通行
+        if self.token and not self._authed():
+            if q.get("t", [""])[0] == self.token:
+                self.send_response(302)
+                self.send_header("Set-Cookie", f"map_token={self.token}; Path=/; HttpOnly; SameSite=Lax")
+                self.send_header("Location", "/")
+                self.end_headers()
+                return
+            return self._send(401, "需要访问口令：在本页地址后加 ?t=<口令> 打开一次即可".encode(), "text/plain; charset=utf-8")
+
         if path in ("/", "/index.html"):
             html = (Path(__file__).parent / "index.html").read_bytes()
             return self._send(200, html, "text/html; charset=utf-8")
         if path == "/api/health":
             return self._send(200, json.dumps({"ok": True, "job": JOB}).encode())
         if path == "/api/status":
-            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             job = q.get("job", [JOB])[0]
             build = q.get("build", [""])[0]
             if build:
@@ -118,8 +132,20 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(code if code == 200 else 502, body)
         return self._send(404, b'{"error":"not found"}')
 
+    def _authed(self) -> bool:
+        if self.headers.get("X-Map-Token") == self.token:
+            return True
+        cookie = self.headers.get("Cookie", "")
+        for part in cookie.split(";"):
+            k, _, v = part.strip().partition("=")
+            if k == "map_token" and v == self.token:
+                return True
+        return False
+
     def do_POST(self):  # noqa: N802
         path = urllib.parse.urlparse(self.path).path
+        if self.token and not self._authed():
+            return self._send(401, b'{"error":"unauthorized"}')
         if path != "/api/build":
             return self._send(404, b'{"error":"not found"}')
         try:
@@ -144,15 +170,34 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200 if code in (200, 201, 302) else 502, json.dumps(result).encode())
 
 
+def lan_ips() -> list[str]:
+    ips = []
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ip = info[4][0]
+            if not ip.startswith("127.") and ip not in ips:
+                ips.append(ip)
+    except Exception:  # noqa: BLE001
+        pass
+    return ips
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="测试分支流水线本地图谱应用")
+    ap = argparse.ArgumentParser(description="测试分支流水线 · 独立服务页")
     ap.add_argument("--port", type=int, default=8770)
-    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--token", default=os.environ.get("MAP_TOKEN", ""), help="访问口令；留空表示不校验")
     args = ap.parse_args()
 
     Handler.jenkins = Jenkins()
+    Handler.token = args.token
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"图谱应用已启动：http://{args.host}:{args.port}/  （目标 Job：{JOB}）")
+    print(f"服务已启动：http://127.0.0.1:{args.port}/  （目标 Job：{JOB}）")
+    for ip in lan_ips():
+        suffix = f"?t={args.token}" if args.token else ""
+        print(f"  局域网访问：http://{ip}:{args.port}/{suffix}")
+    if not args.token:
+        print("  ⚠ 未设访问口令（--token 或环境变量 MAP_TOKEN），同网段任何人都能触发构建")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
@@ -161,3 +206,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

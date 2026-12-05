@@ -254,7 +254,7 @@ function modelOptions(){
 
 async function probe(){
   try{
-    const r = await fetch('/api/health', {cache:'no-store'});
+    const r = await fetch('api/health', {cache:'no-store'});
     api.alive = r.ok;
   }catch(e){ api.alive = false; }
   const run = document.getElementById('run');
@@ -282,7 +282,7 @@ document.getElementById('run').onclick = async ()=>{
   };
   logLine(`<b>派发</b> ${body.groups.join(' + ')} · ${body.site} · 渠道 ${body.channel||'—'} · ${body.model||'自动'} · ${body.dryRun?'演练':'真实请求'}`);
   try{
-    const r = await fetch('/api/build', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const r = await fetch('api/build', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
     const d = await r.json();
     if(r.ok){ logLine(`<span class="ok">已入队</span> ${d.location.split('/').slice(-2).join('/')} · 稍候查看流水线图`); setTimeout(poll, 6000); }
     else { logLine(`<span class="bad">失败 ${d.status}</span> ${(d.location||'').slice(0,200)}`); }
@@ -292,7 +292,7 @@ document.getElementById('run').onclick = async ()=>{
 
 async function poll(){
   try{
-    const r = await fetch('/api/status');
+    const r = await fetch('api/status');
     const d = await r.json();
     const b = d.lastBuild || {};
     if(b.number && b.number !== state.lastLogged){ state.lastLogged = b.number; logLine(`构建 <b>#${b.number}</b> ${b.building?'进行中':(b.result||'—')}`); }
@@ -305,6 +305,7 @@ setInterval(()=>{ if(api.alive) poll(); }, 20000);
 </script>
 </body>
 </html>
+
 
 
 
