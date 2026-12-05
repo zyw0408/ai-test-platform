@@ -24,7 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ENV_FILE = ROOT / ".secrets" / "jenkins.env"
-JOB = "ai-test-platform-launch"
+JOB = "ai-test-platform-launch"   # 入口 Job：收参数、转派下游
+RUN_JOB = "ai-test-platform"      # 真正的流水线 Job：产出 results/** 工件
 GROUPS = ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11"]
 
 
@@ -102,6 +103,52 @@ class Jenkins:
         except Exception as e:  # noqa: BLE001
             return 599, str(e)
 
+    def last_run(self) -> dict:
+        """下游 Job 最近一次构建 + 每个节点的结果，供页面卡片显示。
+
+        结果优先解析 results/summary.md（门禁阶段写的 Markdown 表），
+        构建还没跑完时退回 artifacts 列表，此时节点状态未知（"—"）。
+        """
+        code, body = self.call(
+            f"/job/{RUN_JOB}/lastBuild/api/json?tree=number,result,building,timestamp,duration,url"
+        )
+        if code != 200:
+            return {"number": 0, "result": "", "building": False, "rows": [], "error": code}
+        try:
+            info = json.loads(body)
+        except Exception:  # noqa: BLE001
+            return {"number": 0, "result": "", "building": False, "rows": [], "error": "bad json"}
+
+        number = info.get("number") or 0
+        rows: list[dict[str, str]] = []
+        if number:
+            code2, body2 = self.call(f"/job/{RUN_JOB}/{number}/artifact/results/summary.md")
+            if code2 == 200:
+                for line in body2.decode("utf-8", "ignore").splitlines():
+                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                    if len(cells) >= 3 and re.fullmatch(r"G\d{2}", cells[0]):
+                        rows.append({"gid": cells[0], "node": cells[1].strip("`"), "status": cells[2].upper()})
+            if not rows:  # 构建进行中或老构建没有 summary.md
+                code3, body3 = self.call(f"/job/{RUN_JOB}/{number}/api/json?tree=artifacts[relativePath]")
+                if code3 == 200:
+                    try:
+                        arts = json.loads(body3).get("artifacts", [])
+                    except Exception:  # noqa: BLE001
+                        arts = []
+                    for a in arts:
+                        m = re.match(r"results/status/(G\d{2})__(.+)\.txt$", a.get("relativePath", ""))
+                        if m:
+                            rows.append({"gid": m.group(1), "node": m.group(2), "status": "—"})
+        return {
+            "number": number,
+            "result": info.get("result") or ("BUILDING" if info.get("building") else ""),
+            "building": bool(info.get("building")),
+            "timestamp": info.get("timestamp"),
+            "duration": info.get("duration"),
+            "url": info.get("url", ""),
+            "rows": rows,
+        }
+
 
 class Handler(BaseHTTPRequestHandler):
     jenkins: Jenkins | None = None
@@ -146,6 +193,8 @@ class Handler(BaseHTTPRequestHandler):
                 target = f"/job/{job}/api/json?tree=lastBuild[number,result,building,duration]"
             code, body = self.jenkins.call(target)
             return self._send(code if code == 200 else 502, body)
+        if path == "/api/last":
+            return self._send(200, json.dumps(self.jenkins.last_run()).encode())
         return self._send(404, b'{"error":"not found"}')
 
     def _authed(self) -> bool:
