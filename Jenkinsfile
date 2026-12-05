@@ -52,6 +52,8 @@ pipeline {
                 description: '渠道定测 · 整组（pin_channel_suite，需 CHANNELS + PAT + SK）')
         booleanParam(name: 'G11', defaultValue: false,
                 description: '全矩阵 · 整组（matrix_tier_runner 多渠道多模型，需 CHANNELS + SK）')
+        booleanParam(name: 'PIN_SPLIT_CASES', defaultValue: false,
+                description: 'G10 按用例拆分：每个用例一个节点（用例集与 G01~G08 的勾选一致）；关=整组一个节点')
 
         // ---- ② 选择与展开方式 --------------------------------------------------
         booleanParam(name: 'ALL_COMPAT', defaultValue: false,
@@ -368,6 +370,19 @@ def runGroupNode(Map g) {
             recordStatusRaw(g.id, g.type, 'SKIP', 0)
             return
         }
+        // 按用例拆分：每个用例一个节点，用例集与勾选的兼容组一致
+        if (isTrue(params.PIN_SPLIT_CASES)) {
+            def cases = pinCases()
+            echo "🔀 ${g.id} 按用例拆分：渠道 ${val(params.CHANNELS)} × ${cases.size()} 个用例 = ${cases.size()} 个节点"
+            if (parallelCases()) {
+                def branches = [:]
+                cases.each { cid -> branches[cid] = { runPinCaseNode(g, cid) } }
+                parallel branches
+            } else {
+                cases.each { cid -> runPinCaseNode(g, cid) }
+            }
+            return
+        }
         cmd = "\"${pyExe()}\" pin_channel_suite.py -c \"${val(params.CHANNELS)}\""
         if (val(params.MODELS)) { cmd += " -m \"${val(params.MODELS)}\"" }
         cmd += " --strategy ${strategy()}"
@@ -403,6 +418,35 @@ def runGroupNode(Map g) {
 def groupTimeoutSec(Map g) {
     int n = (g.type == 'compat') ? Math.max(1, g.cases.size()) : 1
     return timeoutSec() * n + 120
+}
+
+// G10 按用例拆分时的用例集：取自已勾选的兼容组；一个都没勾则取第一组
+def pinCases() {
+    def sel = selectedGroups().findAll { it.type == 'compat' }
+    if (sel.isEmpty()) { sel = [groups().find { it.type == 'compat' }] }
+    def out = []
+    sel.each { s -> s.cases.each { cid -> if (!out.contains(cid)) { out.add(cid) } } }
+    return out
+}
+
+// 单用例 × 单渠道：L0 预检 + L1 探活 + L2 该用例（跳过 L3 日志闭环，省时间）
+def runPinCaseNode(Map g, String cid) {
+    stage(cid) {
+        def outDir = "results/${g.id}/${cid.replace('-', '_').replace('.', '_')}"
+        echo "${g.id} / ${cid} · 渠道=${val(params.CHANNELS)} 模型=${modelName()}"
+        String cmd = "\"${pyExe()}\" pin_channel_suite.py -c \"${val(params.CHANNELS)}\""
+        if (val(params.MODELS)) { cmd += " -m \"${val(params.MODELS)}\"" }
+        cmd += " --cases ${cid}"
+        cmd += " --strategy compat"
+        cmd += " --base-url \"${resolveBaseUrl()}\""
+        cmd += " --min-pass-rate ${minPassRate()}"
+        cmd += " --timeout ${timeoutSec()}"
+        cmd += " --model-match ${val(params.MODEL_MATCH) ?: 'exact'}"
+        cmd += " --out-dir \"${outDir}\""
+        if (isTrue(params.DRY_RUN)) { cmd += ' --dry-run' }
+        def rc = runCapture(cmd, "${outDir}/pin.log")
+        recordStatus(g.id, cid, rc == 0 ? 'PASS' : 'FAIL')
+    }
 }
 
 // 执行并把输出落到独立日志；返回退出码（失败不抛出，交给 2-Gate 统一判定）
