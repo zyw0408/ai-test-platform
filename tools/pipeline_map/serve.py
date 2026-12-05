@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""测试分支流水线 · 本地图谱应用
+"""测试分支流水线 · 独立服务页
 
-一条命令起一个本地网页：
-    python tools/pipeline_map/serve.py --port 8770
+起服务：
+    python tools/pipeline_map/serve.py --port 8770 --token <口令>
 
-网页负责"选站点 / 选模型 / 点分支"，服务端负责把选择翻译成 Jenkins 参数并发起构建。
-凭据只从 .secrets/jenkins.env 读，不出现在网页、不写进日志。
+页面负责"选站点 / 选模型 / 点分支 / 点执行"，服务端把选择翻成 Jenkins 参数并发起构建。
+凭据只从 .secrets/jenkins.env 读，不出现在网页、不写日志、不进命令行。
+默认监听 0.0.0.0，局域网可用；接口为相对路径，可直接挂在反代子目录（如 /ai-test/）下。
 """
 from __future__ import annotations
 
