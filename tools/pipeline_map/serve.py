@@ -28,10 +28,24 @@ JOB = "ai-test-platform-launch"
 GROUPS = ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10", "G11"]
 
 
-def load_creds() -> tuple[str, str, str]:
-    if not ENV_FILE.exists():
-        raise SystemExit(f"缺少凭据文件：{ENV_FILE}")
-    text = ENV_FILE.read_text(encoding="utf-8", errors="ignore")
+def load_creds(env_file: Path | None = None) -> tuple[str, str, str]:
+    """优先取环境变量，其次读 env 文件；两者都不全就退出。
+
+    env 文件格式随意，只要能匹配到 JENKINS_URL / JENKINS_USER / JENKINS_API_TOKEN 三行。
+    """
+    url = os.environ.get("JENKINS_URL", "").strip()
+    user = os.environ.get("JENKINS_USER", "").strip()
+    token = os.environ.get("JENKINS_API_TOKEN", "").strip()
+    if url and user and token:
+        return url.rstrip("/"), user, token
+
+    path = env_file or ENV_FILE
+    if not path.exists():
+        raise SystemExit(
+            f"缺少凭据：既没有环境变量 JENKINS_URL/JENKINS_USER/JENKINS_API_TOKEN，"
+            f"也找不到 env 文件 {path}（可用 --env-file 指定）"
+        )
+    text = path.read_text(encoding="utf-8", errors="ignore")
 
     def grab(key: str) -> str:
         m = re.search(rf"{key}\s*=\s*\"?([^\"\r\n]+)", text)
@@ -39,13 +53,13 @@ def load_creds() -> tuple[str, str, str]:
 
     url, user, token = grab("JENKINS_URL"), grab("JENKINS_USER"), grab("JENKINS_API_TOKEN")
     if not (url and user and token):
-        raise SystemExit("jenkins.env 缺少 JENKINS_URL / JENKINS_USER / JENKINS_API_TOKEN")
+        raise SystemExit(f"{path} 缺少 JENKINS_URL / JENKINS_USER / JENKINS_API_TOKEN")
     return url.rstrip("/"), user, token
 
 
 class Jenkins:
-    def __init__(self) -> None:
-        self.base, user, token = load_creds()
+    def __init__(self, env_file: Path | None = None) -> None:
+        self.base, user, token = load_creds(env_file)
         raw = base64.b64encode(f"{user}:{token}".encode()).decode()
         self.auth = f"Basic {raw}"
 
@@ -188,9 +202,10 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8770)
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--token", default=os.environ.get("MAP_TOKEN", ""), help="访问口令；留空表示不校验")
+    ap.add_argument("--env-file", default="", help="凭据文件路径；留空则用仓库内 .secrets/jenkins.env")
     args = ap.parse_args()
 
-    Handler.jenkins = Jenkins()
+    Handler.jenkins = Jenkins(Path(args.env_file) if args.env_file else None)
     Handler.token = args.token
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"服务已启动：http://127.0.0.1:{args.port}/  （目标 Job：{JOB}）")
