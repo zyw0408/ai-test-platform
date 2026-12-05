@@ -187,11 +187,7 @@ pipeline {
                     def sel = selectedGroups()
                     def rows = []
                     sel.each { g ->
-                        if (g.type == 'compat') {
-                            g.cases.each { cid -> rows << [g.id, cid, readNodeStatus(g.id, cid)] }
-                        } else {
-                            rows << [g.id, g.type, readNodeStatus(g.id, g.type)]
-                        }
+                        nodesOf(g).each { n -> rows << [g.id, n, readNodeStatus(g.id, n)] }
                     }
                     def counted = rows.findAll { it[2] != 'SKIP' }
                     def pass = counted.count { it[2] == 'PASS' }
@@ -421,6 +417,13 @@ def groupTimeoutSec(Map g) {
 }
 
 // G10 按用例拆分时的用例集：取自已勾选的兼容组；一个都没勾则取第一组
+// 一个分组实际展开的节点名列表（门禁与预览共用同一口径）
+def nodesOf(Map g) {
+    if (g.type == 'compat') { return g.cases }
+    if (g.type == 'pin' && isTrue(params.PIN_SPLIT_CASES)) { return pinCases() }
+    return [g.type]
+}
+
 def pinCases() {
     def sel = selectedGroups().findAll { it.type == 'compat' }
     if (sel.isEmpty()) { sel = [groups().find { it.type == 'compat' }] }
