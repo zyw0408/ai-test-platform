@@ -316,6 +316,17 @@ def plannedNodes(List sel) {
     return out
 }
 
+// 一组分支并行跑，但同时最多 4 个：小内存机器上 30 个进程齐开会把机器打满
+def runBranches(Map branches) {
+    def cap = 4
+    def items = branches.entrySet().toList()
+    for (int i = 0; i < items.size(); i += cap) {
+        def chunk = [:]
+        items.subList(i, Math.min(i + cap, items.size())).each { e -> chunk[e.key] = e.value }
+        parallel chunk
+    }
+}
+
 // 一个分组 = 一条分支；分支里每个用例 = 一个节点
 def runGroup(Map g) {
     stage(g.name) {
@@ -327,7 +338,7 @@ def runGroup(Map g) {
                         def c = cid
                         branches[c] = { runCompatNode(g, c) }
                     }
-                    parallel branches
+                    runBranches(branches)
                 } else {
                     g.cases.each { cid -> runCompatNode(g, cid) }
                 }
@@ -373,7 +384,7 @@ def runGroupNode(Map g) {
             if (parallelCases()) {
                 def branches = [:]
                 cases.each { cid -> branches[cid] = { runPinCaseNode(g, cid) } }
-                parallel branches
+                runBranches(branches)
             } else {
                 cases.each { cid -> runPinCaseNode(g, cid) }
             }
