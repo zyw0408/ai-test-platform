@@ -220,15 +220,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, b'{"error":"bad json"}')
 
         groups = [g for g in payload.get("groups", []) if g in GROUPS]
+        # 入口 Job 的分组参数是 Active Choices 多选（GROUPS），取值为逗号拼接的 id，
+        # 由入口 Job 再拆成 G01..G11 的布尔值转派给下游流水线。
         params: list[tuple[str, str]] = [
             ("SITE", str(payload.get("site", "cn"))),
             ("CHANNELS", str(payload.get("channel", ""))),
             ("MODELS", str(payload.get("model", ""))),
+            ("GROUPS", ",".join(groups) if groups else "G01"),
             ("PIN_SPLIT_CASES", "true" if payload.get("pinSplit", True) else "false"),
             ("DRY_RUN", "true" if payload.get("dryRun", True) else "false"),
         ]
-        for g in GROUPS:
-            params.append((g, "true" if g in groups else "false"))
 
         code, extra = self.jenkins.trigger(params)
         result = {"status": code, "location": extra, "params": dict(params)}

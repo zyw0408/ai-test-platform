@@ -203,6 +203,13 @@ function paintStatus(){
   });
 }
 
+/* 渠道定测会覆盖的用例：已勾选分组里的用例并集 */
+function pinPreview(){
+  const out = [];
+  GROUPS.filter(g=>g.cases.length && state.picked.has(g.id)).forEach(g=>g.cases.forEach(c=>{ if(out.indexOf(c)<0) out.push(c); }));
+  return out;
+}
+
 /* ── 抽屉：点进去看测试内容 ── */
 function openDrawer(gid){
   const g = GROUPS.find(x=>x.id===gid); if(!g) return;
@@ -217,9 +224,11 @@ function openDrawer(gid){
     (state.last && state.last.url ? `<br><a href="${state.last.url}" target="_blank" rel="noreferrer">打开 Jenkins 构建 →</a>` : '');
 
   const ul = $('dcases'); ul.innerHTML = '';
-  const list = g.cases.length ? g.cases : (rows.length ? rows.map(r=>r.node) : []);
+  let list = g.cases.slice();
+  if(!list.length && g.id==='G10') list = pinPreview();
+  if(!list.length && rows.length) list = rows.map(r=>r.node);
   if(!list.length){
-    ul.innerHTML = `<div class="empty">${g.id==='G09'?'这是整组任务：跑 matrix_tier_runner.py --self-test，不拆用例。':g.id==='G10'?`这是整组任务：按渠道号跑一轮；勾「渠道拆用例」后才会按 ${state.picked.size? Math.max(1,[...state.picked].length) : 1} 组用例各拆一个节点。`:'这是整组任务：按渠道 × 模型矩阵跑。'}</div>`;
+    ul.innerHTML = `<div class="empty">${g.id==='G09'?'这是整组任务：跑 matrix_tier_runner.py --self-test，不拆用例。':g.id==='G11'?'这是整组任务：按渠道 × 模型矩阵跑。':'先在上面勾选要覆盖的分组，这里会列出渠道定测要跑的用例。'}</div>`;
   } else {
     list.forEach(c=>{
       const r = rows.find(x=>x.node===c);
@@ -232,8 +241,7 @@ function openDrawer(gid){
   $('drawer').classList.add('open');
 }
 
-function closeDrawer(){ state.open = null; $('drawer').classList.remove('open'); }
-$('dclose').onclick = closeDrawer;
+function closeDrawer(){ state.open = null; $('drawer').classList.remove('open'); }$('dclose').onclick = closeDrawer;
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
 
 $('dtoggle').onclick = ()=>{
