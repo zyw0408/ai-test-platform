@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>测试分支流水线 · 图谱</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%232f6feb'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2129; --muted:#6b7280;
+    --line:#dfe3e8; --accent:#2f6feb; --ok:#1f9d55; --bad:#e5484d; --warn:#d97706;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+
+  header{display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{font-size:15px;margin:0 8px 0 0;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+  .field{display:flex;align-items:center;gap:6px}
+  .field label{color:var(--muted);font-size:12px;white-space:nowrap}
+  select,input[type=text]{height:30px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:13px;color:var(--ink)}
+  input[type=text]{width:110px}
+  .switch{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;padding:4px 8px;border-radius:6px;white-space:nowrap}
+  .switch:hover{background:#eef1f5}
+  .switch input{accent-color:var(--accent)}
+  button{height:32px;padding:0 14px;white-space:nowrap;border:1px solid transparent;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;background:var(--accent);color:#fff}
+  button:hover{filter:brightness(1.06)}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  button:disabled{opacity:.5;cursor:not-allowed;filter:none}
+  .spacer{flex:1 1 auto;min-width:8px}
+  .pill{white-space:nowrap;font-size:12px;color:var(--muted);background:#eef1f5;border-radius:999px;padding:3px 10px}
+
+  main{position:relative;flex:1;overflow:hidden}
+  svg{width:100%;height:100%;display:block;cursor:grab}
+  svg.dragging{cursor:grabbing}
+  .node{cursor:pointer}
+  .node rect{transition:fill .15s,stroke .15s}
+  .node text{pointer-events:none;user-select:none}
+  .link{fill:none;stroke:#c9d1dc;stroke-width:1.6}
+  .link.on{stroke:var(--accent);stroke-width:2.4}
+  .dim{opacity:.32}
+
+  #hud{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  #log{position:absolute;right:16px;bottom:14px;width:380px;max-height:38%;overflow:auto;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.7;display:none}
+  #log.show{display:block}
+  #log b{color:var(--ink)}
+  .bad{color:var(--bad)} .ok{color:var(--ok)} .warn{color:var(--warn)}
+  .legend{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>测试分支流水线</h1>
+  <div class="field"><label>站点</label>
+    <select id="site">
+      <option value="cn">国内站 · pinducloud.com.cn</option>
+      <option value="global">国外站 · pinducloud.cc</option>
+      <option value="video">视频站 · video.pinducloud.com.cn</option>
+    </select>
+  </div>
+  <div class="field"><label>渠道号</label><input id="channel" type="text" value="391" placeholder="多个用逗号分隔"></div>
+  <div class="field"><label>模型</label><select id="model"></select></div>
+  <label class="switch"><input type="checkbox" id="dryRun" checked>演练（不发真实请求）</label>
+  <label class="switch"><input type="checkbox" id="pinSplit" checked>渠道按用例拆分</label>
+  <div class="spacer"></div>
+  <span class="pill" id="picked">未选择分支</span>
+  <button id="run">执行</button>
+  <button class="ghost" id="zoomOut">−</button>
+  <button class="ghost" id="zoomIn">＋</button>
+  <button class="ghost" id="fit">全览</button>
+</header>
+
+<main>
+  <svg id="canvas"></svg>
+  <div class="legend"><i style="background:#2f6feb"></i>已选分支 &nbsp; <i style="background:#dfe3e8"></i>未选 &nbsp; · 点击节点切换</div>
+  <div id="hud">滚轮缩放 · 拖拽平移 · 点击分支节点勾选</div>
+  <div id="log"></div>
+</main>
+
+<script>
+const GROUPS = [
+  {id:'G01', name:'对照组',        cases:['control.json','control.stream','control.badreq'], color:'#2f6feb'},
+  {id:'G02', name:'Token 基础',    cases:['tokens.identical','tokens.ids_present','tokens.ids_stripped','tokens.maxtok1','tokens.maxcompletion_alias','tokens.truncate_toolcall','tokens.stop'], color:'#0e9f6e'},
+  {id:'G03', name:'Token 反馈',    cases:['tokens.feedback.short_plain','tokens.feedback.long_plain','tokens.feedback.short_tool','tokens.feedback.long_tool'], color:'#7c3aed'},
+  {id:'G04', name:'参数与流式',    cases:['conf.seed','conf.usage_on','conf.usage_empty_opts'], color:'#0891b2'},
+  {id:'G05', name:'工具调用',      cases:['conf.tool_absent','conf.tool_auto','conf.tool_required','conf.tool_nonexistent','conf.tool_empty_list','conf.tool_parallel_off'], color:'#ea580c'},
+  {id:'G06', name:'工具结果',      cases:['tc.single','tc.parallel4','tc.echo_args','tc.id_history'], color:'#db2777'},
+  {id:'G07', name:'结构化输出',    cases:['conf.rf_json_object','conf.rf_json_schema'], color:'#4f46e5'},
+  {id:'G08', name:'消息结构',      cases:['conf.two_system'], color:'#65a30d'},
+  {id:'G09', name:'离线自检',      cases:[], color:'#64748b'},
+  {id:'G10', name:'渠道定测',      cases:[], color:'#b45309'},
+  {id:'G11', name:'全矩阵',        cases:[], color:'#475569'}
+];
+const MODELS = {
+  cn:      ['kimi-k3.1-pro','deepseek-v4.1-flash','kimi-k3'],
+  global:  ['kimi-k3.1-pro','deepseek-v4.1-flash'],
+  video:   ['seedance-1.0-pro','seedance-1.0-lite']
+};
+
+const svg = document.getElementById('canvas');
+const NS = 'http://www.w3.org/2000/svg';
+const state = { selected:new Set(['G01']), qs:{}, pan:{x:0,y:0}, scale:1 };
+
+function el(tag, attrs){ const n=document.createElementNS(NS,tag); for(const k in attrs) n.setAttribute(k, attrs[k]); return n; }
+function rr(x,y,w,h,r,fill,stroke){ return el('rect',{x,y,width:w,height:h,rx:r,ry:r,fill,stroke, 'stroke-width':1.4}); }
+
+/* ---------- 布局 ---------- */
+const PAD_Y = 26, LEAF_H = 30, GROUP_W = 210, LEAF_W = 260, ROOT_W = 150;
+let layout = null;
+
+function build(){
+  svg.innerHTML = '';
+  const g = el('g',{id:'viewport'}); svg.appendChild(g);
+
+  const rows = [];
+  let y = PAD_Y;
+  GROUPS.forEach(gr=>{
+    const n = Math.max(1, gr.cases.length);
+    const h = n * LEAF_H + 22;
+    rows.push({gr, y, h, cy: y + h/2});
+    y += h + 12;
+  });
+  const totalH = y;
+  const rootX = 40, colGrp = 300, colLeaf = 590;
+  const rootY = totalH/2 - 26;
+
+  // root
+  const root = el('g',{class:'node'});
+  root.appendChild(rr(rootX, rootY, ROOT_W, 52, 12, '#1d2129', '#1d2129'));
+  const rt = el('text',{x:rootX+ROOT_W/2, y:rootY+32, 'text-anchor':'middle', fill:'#fff', 'font-size':15, 'font-weight':600});
+  rt.textContent = 'AI 接入测试'; root.appendChild(rt);
+  g.appendChild(root);
+  const rootRight = rootX + ROOT_W;
+
+  const links = [];
+  GROUPS.forEach((gr, i)=>{
+    const row = rows[i];
+    // root -> group
+    const p = el('path',{class:'link', d:`M${rootRight},${rootY+26} C${rootRight+50},${rootY+26} ${colGrp-50},${row.cy} ${colGrp},${row.cy}`});
+    g.appendChild(p); links.push({p, gid:gr.id});
+
+    const node = el('g',{class:'node', 'data-gid':gr.id});
+    const rect = rr(colGrp, row.cy-26, GROUP_W, 52, 12, '#fff', gr.color);
+    node.appendChild(rect);
+    const bar = el('rect',{x:colGrp, y:row.cy-26, width:6, height:52, rx:3, fill:gr.color});
+    node.appendChild(bar);
+    const t1 = el('text',{x:colGrp+18, y:row.cy-3, 'font-size':13.5, 'font-weight':600, fill:'#1d2129'});
+    t1.textContent = `${gr.id} ${gr.name}`; node.appendChild(t1);
+    const sub = gr.cases.length ? `${gr.cases.length} 个测试点` : (gr.id==='G10' ? '按渠道 + 用例拆分' : (gr.id==='G09'?'离线自检':'渠道 × 模型矩阵'));
+    const t2 = el('text',{x:colGrp+18, y:row.cy+15, 'font-size':11.5, fill:'#6b7280'});
+    t2.textContent = sub; node.appendChild(t2);
+    node.addEventListener('click', ev=>{ ev.stopPropagation(); toggle(gr.id); });
+    g.appendChild(node);
+    state.qs[gr.id] = {node, rect, bar};
+
+    // leaves
+    gr.cases.forEach((c, j)=>{
+      const ly = row.y + 11 + j*LEAF_H + LEAF_H/2;
+      const lp = el('path',{class:'link', d:`M${colGrp+GROUP_W},${row.cy} C${colGrp+GROUP_W+40},${row.cy} ${colLeaf-40},${ly} ${colLeaf},${ly}`});
+      g.appendChild(lp); links.push({p:lp, gid:gr.id, leaf:true, cid:c});
+
+      const leaf = el('g',{class:'node', 'data-cid':c});
+      const lr = rr(colLeaf, ly-14, LEAF_W, 28, 8, '#fff', '#e3e7ee');
+      leaf.appendChild(lr);
+      const dot = el('circle',{cx:colLeaf+15, cy:ly, r:3.6, fill:gr.color});
+      leaf.appendChild(dot);
+      const lt = el('text',{x:colLeaf+27, y:ly+4.2, 'font-size':12, fill:'#374151'});
+      lt.textContent = c; leaf.appendChild(lt);
+      leaf.addEventListener('click', ev=>{ ev.stopPropagation(); toggle(gr.id); });
+      g.appendChild(leaf);
+      state.qs[gr.id].leaves = state.qs[gr.id].leaves || [];
+      state.qs[gr.id].leaves.push({node:leaf, rect:lr, link:lp, cid:c});
+    });
+  });
+
+  layout = {g, links, totalH, width: colLeaf + LEAF_W + 60};
+  paint();
+  requestAnimationFrame(()=>fit(0.62));
+}
+
+function toggle(gid){
+  state.selected.has(gid) ? state.selected.delete(gid) : state.selected.add(gid);
+  paint();
+}
+
+function paint(){
+  const sel = state.selected;
+  GROUPS.forEach(gr=>{
+    const q = state.qs[gr.id], on = sel.has(gr.id);
+    q.rect.setAttribute('fill', on ? gr.color : '#fff');
+    q.bar.setAttribute('fill', on ? gr.color : '#dfe3e8');
+    q.node.querySelectorAll('text').forEach((t,i)=>{
+      t.setAttribute('fill', on ? (i===0?'#fff':'rgba(255,255,255,.82)') : (i===0?'#1d2129':'#6b7280'));
+    });
+    (q.leaves||[]).forEach(l=>{
+      l.rect.setAttribute('fill', on ? '#f3f7ff' : '#fff');
+      l.rect.setAttribute('stroke', on ? gr.color : '#e3e7ee');
+      l.node.style.opacity = on ? 1 : .62;
+    });
+  });
+  layout.links.forEach(l=>{
+    l.p.classList.toggle('on', sel.has(l.gid));
+    l.p.style.opacity = sel.has(l.gid) ? 1 : (l.leaf ? .35 : .7);
+  });
+  const ids = GROUPS.filter(g=>sel.has(g.id)).map(g=>g.id);
+  const nodes = GROUPS.filter(g=>sel.has(g.id)).reduce((n,g)=>n+Math.max(1,g.cases.length),0);
+  document.getElementById('picked').textContent = ids.length ? `已选 ${ids.join(' + ')} · ${nodes} 节点` : '未选择分支';
+  document.getElementById('run').disabled = ids.length === 0 || !api.alive;
+}
+
+/* ---------- 视图变换 ---------- */
+function apply(){ layout.g.setAttribute('transform', `translate(${state.pan.x},${state.pan.y}) scale(${state.scale})`); }
+function fit(floor){
+  if(!layout) return;
+  const r = svg.getBoundingClientRect();
+  const w = layout.width, h = layout.totalH + 20;
+  const s = Math.min(1, Math.min(r.width/w, r.height/h) * 0.96);
+  state.scale = floor ? Math.min(1, Math.max(floor, s)) : s;
+  state.pan.x = 28;
+  state.pan.y = Math.max(12, (r.height - h*state.scale)/2);
+  apply();
+}
+let drag = null;
+svg.addEventListener('mousedown', e=>{ drag={x:e.clientX, y:e.clientY, px:state.pan.x, py:state.pan.y}; svg.classList.add('dragging'); });
+window.addEventListener('mousemove', e=>{ if(!drag) return; state.pan.x = drag.px + (e.clientX-drag.x); state.pan.y = drag.py + (e.clientY-drag.y); apply(); });
+window.addEventListener('mouseup', ()=>{ drag=null; svg.classList.remove('dragging'); });
+svg.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const k = e.deltaY < 0 ? 1.1 : 0.9;
+  const r = svg.getBoundingClientRect(), mx = e.clientX-r.left, my = e.clientY-r.top;
+  const ns = Math.min(2.2, Math.max(0.35, state.scale*k));
+  state.pan.x = mx - (mx-state.pan.x) * (ns/state.scale);
+  state.pan.y = my - (my-state.pan.y) * (ns/state.scale);
+  state.scale = ns; apply();
+}, {passive:false});
+window.addEventListener('resize', ()=>fit(0.62));
+window.addEventListener('load', ()=>setTimeout(()=>fit(0.62), 60));
+document.getElementById('fit').onclick = ()=>fit(0);
+function zoomBy(k){ state.scale = Math.min(2.2, Math.max(0.2, state.scale*k)); apply(); }
+document.getElementById('zoomIn').onclick = ()=>zoomBy(1.15);
+document.getElementById('zoomOut').onclick = ()=>zoomBy(0.87);
+
+/* ---------- 数据交互 ---------- */
+const api = { alive:false };
+
+function modelOptions(){
+  const list = MODELS[document.getElementById('site').value] || [];
+  const sel = document.getElementById('model');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">（留空＝脚本按渠道自动取）</option>' +
+    list.map(m=>`<option value="${m}">${m}</option>`).join('');
+  if(list.includes(cur)) sel.value = cur;
+}
+
+async function probe(){
+  try{
+    const r = await fetch('/api/health', {cache:'no-store'});
+    api.alive = r.ok;
+  }catch(e){ api.alive = false; }
+  const run = document.getElementById('run');
+  run.disabled = !api.alive || state.selected.size === 0;
+  run.title = api.alive ? '' : '请先用 python tools/pipeline_map/serve.py 启动本地服务';
+  if(!api.alive){
+    document.getElementById('hud').innerHTML =
+      '<span class="warn">静态打开模式</span> · 执行请运行 <code>python tools/pipeline_map/serve.py</code> 后访问 http://127.0.0.1:8770/';
+  }
+  paint();
+}
+
+function logLine(html){ const box=document.getElementById('log'); box.classList.add('show'); box.insertAdjacentHTML('afterbegin', html + '<br>'); }
+
+document.getElementById('run').onclick = async ()=>{
+  const btn = document.getElementById('run');
+  btn.disabled = true;
+  const body = {
+    site: document.getElementById('site').value,
+    channel: document.getElementById('channel').value.trim(),
+    model: document.getElementById('model').value,
+    groups: [...state.selected],
+    dryRun: document.getElementById('dryRun').checked,
+    pinSplit: document.getElementById('pinSplit').checked
+  };
+  logLine(`<b>派发</b> ${body.groups.join(' + ')} · ${body.site} · 渠道 ${body.channel||'—'} · ${body.model||'自动'} · ${body.dryRun?'演练':'真实请求'}`);
+  try{
+    const r = await fetch('/api/build', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    const d = await r.json();
+    if(r.ok){ logLine(`<span class="ok">已入队</span> ${d.location.split('/').slice(-2).join('/')} · 稍候查看流水线图`); setTimeout(poll, 6000); }
+    else { logLine(`<span class="bad">失败 ${d.status}</span> ${(d.location||'').slice(0,200)}`); }
+  }catch(e){ logLine(`<span class="bad">请求异常</span> ${e}`); }
+  btn.disabled = false;
+};
+
+async function poll(){
+  try{
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    const b = d.lastBuild || {};
+    if(b.number && b.number !== state.lastLogged){ state.lastLogged = b.number; logLine(`构建 <b>#${b.number}</b> ${b.building?'进行中':(b.result||'—')}`); }
+  }catch(e){ /* ignore */ }
+}
+
+document.getElementById('site').addEventListener('change', modelOptions);
+modelOptions(); build(); probe();
+setInterval(()=>{ if(api.alive) poll(); }, 20000);
+</script>
+</body>
+</html>
+
+
+
+
+
+
