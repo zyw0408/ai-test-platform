@@ -104,3 +104,28 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
   `C-046` / `C-047`（本次达标、报告未达标）、`C-049`（要求原样输出 `A|CUT|B`，官方 content 为空、reasoning 吃掉预算）。
 - 结论：报告里一批状态码期望是**原厂直连口径**，经 NewAPI 网关跑天然对不齐；判定这类项必须拿基线对照，
   不能拿网关结果直接判渠道不合格。
+- 354（K3.1 Pro）首次基线：跑到 `C-050` 起连续 429、`C-070` 处提前终止（官方站按 Key 限速），
+  只拿到 67 项证据，需冷却后重跑；已观测到的 C-001 同样是"删 `model` 仍 200"。
+
+## 7. 执行器环境（Jenkins agent 无 python）
+
+`vendor119-admission` 的 agent 是 **Debian 13 (trixie) 容器**，`PATH` 只有
+`/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`，
+**里面没有任何 python**（`python3` / `python` / `python3.x` 全部 not found，也没有 docker）。
+主线 `ai-test-platform` 的 build #19~#23 全是 `DRY_RUN=true`、只 echo 不执行，所以这个问题一直没暴露。
+
+流水线的处理方式（`BOOTSTRAP_PY=true`，默认开）：
+
+1. `resolvePy()` 先按 `PYTHON_PATH` → PATH 探测（8 个候选名）找解释器；
+2. 都找不到就用 **uv**（静态单文件二进制，无需 root）装到 `$HOME/.local`，再 `uv python install 3.11`；
+3. 最终解释器是 `$HOME/.local/bin/uv run --python 3.11 --with requests python` —— 执行器唯一的
+   第三方依赖是 `requests`，用 `--with` 现场装进独立环境（uv 有缓存，第二次起 2ms 命中）。
+
+装好之后留在 `$HOME/.local`，后续构建直接复用；要彻底可靠，建议让管理员在 agent 镜像里预装
+`python3 + requests`，然后把这个 Job 的 `PYTHON_PATH` 指过去、关掉 `BOOTSTRAP_PY`。
+
+**真实跑之前还需要一个 Jenkins 凭据**：`KEY_MODE=credential`（默认）要求系统级 Secret text
+凭据 `newapi-admin-key`（值为 `sk-` 开头的模型调用 Key），`PAT_MODE=credential` 要求 `newapi-pat`。
+这两个凭据目前在 Jenkins 上**不存在**（404），所以只能先跑 `DRY_RUN`；要真跑，二选一：
+建这两个凭据，或用 `KEY_MODE=file` + `ENV_FILE_PATH` 指向工作区里的 env 文件。
+
