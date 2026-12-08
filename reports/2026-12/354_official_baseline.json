@@ -6808,8 +6808,18 @@
   {
    "id": "C-100",
    "verdict": "GATED",
-   "asserts": [],
-   "note": "wait：需 --include-heavy"
+   "asserts": [
+    {
+     "op": "ttl_expired",
+     "expect": "空闲 375s 后不命中",
+     "actual": "hit=None status1=0 status2=0",
+     "ok": null,
+     "ok_text": "证据不足"
+    }
+   ],
+   "note": "未取得证据：两次请求均 SSLError 中断（status=0），已定向重跑一次仍中断；按未测处理",
+   "assert_verdict": null,
+   "report_verdict": "达标"
   },
   {
    "id": "C-101",

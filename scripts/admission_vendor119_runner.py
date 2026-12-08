@@ -1579,12 +1579,18 @@ def fn_c100(ctx: Ctx) -> dict:
         r2 = ctx.chat([{"role": "user", "content": prefix + "\n\n问题：这是第几句话？只回答一个数字。"}],
                       timeout=300)
     h2, w2 = _cache_hit(r2), _cache_write(r2)
-    ok = (h2 or 0) == 0
-    return {"verdict": "PASS" if ok else "FAIL", "resp": r2,
+    # 没拿到 200 就没有证据：不能因为 hit=None 就判"过期成立"
+    judged = r1.status == 200 and r2.status == 200
+    ok = judged and (h2 or 0) == 0
+    note = f"等待 {wait}s（--max-wait 上限）"
+    if not judged:
+        note += f"｜未取得证据：status1={r1.status} status2={r2.status}"
+    return {"verdict": ("PASS" if ok else "FAIL") if judged else "GATED", "resp": r2,
             "asserts": [{"op": "ttl_expired", "expect": f"空闲 {wait}s 后不命中",
-                         "actual": f"hit={h2} write={w2}", "ok": ok,
-                         "ok_text": "OK" if ok else "NG"}],
-            "note": f"等待 {wait}s（--max-wait 上限）"}
+                         "actual": f"hit={h2} write={w2} status1={r1.status} status2={r2.status}",
+                         "ok": ok if judged else None,
+                         "ok_text": ("OK" if ok else "NG") if judged else "证据不足"}],
+            "note": note}
 
 
 def fn_c101(ctx: Ctx) -> dict:
