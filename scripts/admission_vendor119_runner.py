@@ -548,18 +548,7 @@ def number_png(text: str) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-VIDEO_ASSET = ROOT / "inputs" / "vision_sample.mp4" if "ROOT" in globals() else None
 
-
-VIDEO_ASSET = ROOT / "inputs" / "vision_sample.mp4" if "ROOT" in globals() else None
-
-
-def video_data_url() -> str:
-    """把仓库里那条 788KB 的样片读成 data URL（视频解析用例的素材，缺文件就报错）。"""
-    path = (Path(__file__).resolve().parent.parent / "inputs" / "vision_sample.mp4")
-    if not path.exists():
-        raise FileNotFoundError(f"缺少视频素材：{path}")
-    return "data:video/mp4;base64," + base64.b64encode(path.read_bytes()).decode()
 
 
 VIDEO_CODES = ("Q7M4", "V2R9", "L8X3")
@@ -759,7 +748,17 @@ def eval_op(op: tuple, r: Resp, ctx: "Ctx") -> dict:
 
 
 def _short(v: Any, n: int = 120) -> str:
-    s = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False) if not isinstance(v, (int, float)) else str(v)
+    if v is MISSING:
+        return "MISSING"          # jsonpath 取不到，别让 object() 直接撞 json.dumps（C-039 就是这么炸的）
+    if isinstance(v, str):
+        s = v
+    elif isinstance(v, (int, float)) and not isinstance(v, bool):
+        s = str(v)
+    else:
+        try:
+            s = json.dumps(v, ensure_ascii=False)
+        except TypeError:
+            s = repr(v)
     return s[:n]
 
 
@@ -799,11 +798,6 @@ class Ctx:
         if digits not in self.assets:
             self.assets[digits] = number_png(digits)
         return self.assets[digits]
-
-    def video(self) -> str:
-        if "_video" not in self.assets:
-            self.assets["_video"] = video_data_url()
-        return self.assets["_video"]
 
     def video_codes(self) -> str:
         if "_video_codes" not in self.assets:
@@ -2120,7 +2114,7 @@ def cmd_self_test(catalog: dict) -> int:
     cases = catalog["cases"]
     ids = [c["id"] for c in cases]
     problems: list[str] = []
-    report_ids = [c for c in cases if c.get("group") != "J"]   # J 组是本次新增的视频解析项，报告里没有
+    report_ids = list(cases)   # 目录就是报告口径的 119 项
     if len(report_ids) != 119:
         problems.append(f"报告用例项数 {len(report_ids)} ≠ 119")
     if len(set(ids)) != len(ids):
@@ -2512,7 +2506,7 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out) if args.out else (
         HERE.parent / "_tasks" / f"vendor119_{args.model}_{time.strftime('%m%d_%H%M%S')}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(receipt, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
     print("\n" + "=" * 78)
     n_req = calls_total["n"]
