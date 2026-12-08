@@ -1,18 +1,8 @@
-"""官方接口实测记录 → 单页 HTML（对齐《模型测试报告》版式，纯静态、无 JS）。
+"""把 runner 的回执 JSON 渲染成单页报告（版式对齐《模型准出测试报告》skill 出品）。
 
-为什么不用那套 skill 脚本直接出：它生成的是**单文件交互版**（内联 <style> + <script>），
-而 Jenkins 归档视图强制 `Content-Security-Policy: sandbox allow-same-origin;
-default-src 'none'; style-src 'self'` —— 内联样式与脚本一律被拦，页面会退化成纯文本、
-用例详情永远空白。所以这里保留它的版式语言（深色头图、统计卡、分组进度条、请求/响应两栏），
-但**样式走外部 css、交互改成锚点跳转**，在 Jenkins 里点开就是渲染好的。
-
-内容口径：**只记录官方接口的真实表现**（发了什么、回了什么、观测到什么），
-不与报告判定做对照，也不给达标结论。
-
-用法：
-    python ci/build_official_report.py reports/2026-12/354_official_baseline.json \
-        --catalog scripts/admission_cases_vendor119.json \
-        -o reports/2026-12/354_official_baseline.html
+- 样式走独立 `.css`：Jenkins 归档视图的 CSP 是 `style-src 'self'`，内联 style 会被掐，
+  脚本一律不用，所以左侧用例树是静态锚点，右侧详情顺排全部用例。
+- 判定口径：契约断言（报告验收标准）决定达标；官方基线只做行为指纹比对，逐项标一致/偏差。
 """
 from __future__ import annotations
 
@@ -20,377 +10,451 @@ import argparse
 import html
 import json
 import re
-import sys
+import time
 from pathlib import Path
 
-CSS = """*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:#f4f6f9;color:#1f2937;font-size:14px;line-height:1.62}
-.wrap{max-width:1280px;margin:0 auto;padding:18px}
-header.top{background:linear-gradient(135deg,#16324f,#1e6bb8);color:#fff;border-radius:12px;padding:24px 28px;box-shadow:0 3px 14px rgba(15,23,42,.18)}
-header.top h1{font-size:21px;font-weight:600}
-header.top h1 .sub{font-size:12px;font-weight:400;opacity:.78;margin-left:10px}
-.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:4px 10px;font-size:12px}
-.chip b{font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
-.card{background:#fff;border-radius:10px;padding:15px 16px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e5e7eb}
-.card .num{font-size:27px;font-weight:700;line-height:1.2}
-.card .lbl{font-size:12px;color:#6b7280;margin-top:3px}
-.card.ok .num{color:#16a34a}.card.warn .num{color:#d97706}.card.bad .num{color:#dc2626}
-.card.grey .num{color:#64748b}.card.blue .num{color:#1e6bb8}
-.panel{background:#fff;border-radius:10px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #e5e7eb}
-.panel>h3{font-size:14px;color:#0f172a;margin-bottom:12px}
-.modrow{display:grid;grid-template-columns:210px 1fr 190px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed #eef0f3}
-.modrow:last-child{border-bottom:none}
-.modname{font-weight:600;font-size:13px}
-.modname a{color:#16324f;text-decoration:none}
-.modname .cnt{font-weight:400;color:#6b7280;font-size:12px;margin-left:6px}
-table.bar{width:100%;border-collapse:collapse;height:10px;table-layout:fixed;background:#e5e7eb;border-radius:5px;overflow:hidden}
-table.bar td{padding:0;height:10px}
-table.bar td.p{background:#22c55e}table.bar td.w{background:#f59e0b}
-table.bar td.f{background:#ef4444}table.bar td.e{background:#94a3b8}
-.modstat{font-size:12px;color:#4b5563;text-align:right}
-.modstat .p{color:#16a34a}.modstat .w{color:#d97706}.modstat .f{color:#dc2626}.modstat .e{color:#64748b}
-h2.group{font-size:16px;color:#0f172a;margin:24px 0 4px;padding-left:10px;border-left:5px solid #1e6bb8}
-h2.group .gsub{font-size:12px;color:#6b7280;font-weight:400;margin-left:8px}
-.case{background:#fff;border-radius:10px;border:1px solid #e5e7eb;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-top:10px;overflow:hidden}
-.case-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:#fbfcfd;border-bottom:1px solid #eef0f3}
-.badge{font-size:12px;font-weight:700;border-radius:5px;padding:2px 9px;color:#fff;font-variant-numeric:tabular-nums}
-.badge.s2{background:#16a34a}.badge.s4{background:#d97706}.badge.s5{background:#dc2626}.badge.s0{background:#64748b}
-.case-h .t{font-weight:600;font-size:14px;color:#0f172a}
-.case-h .id{font-family:Consolas,monospace;color:#1e6bb8;font-weight:700}
-.tag{background:#eef2f7;border-radius:4px;padding:2px 8px;font-size:11.5px;color:#475569}
-.spacer{margin-left:auto}
-.two{display:grid;grid-template-columns:300px 1fr;gap:0}
-.two>.col{padding:12px 16px}
-.case>.col{padding:12px 16px}
-.two>.col+.col{border-left:1px solid #eef0f3}
-.col h4{font-size:12px;color:#64748b;margin-bottom:8px;letter-spacing:.3px}
-table.kv{width:100%;border-collapse:collapse}
-table.kv td{border:1px solid #eef0f3;padding:3px 8px;font-size:12px;vertical-align:top;word-break:break-word}
-table.kv td.k{width:42%;color:#475569;background:#f8fafc;white-space:nowrap}
-pre{background:#f8fafc;color:#334155;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto;line-height:1.5}
-pre.mono-light{background:#f8fafc;color:#334155;border:1px solid #e5e7eb}
-.obs{padding:12px 16px;border-top:1px solid #eef0f3;background:#fcfdff}
-.obs h4{font-size:12px;color:#64748b;margin-bottom:8px}
-.obs-row{display:grid;grid-template-columns:170px 1fr;gap:10px;padding:5px 0;border-bottom:1px dashed #f0f1f3;align-items:start}
-.obs-row:last-child{border-bottom:none}
-.obs-row .op{font-family:Consolas,monospace;font-size:11.5px;color:#1e6bb8;word-break:break-all}
-.obs-row code{display:block;background:#f8fafc;border:1px solid #eef0f3;border-radius:5px;padding:4px 8px;font-family:Consolas,monospace;font-size:11.5px;color:#334155;white-space:pre-wrap;word-break:break-all}
-.note{color:#64748b;font-size:12.5px;padding:10px 16px;background:#fbfcfd;border-top:1px solid #eef0f3}
-footer{color:#94a3b8;font-size:12px;text-align:center;padding:20px}
-@media (max-width:860px){.two{grid-template-columns:1fr}.two>.col+.col{border-left:none;border-top:1px solid #eef0f3}.modrow{grid-template-columns:1fr}}
-"""
-
-GROUP_LABEL = {
-    "P": ("性能指标", "TTFT / TPOT 等延迟采样"),
-    "C": ("契约与错误码", "Chat API 参数校验、错误码、边界行为"),
-    "M": ("消息与内容块", "多模态内容块、工具调用与流式事件"),
-    "R": ("Responses 协议", "Responses API 文本/推理/结构化输出"),
-}
+HERE = Path(__file__).resolve().parent
+GROUP_LABEL = {"P": "性能指标", "C": "契约与错误码", "M": "消息与内容块", "R": "Responses 协议"}
 ORDER = ["P", "C", "M", "R"]
 
-# 报告 PDF 抽文时标题被截断成半句（"… 只加temperature = 0.6 。模型 参"），
-# 这里只做「去掉场景描述、留下名称」的清理；清理不掉的个别项手工补正。
-SCENE = re.compile(
-    r"\s(?=(将|只加|仅|传|在|用|设|发|复|给|按|省略|记录|核对|查询|要求|让|打开|修改|替换|移除|保留|触发|"
-    r"保持|构造|对照|复用|改动|删除|上传|编码|解析|断|读|跑|拿|查|改|加|先|再|声明|回传|原样|以匹配|只在|"
-    r"引用|通过|随图|确保|使|回|对C-|对|把|检查|比对|沿用|窗口内|发送|请求|返回|再发起|改回|不传|非流式|"
-    r"流式|窗口|1h|5m|该档|注入|移除本轮|改为|替换为))"
-)
-JUNK_TAIL = re.compile(r"(\s*·.*)$|(\s*HTTP\s*\d*\s*)$")
+VERDICT_LABEL = {
+    "PASS": ("通过", "pass"),
+    "FAIL": ("未通过", "fail"),
+    "BLOCK": ("未通过", "fail"),
+    "ERROR": ("未通过", "fail"),
+    "GATED": ("跳过", "skip"),
+    "REC": ("只记录", "skip"),
+    "SKIP": ("跳过", "skip"),
+}
+
+BASE_LABEL = {"SAME": ("一致", "base-same"), "DIFF": ("不一致", "base-diff"), "NA": ("不比对", "base-na")}
+
+CSS = """*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:#f4f6f9;color:#1f2937;font-size:14px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+header.top{background:linear-gradient(135deg,#16324f,#1e6bb8);color:#fff;border-radius:10px;padding:22px 26px;box-shadow:0 2px 10px rgba(15,23,42,.18)}
+header.top h1{font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top h1 .sub{font-size:12px;font-weight:400;opacity:.75}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:4px 10px;font-size:12px}
+.chip b{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e5e7eb}
+.card .num{font-size:30px;font-weight:700}
+.card .lbl{font-size:12px;color:#6b7280;margin-top:2px}
+.card.total .num{color:#1e6bb8}.card.pass .num{color:#16a34a}
+.card.fail .num{color:#dc2626}.card.skip .num{color:#d97706}.card.rate .num{color:#0f172a}.card.base .num{color:#7c3aed}
+.modbars,.failbox{background:#fff;border-radius:10px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e5e7eb}
+.modbars h3,.failbox h3{font-size:14px;margin-bottom:12px;color:#0f172a}
+.modrow{display:grid;grid-template-columns:150px 1fr 260px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #f0f1f3}
+.modrow:last-child{border-bottom:none}
+.modname{font-weight:600;font-size:13px}
+.modname .cnt{font-weight:400;color:#6b7280;font-size:12px;margin-left:6px}
+.bar{height:10px;border-radius:5px;background:#e5e7eb;overflow:hidden;display:flex}
+.bar .seg{height:100%}
+.bar .p{background:#22c55e}.bar .f{background:#ef4444}.bar .s{background:#f59e0b}
+.modstat{font-size:12px;color:#4b5563;text-align:right}
+.failbox li{list-style:none;padding:6px 0;border-bottom:1px dashed #f0f1f3;font-size:13px}
+.failbox li a{color:#dc2626;font-weight:600;text-decoration:none}
+.failbox li span{color:#6b7280}
+.main{display:grid;grid-template-columns:300px 1fr;gap:14px;margin-top:16px;align-items:start}
+aside.tree{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e5e7eb;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.tools{padding:10px 12px;border-bottom:1px solid #e5e7eb}
+.tools .hint{font-size:11.5px;color:#94a3b8}
+.mod{border-bottom:1px solid #f0f1f3}
+.mod-h{padding:9px 12px;font-weight:600;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.mod-h .mstat{font-size:11px;font-weight:400}
+.mstat .p{color:#16a34a}.mstat .f{color:#dc2626}.mstat .s{color:#d97706}
+.case-list{display:block}
+.case-item{padding:5px 12px 5px 18px;font-size:12.5px;display:flex;gap:8px;align-items:center;border-left:3px solid transparent;text-decoration:none;color:inherit}
+.case-item:hover{background:#eff6fc;border-left-color:#93c5fd}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.pass{background:#22c55e}.dot.fail{background:#ef4444}.dot.skip{background:#f59e0b}
+.case-item .no{font-weight:600;color:#374151;white-space:nowrap}
+.case-item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4b5563}
+.detail-col{display:flex;flex-direction:column;gap:14px}
+article.detail{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #e5e7eb;padding:18px 22px;scroll-margin-top:12px}
+.case-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #e5e7eb}
+.case-head h2{font-size:16px}
+.badge{font-size:12px;font-weight:700;border-radius:5px;padding:3px 10px;color:#fff}
+.badge.pass{background:#16a34a}.badge.fail{background:#dc2626}.badge.skip{background:#d97706}
+.tag{background:#eef2f7;border-radius:4px;padding:3px 8px;font-size:12px;color:#374151}
+.tag.base-same{background:#dcfce7;color:#166534}.tag.base-diff{background:#fee2e2;color:#991b1b}.tag.base-na{background:#f1f5f9;color:#64748b}
+.sec{margin-top:16px}
+.sec>h3{font-size:13.5px;color:#0f172a;border-left:4px solid #1e6bb8;padding-left:8px;margin-bottom:9px}
+pre.assert{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-all;line-height:1.55}
+.http-card{border:1px solid #e5e7eb;border-radius:9px;margin-bottom:12px;overflow:hidden}
+.http-h{background:#f1f5f9;padding:9px 12px;font-size:12.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.http-h .m{font-weight:700;color:#1e6bb8}
+.http-h .u{color:#475569;word-break:break-all;font-family:Consolas,monospace}
+.st{font-weight:700;border-radius:4px;padding:1px 7px;color:#fff;font-size:12px}
+.st.s2{background:#16a34a}.st.s4{background:#d97706}.st.s5{background:#dc2626}.st.s0{background:#64748b}
+.http-h .nt{color:#94a3b8;font-size:11.5px}
+.http-cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.hcol{padding:10px 12px}
+.hcol.req{border-right:1px solid #e5e7eb;background:#fcfdff}
+.hcol h4{font-size:12px;color:#64748b;margin-bottom:7px}
+table.kv{width:100%;border-collapse:collapse;margin-bottom:8px}
+table.kv td{border:1px solid #eef0f3;padding:3px 7px;font-size:11.5px;word-break:break-all;vertical-align:top}
+table.kv td.k{width:38%;color:#475569;background:#f8fafc}
+table.kv tr.rid td{background:#fefce8;font-weight:600}
+pre.body{background:#0f172a;color:#e2e8f0;border-radius:7px;padding:10px;font-family:Consolas,monospace;font-size:11.5px;white-space:pre-wrap;word-break:break-all;max-height:360px;overflow:auto;line-height:1.5}
+.extra-text{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#374151;line-height:1.6}
+.extra-text code{font-family:Consolas,monospace;background:#eef2f7;border-radius:3px;padding:0 4px}
+.base-note{border-left:4px solid #1e6bb8;padding:8px 12px;background:#f8fafc;border-radius:6px;font-size:12.5px;color:#374151}
+.base-note.diff{border-left-color:#dc2626;background:#fef7f7}
+.base-note.same{border-left-color:#16a34a;background:#f6fdf8}
+.base-note.na{border-left-color:#94a3b8;background:#f8fafc;color:#64748b}
+table.data{border-collapse:collapse;margin-top:10px;width:100%}
+table.data th{background:#f1f5f9;border:1px solid #e5e7eb;padding:6px 10px;font-size:12px;text-align:left}
+table.data td{border:1px solid #e5e7eb;padding:5px 10px;font-size:12px;word-break:break-all}
+.empty{color:#94a3b8;padding:40px;text-align:center}
+footer{color:#94a3b8;font-size:12px;text-align:center;padding:18px}
+@media (max-width:900px){.main{grid-template-columns:1fr}aside.tree{position:static;max-height:340px}.http-cols{grid-template-columns:1fr}.hcol.req{border-right:none;border-bottom:1px solid #e5e7eb}}
+"""
+
+JUNK_TAIL = re.compile(r"(验证|检查|确认|确保|并核|并检|以验证|以确认|，且|, and)\s*$")
+SCENE = re.compile(r"\s*(要求|期望|应|必须|需)[^。]{0,40}$")
 TITLE_FIX = {
     "C-032": "SSE 传输结束",
     "C-038": "总 Token 用量",
     "C-084": "system 注入工具",
     "R-005": "响应 Token 用量",
 }
-
-
-def clean_title(t: str, cid: str = "") -> str:
-    t = re.sub(r"[\s\u00a0\u3000]+", " ", t or "").strip().replace(" 。", "。")
-    t = t.replace("top_logprob s", "top_logprobs").replace("safety_ident ifier", "safety_identifier")
-    t = JUNK_TAIL.sub("", t)
-    if "。" in t:
-        head = t.split("。")[0]
-        if len(head) >= 4:
-            t = head
-    m = SCENE.search(t)
-    if m and m.start() >= 4:
-        t = t[: m.start()]
-    t = re.sub(r"[\s，,、。·]+$", "", t)
-    t = re.sub(r"([A-Za-z]) ([A-Za-z]{2,})", r"\1\2", t)
-    return TITLE_FIX.get(cid) or re.sub(r"[\s\u00a0\u3000]+", " ", t).strip()
+_esc = html.escape
 
 
 def esc(v) -> str:
-    return html.escape("" if v is None else str(v))
+    return _esc("" if v is None else str(v), quote=True)
 
 
-def status_bucket(http_status, verdict: str, obs: dict) -> tuple[str, str]:
-    """返回 (css 类, 徽章文字)。只描述事实，不下结论。"""
-    st = (obs or {}).get("status") or (http_status or {}).get("status") or 0
-    if st:
-        if 200 <= st < 300:
-            return "s2", f"HTTP {st}"
-        if 400 <= st < 500:
-            return "s4", f"HTTP {st}"
-        if st >= 500:
-            return "s5", f"HTTP {st}"
-        return "s0", f"HTTP {st}"
-    if verdict == "GATED":
-        return "s0", "未开闸"
-    if verdict == "SKIP":
-        return "s0", "未执行"
-    if verdict in ("ERROR", "BLOCK"):
-        return "s5", verdict
-    return "s0", "无响应"
+def norm_ws(s: str) -> str:
+    return re.sub(r"\s+", " ", (s or "").strip())
 
 
-def bar_cells(counts: dict, total: int) -> str:
-    """用 colspan 画条（不用内联 style，CSP 才放行）。"""
-    if not total:
-        return '<table class="bar"><tr><td class="e" colspan="100"></td></tr></table>'
-    order = [("ok", "p"), ("4xx", "w"), ("5xx", "f"), ("na", "e")]
-    cells = []
-    used = 0
-    for key, cls in order:
-        n = counts.get(key, 0)
-        w = round(n / total * 100)
-        if w:
-            cells.append(f'<td class="{cls}" colspan="{w}"></td>')
-            used += w
-    if used < 100:
-        cells.append(f'<td class="e" colspan="{100 - used}"></td>')
-    return '<table class="bar"><tr>' + "".join(cells) + "</tr></table>"
+def clean_title(t: str, cid: str) -> str:
+    if cid in TITLE_FIX:
+        return TITLE_FIX[cid]
+    s = norm_ws(t)
+    # 目录里的 title 是「标题 +。+ 场景句」，只留标题段
+    s = s.split("。")[0]
+    s = s.replace("top_logprob s", "top_logprobs").replace("safety_ident ifier", "safety_identifier")
+    s = s.replace("视觉输入·", "").replace("工具·", "").replace("缓存·", "")
+    s = SCENE.sub("", s).rstrip("，,、 。")
+    return s or cid
 
 
-def bucket_of(case: dict) -> str:
-    obs = case.get("obs") or {}
-    st = obs.get("status") or (case.get("http") or {}).get("status") or 0
-    if 200 <= st < 300:
-        return "ok"
-    if 400 <= st < 500:
-        return "4xx"
-    if st >= 500:
-        return "5xx"
-    return "na"
+def status_bucket(code) -> tuple[str, str]:
+    if code in (None, "", 0):
+        return "s0", "s0"
+    try:
+        n = int(code)
+    except (TypeError, ValueError):
+        return "s0", "s0"
+    if n == 0:
+        return "s0", "s0"
+    if 200 <= n < 300:
+        return "s2", "s2"
+    if 400 <= n < 500:
+        return "s4", "s4"
+    if n >= 500:
+        return "s5", "s5"
+    return "s0", "s0"
 
 
-def render_request(req: dict) -> str:
-    if not req:
-        return '<div class="tag">本次未记录请求快照</div>'
-    rows = [
-        ("协议路径", f"{req.get('method') or 'POST'} {req.get('path') or '-'}"),
-        ("stream", "是" if req.get("stream") else "否"),
-        ("model", req.get("model") or "-"),
-        ("messages", f"{req.get('messages')} 条（{'/'.join(req.get('roles') or []) or '-'}）"),
-        ("正文字符", req.get("chars")),
-    ]
-    if req.get("images"):
-        rows.append(("图片块", req["images"]))
-    if req.get("tools"):
-        rows.append(("tools", "、".join(req["tools"])))
-    for k, v in (req.get("params") or {}).items():
-        rows.append((k, v))
-    body = "".join(
-        f"<tr><td class='k'>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in rows if v not in (None, "")
+def kv_rows(pairs) -> str:
+    return "".join(
+        f"<tr><td class='k'>{esc(k)}</td><td>{esc(v)}</td></tr>"
+        for k, v in pairs if v not in (None, "", {}, [])
     )
-    return f"<table class='kv'>{body}</table>"
+
+
+def render_request(case: dict) -> str:
+    req = (case.get("obs") or {}).get("req") or {}
+    if not req:
+        return "<div class='extra-text'>本次没有发出请求（被成本闸门拦住或人工跳过）。</div>"
+    pairs = [
+        ("方法 / 路径", f"{req.get('method', 'POST')} {req.get('path', '')}"),
+        ("流式", "是" if req.get("stream") else "否"),
+        ("model", req.get("model")),
+        ("messages", f"{req.get('messages', 0)} 条" + (f"（{'/'.join(req.get('roles') or [])}）"
+                                                     if req.get("roles") else "")),
+        ("tools", "、".join(req.get("tools") or [])),
+        ("正文字符", req.get("chars")),
+        ("图片", req.get("images") or 0),
+        ("其它参数", json.dumps(req.get("params") or {}, ensure_ascii=False) if req.get("params") else ""),
+        ("顶层字段", "、".join(req.get("keys") or [])),
+    ]
+    body = req.get("body") or ""
+    out = f"<table class='kv'>{kv_rows(pairs)}</table>"
+    if body:
+        out += f"<pre class='body'>{esc(body)}</pre>"
+    return out
 
 
 def render_response(case: dict) -> str:
     obs = case.get("obs") or {}
     http = case.get("http") or {}
-    if not obs and not http:
-        return '<div class="tag">未实测</div>'
-    rows = []
-    if obs.get("status") or http.get("status"):
-        rows.append(("status", obs.get("status") or http.get("status")))
-    if http.get("ms"):
-        rows.append(("耗时", f"{http['ms']} ms"))
-    if obs.get("finish"):
-        rows.append(("finish_reason", obs["finish"]))
-    for k, v in (obs.get("usage") or {}).items():
-        rows.append((f"usage.{k}", v))
-    if obs.get("content_len") is not None:
-        rows.append(("正文长度", f"{obs.get('content_len')} 字"))
-    if obs.get("reasoning_len"):
-        rows.append(("推理长度", f"{obs.get('reasoning_len')} 字"))
-    if obs.get("tools"):
-        rows.append(("tool_calls", "、".join(str(x) for x in obs["tools"])))
-    if obs.get("events"):
-        rows.append(("流式事件", obs["events"]))
-    if obs.get("done") is not None and obs.get("events"):
-        rows.append(("[DONE]", "收到" if obs["done"] else "未收到"))
-    rid = obs.get("req_id") or http.get("req_id")
-    if rid:
-        rows.append(("request-id", rid))
-    if obs.get("err") or http.get("err"):
-        rows.append(("错误", obs.get("err") or http.get("err")))
-    kv = "".join(f"<tr><td class='k'>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in rows)
-    head = ""
-    if obs.get("content_head"):
-        head = f"<pre>{esc(obs['content_head'])}</pre>"
-    elif obs.get("reasoning_head"):
-        head = f"<pre>{esc(obs['reasoning_head'])}</pre>"
-    elif http.get("brief"):
-        head = f"<pre>{esc(http['brief'])}</pre>"
-    return (f"<table class='kv'>{kv}</table>{head}")
+    if not obs:
+        return "<div class='extra-text'>本次没有拿到响应。</div>"
+    usage = obs.get("usage") or {}
+    pairs = [
+        ("status", obs.get("status")),
+        ("finish_reason", obs.get("finish")),
+        ("正文长度", f"{obs.get('content_len') or 0} 字"),
+        ("推理长度", f"{obs.get('reasoning_len') or 0} 字"),
+        ("工具调用", len(obs.get("tools") or [])),
+        ("SSE 事件", obs.get("events") or 0),
+        ("收到 [DONE]", "是" if obs.get("done") else "否"),
+        ("prompt_tokens", usage.get("prompt_tokens")),
+        ("completion_tokens", usage.get("completion_tokens")),
+        ("total_tokens", usage.get("total_tokens")),
+        ("cached_tokens", (usage.get("prompt_tokens_details") or {}).get("cached_tokens")),
+        ("request-id", obs.get("req_id") or http.get("req_id")),
+        ("异常", obs.get("err")),
+    ]
+    body = http.get("body") or ""
+    out = f"<table class='kv'>{kv_rows(pairs)}</table>"
+    if body:
+        out += f"<pre class='body'>{esc(body)}</pre>"
+    return out
 
 
 def render_asserts(case: dict) -> str:
-    """只列「观测点 → 官方实得」，不写期望值、不打通过/不通过。"""
-    rows = []
-    for a in case.get("asserts") or []:
-        actual = a.get("actual")
-        if actual in (None, ""):
-            continue
-        text = str(actual)
-        if len(text) > 300:
-            text = text[:300] + "…"
-        rows.append(
-            f"<div class='obs-row'><span class='op'>{esc(a.get('op'))}</span>"
-            f"<code>{esc(text)}</code></div>"
-        )
+    rows = case.get("asserts") or []
     if not rows:
+        note = case.get("note") or "本项没有断言（只记录观测）。"
+        return f"<div class='extra-text'>{esc(note)}</div>"
+    lines = []
+    for a in rows:
+        mark = {"True": "✓", "False": "✗", "None": "·"}.get(str(a.get("ok")), "·")
+        op = a.get("op")
+        if a.get("ok") is None:
+            lines.append(f"{mark} {op:<20s} {a.get('actual')}")
+        else:
+            lines.append(f"{mark} {op:<20s} 期望 {a.get('expect')}  实得 {a.get('actual')}")
+    return f"<pre class='assert'>{esc(chr(10).join(lines))}</pre>"
+
+
+def render_baseline(case: dict, ref_name: str) -> str:
+    bl = case.get("baseline")
+    if not bl:
         return ""
-    return (
-        "<div class='obs'><h4>观测记录（官方返回原文）</h4>" + "".join(rows) + "</div>"
-    )
+    verdict = bl.get("verdict", "NA")
+    if verdict == "SAME":
+        return ("<div class='base-note same'>与官方基线 <b>" + esc(ref_name) +
+                "</b> 一致：状态码、结束原因、工具调用、内容量级、各断言真假均相同。</div>")
+    if verdict == "DIFF":
+        rows = "".join(
+            f"<tr><td>{esc(d.get('field'))}</td><td>{esc(d.get('baseline'))}</td>"
+            f"<td><b>{esc(d.get('actual'))}</b></td></tr>"
+            for d in bl.get("diffs") or []
+        )
+        return ("<div class='base-note diff'>与官方基线 <b>" + esc(ref_name) +
+                "</b> 不一致，差异字段 " + str(len(bl.get("diffs") or [])) + " 个：</div>"
+                "<table class='data'><tr><th>字段</th><th>官方基线</th><th>本次实测</th></tr>"
+                + rows + "</table>")
+    return ("<div class='base-note na'>未与基线比对：" + esc(bl.get("note") or "基线没有这一项") + "。</div>")
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="官方实测记录 → HTML")
+def bar_segments(stat: dict, total: int) -> tuple[str, set[int]]:
+    """返回 (html, 用到的百分比集合)；宽度用外部 css 的 .wN 类，避免内联 style 被 CSP 掐。"""
+    widths: set[int] = set()
+    parts = []
+    for key, cls in (("pass", "p"), ("fail", "f"), ("skip", "s")):
+        n = stat.get(key, 0)
+        if not n or not total:
+            continue
+        w = max(1, round(n * 100 / total))
+        if w >= 100:
+            w = 99
+        widths.add(w)
+        parts.append(f"<div class='seg {cls} w{w}'></div>")
+    return "".join(parts), widths
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="把验收回执渲染成单页报告")
     ap.add_argument("receipt")
-    ap.add_argument("--catalog", default=str(Path("scripts") / "admission_cases_vendor119.json"))
+    ap.add_argument("--catalog", default=str(HERE.parent / "scripts" / "admission_cases_vendor119.json"))
     ap.add_argument("-o", "--out", default="")
     ap.add_argument("--title", default="")
-    args = ap.parse_args()
+    ap.add_argument("--css", default="")
+    args = ap.parse_args(argv)
 
-    src = Path(args.receipt)
-    data = json.loads(src.read_text(encoding="utf-8"))
-    meta = data.get("meta") or {}
-    cat = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
-    meta_by_id = {c["id"]: c for c in cat["cases"]}
+    rc = json.loads(Path(args.receipt).read_text(encoding="utf-8"))
+    cat_path = Path(args.catalog)
+    catalog = {}
+    if cat_path.exists():
+        catalog = {c["id"]: c for c in json.loads(cat_path.read_text(encoding="utf-8"))["cases"]}
 
-    model = meta.get("model") or "?"
-    base = meta.get("base_url") or ""
-    cases = data.get("cases") or []
-    title = args.title or f"{model} 官方接口实测记录"
+    meta = rc.get("meta") or {}
+    cases = rc.get("cases") or []
+    counts = rc.get("counts") or {}
+    bref = rc.get("baseline_ref") or {}
+    ref_name = bref.get("name") or ""
 
-    total_ms = sum(int((c.get("http") or {}).get("ms") or 0) for c in cases)
-    buckets = {"ok": 0, "4xx": 0, "5xx": 0, "na": 0}
+    total = len(cases)
+    n_pass = counts.get("PASS", 0)
+    n_fail = sum(counts.get(k, 0) for k in ("FAIL", "BLOCK", "ERROR"))
+    n_skip = sum(counts.get(k, 0) for k in ("GATED", "REC", "SKIP"))
+    judged = n_pass + n_fail
+    rate = f"{round(n_pass * 100 / judged)}%" if judged else "-"
+    n_diff = bref.get("diff")
+
+    title = args.title or "金总测试脚本 · 接口实测记录"
+    out_path = Path(args.out) if args.out else Path(args.receipt).with_suffix(".html")
+    css_name = Path(args.css).name if args.css else out_path.with_suffix(".css").name
+
+    # 分组统计
+    groups: dict[str, dict] = {}
     for c in cases:
-        buckets[bucket_of(c)] += 1
-    has_req = any((c.get("obs") or {}).get("req") for c in cases)
-    gated = sum(1 for c in cases if c.get("verdict") in ("GATED", "SKIP"))
-    calls = sum(1 for c in cases if (c.get("obs") or {}).get("status"))
+        gid = (c["id"] or "?")[0]
+        g = groups.setdefault(gid, {"pass": 0, "fail": 0, "skip": 0, "ids": []})
+        v = c.get("verdict", "REC")
+        g["ids"].append(c["id"])
+        if v == "PASS":
+            g["pass"] += 1
+        elif v in ("FAIL", "BLOCK", "ERROR"):
+            g["fail"] += 1
+        else:
+            g["skip"] += 1
 
-    out: list[str] = [
-        "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>",
-        f"<title>{esc(title)}</title>",
-        '<link rel="stylesheet" href="' + Path(args.out or src.with_suffix('.html')).with_suffix('.css').name + '">',
-        "</head><body><div class='wrap'>",
-        "<header class='top'>",
-        f"<h1>{esc(title)}<span class='sub'>119 项 · 只记录接口真实返回</span></h1>",
-        "<div class='meta-chips'>",
-        f"<div class='chip'>端点 <b>{esc(base)}</b></div>",
-        f"<div class='chip'>模型 <b>{esc(model)}</b></div>",
-        f"<div class='chip'>协议 <b>OpenAI Chat / Responses</b></div>",
-        f"<div class='chip'>实测 <b>{esc(meta.get('started'))} → {esc(meta.get('finished'))}</b></div>",
-        f"<div class='chip'>总量 <b>{len(cases)} 项 / {calls} 次调用</b></div>",
-        "</div></header>",
-        "<div class='cards'>",
-        f"<div class='card blue'><div class='num'>{len(cases)}</div><div class='lbl'>用例总数</div></div>",
-        f"<div class='card ok'><div class='num'>{buckets['ok']}</div><div class='lbl'>HTTP 2xx</div></div>",
-        f"<div class='card warn'><div class='num'>{buckets['4xx']}</div><div class='lbl'>HTTP 4xx</div></div>",
-        f"<div class='card bad'><div class='num'>{buckets['5xx']}</div><div class='lbl'>HTTP 5xx</div></div>",
-        f"<div class='card grey'><div class='num'>{gated}</div><div class='lbl'>未实测（未开闸/跳过）</div></div>",
-        f"<div class='card'><div class='num'>{total_ms / 1000:.0f}s</div><div class='lbl'>响应累计耗时</div></div>",
-        "</div>",
-        "<div class='panel'><h3>分组分布</h3>",
-    ]
-
-    for g in ORDER:
-        gc = [c for c in cases if (meta_by_id.get(c["id"]) or {}).get("group") == g]
-        if not gc:
-            continue
-        counts = {"ok": 0, "4xx": 0, "5xx": 0, "na": 0}
-        for c in gc:
-            counts[bucket_of(c)] += 1
-        label, sub = GROUP_LABEL[g]
-        out.append(
-            f"<div class='modrow'><div class='modname'><a href='#g-{g}'>{esc(label)}</a>"
-            f"<span class='cnt'>{len(gc)} 项</span></div>"
-            f"{bar_cells(counts, len(gc))}"
-            f"<div class='modstat'><span class='p'>2xx {counts['ok']}</span> · "
-            f"<span class='w'>4xx {counts['4xx']}</span> · "
-            f"<span class='f'>5xx {counts['5xx']}</span> · "
-            f"<span class='e'>未测 {counts['na']}</span></div></div>"
+    widths: set[int] = set()
+    mod_rows = []
+    for gid in [g for g in ORDER if g in groups] + sorted(set(groups) - set(ORDER)):
+        g = groups[gid]
+        n = len(g["ids"])
+        segs, ws = bar_segments(g, n)
+        widths |= ws
+        modstat = (f"<span class='p'>通过 {g['pass']}</span> · "
+                   f"<span class='f'>未通过 {g['fail']}</span> · "
+                   f"<span class='s'>跳过 {g['skip']}</span>")
+        mod_rows.append(
+            f"<div class='modrow'><div class='modname'>{esc(GROUP_LABEL.get(gid, gid))}"
+            f"<span class='cnt'>{n} 项</span></div>"
+            f"<a class='bar' href='#g-{esc(gid)}'>{segs}</a>"
+            f"<div class='modstat'>{modstat}</div></div>"
         )
-    out.append("</div>")
 
-    for g in ORDER:
-        gc = [c for c in cases if (meta_by_id.get(c["id"]) or {}).get("group") == g]
-        if not gc:
-            continue
-        label, sub = GROUP_LABEL[g]
-        out.append(f"<h2 class='group' id='g-{g}'>{esc(label)}<span class='gsub'>{esc(sub)} · {len(gc)} 项</span></h2>")
-        for c in gc:
-            cid = c["id"]
-            cm = meta_by_id.get(cid) or {}
-            obs = c.get("obs") or {}
-            http = c.get("http") or {}
-            cls, text = status_bucket(http, c.get("verdict"), obs)
-            title_txt = clean_title(cm.get("title") or "", cid)
-            ms = http.get("ms")
-            tags = [f"<span class='tag'>{g}</span>"]
-            if ms:
-                tags.append(f"<span class='tag'>{ms} ms</span>")
-            if (obs.get("req") or {}).get("stream"):
-                tags.append("<span class='tag'>stream</span>")
-            if c.get("verdict") in ("GATED", "SKIP"):
-                tags.append(f"<span class='tag'>{esc(c.get('verdict'))}</span>")
-            out.append(
-                f"<div class='case'><div class='case-h'><span class='badge {cls}'>{esc(text)}</span>"
-                f"<span class='id'>{esc(cid)}</span><span class='t'>{esc(title_txt)}</span>"
-                f"<span class='spacer'></span>{''.join(tags)}</div>"
+    fails = [c for c in cases if c.get("verdict") in ("FAIL", "BLOCK", "ERROR")]
+    fail_items = "".join(
+        f"<li><a href='#case-{esc(c['id'])}'>{esc(c['id'])} {esc(clean_title((catalog.get(c['id']) or {}).get('title', c.get('note', '')), c['id']))}</a>"
+        f" <span>· {esc(VERDICT_LABEL.get(c.get('verdict'), ('', ''))[0])}"
+        f"{(' · 基线不一致') if (c.get('baseline') or {}).get('verdict') == 'DIFF' else ''}</span></li>"
+        for c in fails
+    ) or "<li><span>本次没有未通过用例</span></li>"
+
+    tree = []
+    for gid in [g for g in ORDER if g in groups] + sorted(set(groups) - set(ORDER)):
+        g = groups[gid]
+        items = []
+        for cid in g["ids"]:
+            c = next(x for x in cases if x["id"] == cid)
+            label, cls = VERDICT_LABEL.get(c.get("verdict"), ("未实测", "skip"))
+            ttl = clean_title((catalog.get(cid) or {}).get("title", c.get("note", "")), cid)
+            items.append(
+                f"<a class='case-item' href='#case-{esc(cid)}'><span class='dot {cls}'></span>"
+                f"<span class='no'>{esc(cid)}</span><span class='nm'>{esc(ttl)}</span></a>"
             )
-            if c.get("verdict") in ("GATED", "SKIP") and not obs and not http:
-                out.append(f"<div class='note'>{esc(c.get('note') or '本次未执行')}</div></div>")
-                continue
-            if has_req:
-                out.append(
-                    "<div class='two'><div class='col'><h4>请求</h4>"
-                    + render_request(obs.get("req") or {})
-                    + "</div><div class='col'><h4>官方响应</h4>"
-                    + render_response(c)
-                    + "</div></div>"
-                )
-            else:
-                out.append(
-                    "<div class='col'><h4>官方响应</h4>" + render_response(c) + "</div>"
-                )
-            out.append(render_asserts(c))
-            if c.get("note"):
-                out.append(f"<div class='note'>{esc(c['note'])}</div>")
-            out.append("</div>")
+        tree.append(
+            f"<div class='mod' id='g-{esc(gid)}'><div class='mod-h'>{esc(GROUP_LABEL.get(gid, gid))}"
+            f"<span class='mstat'><span class='p'>{g['pass']}</span>/"
+            f"<span class='f'>{g['fail']}</span>/<span class='s'>{g['skip']}</span></span></div>"
+            f"<div class='case-list'>{''.join(items)}</div></div>"
+        )
 
-    out.append(
-        f"<footer>数据来源 {esc(src.name)} · 由 ci/build_official_report.py 生成 · "
-        f"所有字段为接口原样返回的观测值</footer>"
+    cards = [
+        ("total", total, "用例总数"),
+        ("pass", n_pass, "通过"),
+        ("fail", n_fail, "未通过"),
+        ("skip", n_skip, "跳过 / 未实测"),
+        ("rate", rate, "通过率"),
+        ("base", n_diff if n_diff is not None else "-", "与官方基线偏差"),
+    ]
+    card_html = "".join(
+        f"<div class='card {cls}'><div class='num'>{esc(num)}</div><div class='lbl'>{esc(lbl)}</div></div>"
+        for cls, num, lbl in cards
     )
-    out.append("</div></body></html>")
 
-    html_path = Path(args.out) if args.out else src.with_suffix(".html")
-    css_path = html_path.with_suffix(".css")
-    css_path.write_text(CSS.strip() + "\n", encoding="utf-8")
-    html_path.write_text("\n".join(out), encoding="utf-8")
-    print(f"HTML {html_path} ({html_path.stat().st_size} B, {len(cases)} 项)")
-    print(f"CSS  {css_path} ({css_path.stat().st_size} B)")
+    chips = [
+        ("端点", meta.get("base_url")),
+        ("模型", meta.get("model")),
+        ("判定口径", "契约断言判达标；官方基线只比对行为指纹"),
+        ("比对基线", ref_name or "未比对"),
+        ("报告时间", time.strftime("%Y-%m-%d %H:%M")),
+        ("用例清单", meta.get("catalog")),
+        ("请求次数", meta.get("requests")),
+        ("耗时", f"{meta.get('elapsed_s')} s"),
+    ]
+    chip_html = "".join(f"<span class='chip'>{esc(k)}: <b>{esc(v)}</b></span>"
+                        for k, v in chips if v not in (None, ""))
+
+    detail = []
+    for c in cases:
+        cid = c["id"]
+        label, vcls = VERDICT_LABEL.get(c.get("verdict"), ("未实测", "skip"))
+        ttl = clean_title((catalog.get(cid) or {}).get("title", c.get("note", "")), cid)
+        gid = cid[0]
+        bl = (c.get("baseline") or {}).get("verdict")
+        bl_tag = ""
+        if bl:
+            bl_label, bl_cls = BASE_LABEL.get(bl, ("不比对", "base-na"))
+            bl_tag = f"<span class='tag {bl_cls}'>基线{esc(bl_label)}</span>"
+        code = (c.get("http") or {}).get("status")
+        _, st_cls = status_bucket(code)
+        ms = (c.get("http") or {}).get("ms")
+        stream = "流式" if ((c.get("obs") or {}).get("req") or {}).get("stream") else "非流式"
+        detail.append(
+            f"<article class='detail' id='case-{esc(cid)}'>"
+            f"<div class='case-head'><span class='badge {vcls}'>{esc(label)}</span>"
+            f"<h2>{esc(cid)} {esc(ttl)}</h2>"
+            f"<span class='tag'>{esc(GROUP_LABEL.get(gid, gid))}</span>{bl_tag}"
+            f"<span class='tag'>{esc(ms)} ms</span><span class='tag'>{esc(stream)}</span></div>"
+            f"<div class='sec'><h3>断言判断</h3>{render_asserts(c)}</div>"
+            f"<div class='sec'><h3>请求数据 / 响应数据</h3>"
+            f"<div class='http-card'><div class='http-h'>"
+            f"<span class='m'>{(c.get('obs') or {}).get('req', {}).get('method', 'POST')}</span>"
+            f"<span class='u'>{esc((c.get('obs') or {}).get('req', {}).get('path', ''))}</span>"
+            f"<span class='st {st_cls}'>{esc(code)}</span>"
+            f"<span class='nt'>{esc(ms)} ms · {esc(stream)}</span></div>"
+            f"<div class='http-cols'>"
+            f"<div class='hcol req'><h4>请求数据</h4>{render_request(c)}</div>"
+            f"<div class='hcol'><h4>响应数据</h4>{render_response(c)}</div>"
+            f"</div></div></div>"
+            + (f"<div class='sec'><h3>官方基线对照</h3>{render_baseline(c, ref_name)}</div>" if bl else "")
+            + "</article>"
+        )
+
+    css = CSS + "".join(f".bar .w{w}{{flex:0 0 {w}%}}" for w in sorted(widths))
+    css_path = out_path.with_suffix(".css")
+    css_path.write_text(css, encoding="utf-8")
+
+    page = f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="stylesheet" href="{esc(css_name)}">
+</head><body><div class="wrap">
+<header class="top"><h1>{esc(title)} <span class="sub">单文件报告 · 请求数据 / 响应数据 / 断言判断 / 官方基线对照</span></h1>
+<div class="meta-chips">{chip_html}</div></header>
+<div class="cards">{card_html}</div>
+<div class="modbars"><h3>模块统计</h3>{''.join(mod_rows)}</div>
+<div class="failbox"><h3>未通过用例速览</h3><ul>{fail_items}</ul></div>
+<div class="main">
+<aside class="tree"><div class="tools"><div class="hint">用例清单（点编号跳到详情）</div></div>{''.join(tree)}</aside>
+<div class="detail-col">{''.join(detail)}</div>
+</div>
+<footer>由 119 项验收脚本生成 · 回执 {esc(Path(args.receipt).name)} · 生成时间 {time.strftime('%Y-%m-%d %H:%M:%S')}</footer>
+</div></body></html>
+"""
+    out_path.write_text(page, encoding="utf-8")
+    print(f"HTML {out_path} ({len(page.encode('utf-8'))} B, {total} 项)")
+    print(f"CSS  {css_path} ({len(css.encode('utf-8'))} B)")
+    if n_diff is not None:
+        print(f"基线 {ref_name}：一致 {bref.get('same')} / 偏差 {bref.get('diff')} / 不比对 {bref.get('na')}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

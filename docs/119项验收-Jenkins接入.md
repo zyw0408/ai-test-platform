@@ -115,6 +115,22 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
   两次基线都出现过 429（166：0 次；354 首轮：C-050/C-070 连续、次轮 C-020/C-060 各 1 次），
   长跑建议在低峰期或换独立 Key。
 
+### 6.1 双层判定：契约判达标，基线标偏差（默认口径）
+
+- **契约断言**（报告验收标准）决定 `PASS / FAIL` —— 这是"渠道合不合格"的唯一依据。
+- **官方基线**只做行为指纹比对，逐项标 `SAME / DIFF / NA`，回执里落 `baseline_ref{same,diff,na,diff_ids}`。
+- 为什么不让基线当达标线：354 基线固化了原厂当时的毛病（`C-046` 前缀续写返回空、`C-047` 没续写、
+  `C-075`/`C-086`/`C-087` 参数校验未生效）。若"与基线一致才达标"，正常渠道反被判不一致。
+- 参数：`--baseline-ref <json>`、`--baseline-gate off|soft|hard`（默认 `off`）、`--baseline-max-diff N`（默认 0）。
+  `soft` 超阈值 → 退出码 4（Jenkins 记 UNSTABLE）；`hard` 超阈值 → `overall=FAIL` 且退出码 1。
+- 指纹只比稳定行为：`status`、`finish`、工具名集合、内容长度分档（`0 / 1-30 / 31-300 / >300`）、
+  是否收到 `[DONE]`、各断言真假。`record / status / finish / n_choices / cache_* / ttl_* / ttft/* / tpot/*`
+  这类"只看不判"的 op 不参与比对，免得噪声盖住真差异。
+- 易抖项显式豁免：`BASE_UNSTABLE["354_official_baseline"] = {C-046, C-047, C-075, C-086, C-087}`
+  （官方已修复或当时环境问题），标 `NA` 而不是 `DIFF`。
+- Jenkins 侧对应参数 `BASELINE_REF` / `BASELINE_GATE` / `BASELINE_MAX_DIFF`，判定阶段会把
+  「一致 / 偏差 / 不比对」三数打进构建日志。
+
 ## 7. 执行器环境（Jenkins agent 无 python）
 
 `vendor119-admission` 的 agent 是 **Debian 13 (trixie) 容器**，`PATH` 只有

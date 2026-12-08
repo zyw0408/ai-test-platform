@@ -40,6 +40,12 @@ pipeline {
                 description: '允许 wait 类（4 项，单条最长 420s）')
         booleanParam(name: 'BASELINE', defaultValue: false,
                 description: '基线模式：只录观测快照、不下达标结论（拿官方 166/354 基线时用）')
+        string(name: 'BASELINE_REF', defaultValue: 'reports/2026-12/354_official_baseline.json',
+                description: '官方基线回执：逐项标出实测与基线是否一致；留空=不做比对')
+        choice(name: 'BASELINE_GATE', choices: ['off', 'soft', 'hard'],
+                description: '基线偏差是否影响构建档位：off=只记录（默认）/ soft=超阈值记 UNSTABLE / hard=超阈值判 FAILURE')
+        string(name: 'BASELINE_MAX_DIFF', defaultValue: '0',
+                description: 'BASELINE_GATE 生效时允许的偏差项数上限')
         string(name: 'MIN_PASS_RATE', defaultValue: '100',
                 description: '门禁线：已判定项（PASS+FAIL）通过率阈值，低于它构建记 UNSTABLE/FAILURE')
         booleanParam(name: 'VIA_GATEWAY', defaultValue: true,
@@ -140,6 +146,7 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                                 def rc = runPython(cmdArgs())
                                 writeFile file: "${outDir()}/exit_code.txt", text: "${rc}\n"
                                 if (rc == 3) { echo '执行器返回 3：存在未达标项（由门禁阶段定档）。' }
+                                else if (rc == 4) { echo '执行器返回 4：与官方基线偏差超阈值（BASELINE_GATE=soft，构建记 UNSTABLE）。' }
                                 else if (rc != 0) { error("执行器异常退出：${rc}（2=网络不可达/全部 BLOCK）") }
                             }
                         }
@@ -182,11 +189,14 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                     if (isTrue(params.DRY_RUN)) {
                         echo 'DRY_RUN：跳过判定。'
                     } else {
-                        def line = gateLine(readReceipt())
+                        def raw = readReceipt()
+                        def line = gateLine(raw)
                         if (!line) {
                             error("没找到回执 ${receiptPath()}，判定无法进行。")
                         }
                         echo line
+                        def bline = baselineLine(raw)
+                        if (bline) { echo "基线比对：${bline}" }
                         def m = line.trim().split(/\s+/)
                         def judged = m[1] as Integer
                         def pass = m[2] as Integer
@@ -205,6 +215,22 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                         } else {
                             currentBuild.result = 'FAILURE'
                             echo "❌ 通过率 ${rate}% < 门禁 ${gate}%"
+                        }
+                        // 基线只做偏差提示：soft 只在没有更严重结论时降为 UNSTABLE
+                        if (bline) {
+                            def bm = bline.trim().split(/\s+/)
+                            def nDiff = (bm.length > 2 ? bm[2] : '0') as Integer
+                            def bGate = (bm.length > 4 ? bm[4] : 'off')
+                            def bMax = (bm.length > 5 ? bm[5] : '0') as Integer
+                            if (bGate == 'hard' && nDiff > bMax) {
+                                currentBuild.result = 'FAILURE'
+                                echo "❌ 与官方基线偏差 ${nDiff} 项 > 允许 ${bMax}"
+                            } else if (bGate == 'soft' && nDiff > bMax && currentBuild.result == null) {
+                                currentBuild.result = 'UNSTABLE'
+                                echo "⚠️ 与官方基线偏差 ${nDiff} 项 > 允许 ${bMax}：构建记 UNSTABLE"
+                            } else {
+                                echo "基线偏差 ${nDiff} 项（门槛 ${bGate}，允许 ${bMax}）：不影响达标判定"
+                            }
                         }
                     }
                 }
@@ -403,6 +429,11 @@ def cmdArgs() {
     if (isTrue(params.INCLUDE_HEAVY)) { a += ['--include-heavy'] }
     if (isTrue(params.ALLOW_WAIT)) { a += ['--allow-wait'] }
     if (isTrue(params.BASELINE)) { a += ['--record-baseline'] }
+    if (val(params.BASELINE_REF)) {
+        a += ['--baseline-ref', val(params.BASELINE_REF),
+              '--baseline-gate', val(params.BASELINE_GATE) ?: 'off',
+              '--baseline-max-diff', val(params.BASELINE_MAX_DIFF) ?: '0']
+    }
     if (isTrue(params.DRY_RUN)) { a += ['--dry-run'] }
     return a.join(' ')
 }
@@ -463,6 +494,10 @@ bad = c.get('FAIL', 0)
 judged = ok + bad
 rate = round(ok * 100.0 / judged, 1) if judged else 0.0
 print("GATE %d %d %.1f %s" % (judged, ok, rate, d.get('overall', '?')))
+b = d.get('baseline_ref') or {}
+if b.get('name'):
+    print("BASE %s %s %s %s %s %s" % (b.get('name'), b.get('same'), b.get('diff'),
+                                      b.get('na'), b.get('gate') or 'off', b.get('max_diff')))
 """
     def tmp = "${outDir()}/_gate.py"
     writeFile file: tmp, text: py
@@ -477,6 +512,13 @@ print("GATE %d %d %.1f %s" % (judged, ok, rate, d.get('overall', '?')))
 def gateLine(String raw) {
     if (!raw) { return '' }
     def hits = raw.readLines().collect { it.trim() }.findAll { it.startsWith('GATE ') }
+    return hits ? hits[-1] : ''
+}
+
+// 「BASE 基线名 一致 偏差 不比对 gate max_diff」—— 没有比对时返回空串
+def baselineLine(String raw) {
+    if (!raw) { return '' }
+    def hits = raw.readLines().collect { it.trim() }.findAll { it.startsWith('BASE ') }
     return hits ? hits[-1] : ''
 }
 

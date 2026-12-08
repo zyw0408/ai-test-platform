@@ -299,7 +299,26 @@ def _req_summary(path: str, body: dict, stream: bool) -> dict:
                   for t in tools if isinstance(t, dict)][:6],
         "params": params,
         "keys": sorted(b.keys()),
+        "body": json.dumps(b, ensure_ascii=False)[:1200],
     }
+
+
+def body_excerpt(r: "Resp", limit: int = 1200) -> str:
+    """给报告留一段响应原文：非流式取 body 前段，流式取前若干个 data 事件。"""
+    if getattr(r, "text", ""):
+        txt = r.text
+        return txt[:limit] + ("…" if len(txt) > limit else "")
+    evs = getattr(r, "events", None) or []
+    if evs:
+        lines = []
+        for e in evs[:10]:
+            d = e.get("data")
+            lines.append("data: " + (d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)))
+        s = "\n".join(lines)
+        if len(evs) > 10:
+            s += f"\n…（本次共 {len(evs)} 个事件）"
+        return s[:limit]
+    return ""
 
 
 class Client:
@@ -982,7 +1001,7 @@ decl("C-070", lambda c: {"messages": [{"role": "user",
                                        "content": json.dumps([{"type": "text", "text": "图中编号是多少？"},
                                                               _img_block(c.png(NUM_A))],
                                                              ensure_ascii=False)}]},
-    [("status", 200), ("content_not_has", NUM_A)],
+    [("status", 200), ("content_not_has", NUM_A)], timeout=300,
     note="content 数组被序列化成字符串：不应识别为有效视觉输入")
 
 # ---- C-071..C-080 工具
@@ -1748,7 +1767,7 @@ def run_case(cid: str, ctx: Ctx) -> dict:
             if r is not None:
                 row["http"] = {"status": r.status, "ms": round(r.total_ms or 0),
                                "req_id": r.req_id, "err": r.error or None,
-                               "brief": r.brief(200)}
+                               "brief": r.brief(200), "body": body_excerpt(r)}
                 row["obs"] = observe(r)
             return row
         if cid in MANUAL_SKIP:
@@ -1771,7 +1790,7 @@ def run_case(cid: str, ctx: Ctx) -> dict:
                 "obs": observe(r),
                 "http": {"status": r.status, "ms": round(r.total_ms or 0),
                          "req_id": r.req_id, "err": r.error or None,
-                         "brief": r.brief(220)}}
+                         "brief": r.brief(220), "body": body_excerpt(r)}}
     except Exception as e:
         return {**row, "verdict": "ERROR", "asserts": [],
                 "note": f"{type(e).__name__}: {e}",
@@ -1992,6 +2011,85 @@ def cmd_self_test(catalog: dict) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- 官方基线比对
+# 基线只用来回答「这个渠道跟原厂是不是同一个模型、行为有没有漂移」，不参与达标判定。
+# 比对的是行为指纹（状态码 / 结束原因 / 工具名 / 内容量级 / 各断言的真假），
+# content 全文、request id、耗时、token 绝对值一概不比 —— 那些天生会变，比了全是噪音。
+BASE_IGNORE_OPS = {
+    "record", "status", "finish", "n_choices",
+    "cache_hit", "cache_miss", "cached_tokens", "cache_write", "write_1h",
+    "ttl_expired", "ttl_1h_hit", "ttl_renew", "details.reasoning_tokens",
+}
+BASE_UNSTABLE = {
+    # 原厂当时自己就不正常，照抄会把缺陷固化成标准
+    "354_official_baseline": {"C-046", "C-047", "C-075", "C-086", "C-087"},
+    "166_official_baseline": set(),
+}
+
+
+def _clen_bucket(n: int) -> str:
+    if not n:
+        return "0"
+    if n <= 30:
+        return "1-30"
+    if n <= 300:
+        return "31-300"
+    return ">300"
+
+
+def fingerprint(case: dict) -> dict:
+    """把一条用例的观测压成可比对的行为指纹。"""
+    obs = case.get("obs") or {}
+    names = set()
+    for t in obs.get("tools") or []:
+        if not isinstance(t, dict):
+            continue
+        fn = t.get("function") or {}
+        nm = fn.get("name") or t.get("name") or ""
+        if nm:
+            names.add(nm)
+    fp = {
+        "status": obs.get("status"),
+        "finish": obs.get("finish"),
+        "tool_names": sorted(names),
+        "content_len": _clen_bucket(obs.get("content_len") or 0),
+        "done": bool(obs.get("done")),
+    }
+    for a in case.get("asserts") or []:
+        op = a.get("op") or ""
+        if not op or op in BASE_IGNORE_OPS or op.startswith(("ttft/", "tpot/")):
+            continue
+        fp["断言:" + op] = bool(a.get("ok"))
+    return fp
+
+
+def baseline_verdict(base_case: dict | None, cur_case: dict, name: str, cid: str) -> dict:
+    """SAME / DIFF（带字段级差异）/ NA（基线缺项或不稳定）。"""
+    if base_case is None:
+        return {"verdict": "NA", "note": "基线没有这一项"}
+    if cid in BASE_UNSTABLE.get(name, set()) or base_case.get("verdict") in ("ERROR", "SKIP"):
+        return {"verdict": "NA", "note": "基线该项当时不稳定，不参与比对"}
+    bst = (base_case.get("obs") or {}).get("status")
+    if bst in (0, 429):
+        return {"verdict": "NA", "note": f"基线该项当时异常（status {bst}），不参与比对"}
+    cst = (cur_case.get("obs") or {}).get("status")
+    if cst in (0, None):
+        return {"verdict": "NA", "note": "本次没拿到响应"}
+    b, c = fingerprint(base_case), fingerprint(cur_case)
+    diffs = [{"field": k, "baseline": b.get(k), "actual": c.get(k)}
+             for k in sorted(set(b) | set(c)) if b.get(k) != c.get(k)]
+    return {"verdict": "DIFF" if diffs else "SAME", "diffs": diffs}
+
+
+def load_baseline(path: str) -> tuple[str, dict]:
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"基线回执不存在：{path}")
+    data = json.loads(p.read_text(encoding="utf-8"))
+    name = p.stem
+    return name, {c["id"]: c for c in data.get("cases") or []}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="115 渠道 Kimi K3 / K3.1 Pro 验收 119 项执行器")
     ap.add_argument("--model", default="kimi-k3", choices=sorted(MODEL_IDS))
@@ -2015,6 +2113,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--summary", action="store_true", help="只打印非 PASS 的明细")
     ap.add_argument("--record-baseline", action="store_true",
                     help="基线模式：只录观测快照、不下达标结论（保留 assert_verdict 供对照）")
+    ap.add_argument("--baseline-ref", default="",
+                    help="官方基线回执 JSON：逐项比对行为指纹（SAME / DIFF / NA）")
+    ap.add_argument("--baseline-gate", default="off", choices=["off", "soft", "hard"],
+                    help="基线偏差是否影响构建：off 只记录；soft 超阈值标 UNSTABLE；hard 直接 FAIL")
+    ap.add_argument("--baseline-max-diff", type=int, default=0,
+                    help="允许的基线偏差项数（超过才触发 gate）")
     args = ap.parse_args(argv)
 
     catalog = json.loads(Path(args.catalog).read_text(encoding="utf-8"))
@@ -2035,9 +2139,15 @@ def main(argv: list[str] | None = None) -> int:
     client = Client(base, key, timeout=args.timeout)
     ctx = Ctx(client, args.model, args)
 
+    base_name, base_map = "", {}
+    if args.baseline_ref:
+        base_name, base_map = load_baseline(args.baseline_ref)
+
     print(f"目标 {base}｜model={args.model}｜key 来源 {src}｜{len(cases)} 项"
-          + ("｜基线模式（只录观测）" if args.record_baseline else ""))
+          + ("｜基线模式（只录观测）" if args.record_baseline else "")
+          + (f"｜比对基线 {base_name}" if base_map else ""))
     results = []
+    consec_fail = 0
     t_start = time.time()
     for c in cases:
         cid = c["id"]
@@ -2052,6 +2162,8 @@ def main(argv: list[str] | None = None) -> int:
             row["assert_verdict"] = row["verdict"]
             row["verdict"] = "REC"
         row["report_verdict"] = c["report_verdict"].get(args.model, "")
+        if base_map:
+            row["baseline"] = baseline_verdict(base_map.get(cid), row, base_name, cid)
         results.append(row)
         a = row.get("asserts") or []
         bad = [x for x in a if x["ok"] is False]
@@ -2059,17 +2171,39 @@ def main(argv: list[str] | None = None) -> int:
         if bad:
             detail = " | " + "; ".join(f"{x['op']}: 期望 {x['expect']} 实得 {x['actual']}"
                                        for x in bad[:2])
+        mark = ""
+        bl = row.get("baseline") or {}
+        if bl.get("verdict") == "SAME":
+            mark = "｜基线 一致"
+        elif bl.get("verdict") == "DIFF":
+            mark = "｜基线 差 " + ", ".join(d["field"] for d in bl["diffs"][:3])
         if args.summary and not bad and row["verdict"] == "PASS":
             continue
         print(f"  {cid:8s} {row['verdict']:5s} {row.get('http', {}).get('status', '-'):>4}"
-              f" {row.get('secs', 0):>6.1f}s{detail[:110]}")
-        if row["verdict"] == "BLOCK" and client.calls > 3:
-            print("  !! 连续请求失败，提前终止")
+              f" {row.get('secs', 0):>6.1f}s{detail[:110]}{mark}")
+        # 连续失败才熔断：单条偶发超时/连接重置不该掐掉后面几十项
+        if row["verdict"] == "BLOCK":
+            consec_fail += 1
+        else:
+            consec_fail = 0
+        if consec_fail >= 3:
+            print("  !! 连续 3 次请求失败，提前终止")
             break
 
     counts: dict[str, int] = {}
     for r in results:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+
+    bl_counts = {"SAME": 0, "DIFF": 0, "NA": 0}
+    diff_ids: list[str] = []
+    if base_map:
+        for r in results:
+            if "baseline" not in r:
+                r["baseline"] = {"verdict": "NA", "note": "被成本闸门拦住，本次没有请求"}
+            v = (r.get("baseline") or {}).get("verdict", "NA")
+            bl_counts[v] = bl_counts.get(v, 0) + 1
+            if v == "DIFF":
+                diff_ids.append(r["id"])
 
     # 与报告判定对照（只比可判定的项）
     agree, mismatch = 0, []
@@ -2089,6 +2223,12 @@ def main(argv: list[str] | None = None) -> int:
     overall = ("BASELINE" if args.record_baseline else
                "PASS" if counts.get("FAIL", 0) == 0 and counts.get("ERROR", 0) == 0
                and counts.get("BLOCK", 0) == 0 else "FAIL")
+    gate_note = ""
+    if base_map and args.baseline_gate != "off" and len(diff_ids) > args.baseline_max_diff:
+        gate_note = (f"基线偏差 {len(diff_ids)} 项 > 允许 {args.baseline_max_diff} 项"
+                     f"（{args.baseline_gate}）")
+        if args.baseline_gate == "hard":
+            overall = "FAIL"
     receipt = {
         "meta": {
             "model": args.model, "base_url": base, "key_source": src,
@@ -2107,6 +2247,19 @@ def main(argv: list[str] | None = None) -> int:
         "report_agreement": {"agree": agree, "mismatch": mismatch},
         "cases": results,
     }
+    if base_map:
+        receipt["baseline_ref"] = {
+            "name": base_name,
+            "same": bl_counts.get("SAME", 0),
+            "diff": bl_counts.get("DIFF", 0),
+            "na": bl_counts.get("NA", 0),
+            "diff_ids": diff_ids,
+            "gate": args.baseline_gate,
+            "max_diff": args.baseline_max_diff,
+            "gate_note": gate_note,
+            "note": "基线只做行为指纹比对（状态码/结束原因/工具名/内容量级/断言真假），"
+                    "不参与达标判定；基线当时异常或不稳定的项不比对",
+        }
     out = Path(args.out) if args.out else (
         HERE.parent / "_tasks" / f"vendor119_{args.model}_{time.strftime('%m%d_%H%M%S')}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -2117,11 +2270,22 @@ def main(argv: list[str] | None = None) -> int:
     print(f"与报告一致 {agree} 项，不一致 {len(mismatch)} 项")
     for m in mismatch:
         print(f"  {m['id']}: 本次 {m['mine']} / 报告 {m['report']}")
+    if base_map:
+        print(f"与官方基线 {base_name}：一致 {bl_counts.get('SAME', 0)}｜"
+              f"偏差 {bl_counts.get('DIFF', 0)}｜不比对 {bl_counts.get('NA', 0)}")
+        for cid in diff_ids:
+            print(f"  {cid}: 基线偏差")
+        if gate_note:
+            print(f"!! {gate_note}")
     print(f"回执 {out}")
     if args.strict and counts.get("FAIL", 0):
         return 3
     if counts.get("BLOCK", 0) == len(results):
         return 2
+    if gate_note and args.baseline_gate == "soft":
+        return 4
+    if gate_note and args.baseline_gate == "hard":
+        return 1
     return 0
 
 
