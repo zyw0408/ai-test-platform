@@ -107,6 +107,8 @@ def main() -> int:
     ap.add_argument("receipt", help="回执 JSON 路径")
     ap.add_argument("-o", "--out", help="输出 HTML（默认与回执同名 .html）")
     ap.add_argument("--title", default="", help="标题前缀，默认用回执里的渠道/型号")
+    ap.add_argument("--inline-css", action="store_true",
+                    help="样式内联（单文件、适合邮件）；给 Jenkins 看不要用，CSP 会拦内联样式")
     args = ap.parse_args()
 
     src = Path(args.receipt)
@@ -191,8 +193,23 @@ def main() -> int:
     parts.append("</body></html>")
 
     out = Path(args.out) if args.out else src.with_suffix(".html")
-    out.write_text("\n".join(parts), encoding="utf-8")
+    css = out.with_suffix(".css")
+
+    if args.inline_css:
+        # 独立单文件（邮件/离线传阅用）。注意：Jenkins 归档视图的 CSP 是
+        # sandbox + style-src 'self'，内联 <style> 会被拦，页面退化成无样式纯文本，
+        # 所以给 Jenkins 看的一律用外部 .css（默认分支）。
+        head_css = f"<style>{CSS}</style>"
+    else:
+        css.write_text(CSS.strip() + "\n", encoding="utf-8")
+        head_css = f'<link rel="stylesheet" href="{css.name}">'
+
+    body = "\n".join(parts)
+    body = body.replace(f"<style>{CSS}</style>", head_css)
+    out.write_text(body, encoding="utf-8")
     print(f"HTML {out}  ({out.stat().st_size} B, {len(cases)} 项)")
+    if not args.inline_css:
+        print(f"CSS  {css}  ({css.stat().st_size} B)")
     return 0
 
 

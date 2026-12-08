@@ -210,13 +210,41 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                 }
             }
         }
+        // ====================================================================
+        // 报告入口：HTML Publisher 会在构建页左侧生成「报告」链接，点开在 Jenkins 里
+        // 直接渲染（比在构建产物列表里翻 .html 顺手）。注意报告必须用**外部 css**：
+        // 归档视图的 CSP 是 sandbox + style-src 'self'，内联 <style> 会被拦成纯文本。
+        stage('4-Publish 报告') {
+            steps {
+                script {
+                    publishHTML(target: [
+                        allowMissing         : true,
+                        alwaysLinkToLastBuild: true,
+                        keepAll              : true,
+                        reportDir            : 'reports/2026-12',
+                        reportFiles          : '166_official_baseline.html,354_official_baseline.html',
+                        reportName           : '官方基线（166 / 354）'
+                    ])
+                    if (!isTrue(params.DRY_RUN)) {
+                        publishHTML(target: [
+                            allowMissing         : true,
+                            alwaysLinkToLastBuild: true,
+                            keepAll              : true,
+                            reportDir            : outDir(),
+                            reportFiles          : 'vendor119_ch*.html',
+                            reportName           : '本次 119 项验收'
+                        ])
+                    }
+                }
+            }
+        }
     }
 
     post {
         always {
             // 回执 JSON 和渲染出的 HTML 都归档；reports/ 里的历史基线报告一并带上，
             // 这样 Job 构建页里蓝色"构建产物"能直接点开 HTML 看
-            archiveArtifacts artifacts: "${outDir()}/**,reports/**/*.html",
+            archiveArtifacts artifacts: "${outDir()}/**,reports/**/*.html,reports/**/*.css",
                     allowEmptyArchive: true, fingerprint: true
         }
     }
