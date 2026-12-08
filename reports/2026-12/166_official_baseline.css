@@ -80,4 +80,4 @@ table.data td{border:1px solid #e5e7eb;padding:5px 10px;font-size:12px;word-brea
 .empty{color:#94a3b8;padding:40px;text-align:center}
 footer{color:#94a3b8;font-size:12px;text-align:center;padding:18px}
 @media (max-width:900px){.main{grid-template-columns:1fr}aside.tree{position:static;max-height:340px}.http-cols{grid-template-columns:1fr}.hcol.req{border-right:none;border-bottom:1px solid #e5e7eb}}
-.bar .w2{flex:0 0 2%}.bar .w18{flex:0 0 18%}.bar .w80{flex:0 0 80%}.bar .w99{flex:0 0 99%}
+.bar .w1{flex:0 0 1%}.bar .w16{flex:0 0 16%}.bar .w83{flex:0 0 83%}.bar .w99{flex:0 0 99%}
