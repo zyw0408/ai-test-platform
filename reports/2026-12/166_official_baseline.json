@@ -5984,7 +5984,7 @@
      "images": 0,
      "tools": [],
      "params": {
-      "max_completion_tokens": 64
+      "max_completion_tokens": 1024
      },
      "keys": [
       "max_completion_tokens",
@@ -5994,30 +5994,30 @@
      "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"请阅读下面这段长材料，读完只回答：材料最开头出现的编号是什么？只回答编号本身。\\n\\n材料标识 R3Q-162508\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的"
     },
     "status": 200,
-    "finish": "length",
+    "finish": "stop",
     "usage": {
      "prompt_tokens": 122466,
-     "completion_tokens": 64,
-     "total_tokens": 122530,
+     "completion_tokens": 79,
+     "total_tokens": 122545,
      "details.cache_write_tokens": 122368
     },
     "content_len": 10,
     "content_head": "R3Q-162508",
-    "reasoning_len": 173,
-    "reasoning_head": "The user wants me to answer only with the number/identifier at the very beginnin",
+    "reasoning_len": 255,
+    "reasoning_head": "The user asks to read the long material and answer only the identifier at the ve",
     "tools": [],
     "events": 0,
     "done": false,
-    "req_id": "6a267a3ae171426c712a43fc5959e2f8, 4f03d25d5f965c9cd5c5842b44c54b12",
+    "req_id": "55049c1329a1e8c1d53fc3934b1079c1, 89b71720ea9756e6c23c345022daa9af",
     "err": null
    },
    "http": {
     "status": 200,
-    "ms": 4269,
-    "req_id": "6a267a3ae171426c712a43fc5959e2f8, 4f03d25d5f965c9cd5c5842b44c54b12",
+    "ms": 5025,
+    "req_id": "55049c1329a1e8c1d53fc3934b1079c1, 89b71720ea9756e6c23c345022daa9af",
     "err": null,
-    "brief": "{\"id\": \"chatcmpl-2e82fcc8-7ce1-9c0f-9e6f-00b6eb27b563\", \"object\": \"chat.completion\", \"created\": 1796721298, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"R3Q-162508\", \"reasonin",
-    "body": "{\"id\":\"chatcmpl-2e82fcc8-7ce1-9c0f-9e6f-00b6eb27b563\",\"object\":\"chat.completion\",\"created\":1796721298,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"R3Q-162508\",\"reasoning_content\":\"The user wants me to answer only with the number/identifier at the very beginning of the material. The material starts with \\\"材料标识 R3Q-162508\\\". So the answer is \\\"R3Q-162508\\\".\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":122466,\"completion_tokens\":64,\"total_tokens\":122530,\"completion_tokens_details\":{\"reasoning_tokens\":46},\"prompt_tokens_details\":{\"cache_write_tokens\":122368}}}"
+    "brief": "{\"id\": \"chatcmpl-68c06b4a-0529-9585-a3b0-dbf7be8fc081\", \"object\": \"chat.completion\", \"created\": 1796723521, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"R3Q-162508\", \"reasonin",
+    "body": "{\"id\":\"chatcmpl-68c06b4a-0529-9585-a3b0-dbf7be8fc081\",\"object\":\"chat.completion\",\"created\":1796723521,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"R3Q-162508\",\"reasoning_content\":\"The user asks to read the long material and answer only the identifier at the very beginning. It is \\\"材料标识 R3Q-162508\\\". They want only the number itself. The instruction says answer only the identifier. So final should be R3Q-162508. Ensure no extra words.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":122466,\"completion_tokens\":79,\"total_tokens\":122545,\"completion_tokens_details\":{\"reasoning_tokens\":61},\"prompt_tokens_details\":{\"cache_write_tokens\":122368}}}"
    },
    "assert_verdict": "PASS",
    "report_verdict": "达标"
@@ -6036,9 +6036,9 @@
     {
      "op": "content_has",
      "expect": "R3Q-162508",
-     "actual": "",
-     "ok": false,
-     "ok_text": "NG"
+     "actual": "R3Q-162508",
+     "ok": true,
+     "ok_text": "OK"
     }
    ],
    "note": "约 524288 输入 token，检索编号 R3Q-162508",
@@ -6056,7 +6056,7 @@
      "images": 0,
      "tools": [],
      "params": {
-      "max_completion_tokens": 64
+      "max_completion_tokens": 1024
      },
      "keys": [
       "max_completion_tokens",
@@ -6066,34 +6066,32 @@
      "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"请阅读下面这段长材料，读完只回答：材料最开头出现的编号是什么？只回答编号本身。\\n\\n材料标识 R3Q-162508\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的"
     },
     "status": 200,
-    "finish": "length",
+    "finish": "stop",
     "usage": {
      "prompt_tokens": 489609,
-     "completion_tokens": 64,
-     "total_tokens": 489673,
-     "cached_tokens": 122368,
-     "details.cached_tokens": 122368,
-     "details.cache_write_tokens": 367104
+     "completion_tokens": 60,
+     "total_tokens": 489669,
+     "details.cache_write_tokens": 489472
     },
-    "content_len": 0,
-    "content_head": "",
-    "reasoning_len": 252,
-    "reasoning_head": "The user asks to read long material and answer only: what is the number at the v",
+    "content_len": 10,
+    "content_head": "R3Q-162508",
+    "reasoning_len": 157,
+    "reasoning_head": "The user wants me to identify the number/code at the very beginning of the mater",
     "tools": [],
     "events": 0,
     "done": false,
-    "req_id": "4f84cd1a16967b11fd14095f590fe2c0, c39dfdb5b661cf0172a8c9fb52b334bd",
+    "req_id": "2aba053eec7ccf026651b0f047a219c7, 52340b7cde60a082d0bb7daec8fff1ef",
     "err": null
    },
    "http": {
     "status": 200,
-    "ms": 8809,
-    "req_id": "4f84cd1a16967b11fd14095f590fe2c0, c39dfdb5b661cf0172a8c9fb52b334bd",
+    "ms": 7848,
+    "req_id": "2aba053eec7ccf026651b0f047a219c7, 52340b7cde60a082d0bb7daec8fff1ef",
     "err": null,
-    "brief": "{\"id\": \"chatcmpl-a2a4b6db-3ea8-9043-b4d5-e4f29709f6ed\", \"object\": \"chat.completion\", \"created\": 1796721304, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\"",
-    "body": "{\"id\":\"chatcmpl-a2a4b6db-3ea8-9043-b4d5-e4f29709f6ed\",\"object\":\"chat.completion\",\"created\":1796721304,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The user asks to read long material and answer only: what is the number at the very beginning of the material? Only answer the number itself.\\n\\nNeed inspect material. It starts: \\\"材料标识 R3Q-162508\\\" then Chinese repeated. The question: \\\"材料最开头出现的编号是什么？只回答编号\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":489609,\"completion_tokens\":64,\"total_tokens\":489673,\"cached_tokens\":122368,\"completion_tokens_details\":{\"reasoning_tokens\":64},\"prompt_tokens_details\":{\"cached_tokens\":122368,\"cache_write_tokens\":367104}}}"
+    "brief": "{\"id\": \"chatcmpl-fac90580-2f24-9476-8dfb-4e527a040345\", \"object\": \"chat.completion\", \"created\": 1796723524, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"R3Q-162508\", \"reasonin",
+    "body": "{\"id\":\"chatcmpl-fac90580-2f24-9476-8dfb-4e527a040345\",\"object\":\"chat.completion\",\"created\":1796723524,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"R3Q-162508\",\"reasoning_content\":\"The user wants me to identify the number/code at the very beginning of the material. The material starts with \\\"材料标识 R3Q-162508\\\". So the answer is R3Q-162508.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":489609,\"completion_tokens\":60,\"total_tokens\":489669,\"completion_tokens_details\":{\"reasoning_tokens\":42},\"prompt_tokens_details\":{\"cache_write_tokens\":489472}}}"
    },
-   "assert_verdict": "FAIL",
+   "assert_verdict": "PASS",
    "report_verdict": "达标"
   },
   {
@@ -6296,14 +6294,14 @@
    "verdict": "REC",
    "asserts": [
     {
-     "op": "status",
-     "expect": "400",
-     "actual": 200,
-     "ok": false,
-     "ok_text": "NG"
+     "op": "window_probe",
+     "expect": "1048576",
+     "actual": "400 拒绝受理（窗口 1048576）",
+     "ok": true,
+     "ok_text": "OK"
     }
    ],
-   "note": "超过 1,048,576 窗口应 400",
+   "note": "真超窗探测：目标 >1,048,576 输入 token；400 拒绝或 200 受理且 prompt_tokens 超窗 均判达标",
    "obs": {
     "req": {
      "method": "POST",
@@ -6314,11 +6312,11 @@
      "roles": [
       "user"
      ],
-     "chars": 2099616,
+     "chars": 2360016,
      "images": 0,
      "tools": [],
      "params": {
-      "max_completion_tokens": 32
+      "max_completion_tokens": 1024
      },
      "keys": [
       "max_completion_tokens",
@@ -6327,33 +6325,28 @@
      ],
      "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"材料标识 Z9T-734650\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结"
     },
-    "status": 200,
-    "finish": "length",
-    "usage": {
-     "prompt_tokens": 980158,
-     "completion_tokens": 32,
-     "total_tokens": 980190,
-     "details.cache_write_tokens": 979968
-    },
+    "status": 400,
+    "finish": null,
+    "usage": {},
     "content_len": 0,
     "content_head": "",
-    "reasoning_len": 151,
-    "reasoning_head": "The user has sent a message that consists of a material identifier \"Z9T-734650\" ",
+    "reasoning_len": 0,
+    "reasoning_head": "",
     "tools": [],
     "events": 0,
     "done": false,
-    "req_id": "ec35fa4a1465338fff17f2d31f0d06bf, 38094ba8af3986dbc726fa1c51fbd56e",
-    "err": null
+    "req_id": "e080e4928bf6be6140933c97fb6e11d1",
+    "err": "{\"message\": \"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101717)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
    },
    "http": {
-    "status": 200,
-    "ms": 44645,
-    "req_id": "ec35fa4a1465338fff17f2d31f0d06bf, 38094ba8af3986dbc726fa1c51fbd56e",
-    "err": null,
-    "brief": "{\"id\": \"chatcmpl-5933c473-a933-9d1a-adbb-1d7996865811\", \"object\": \"chat.completion\", \"created\": 1796721350, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\"",
-    "body": "{\"id\":\"chatcmpl-5933c473-a933-9d1a-adbb-1d7996865811\",\"object\":\"chat.completion\",\"created\":1796721350,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"The user has sent a message that consists of a material identifier \\\"Z9T-734650\\\" followed by the same Chinese paragraph repeated thousands of times. The\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":980158,\"completion_tokens\":32,\"total_tokens\":980190,\"completion_tokens_details\":{\"reasoning_tokens\":32},\"prompt_tokens_details\":{\"cache_write_tokens\":979968}}}"
+    "status": 400,
+    "ms": 6997,
+    "req_id": "e080e4928bf6be6140933c97fb6e11d1",
+    "err": "{\"message\": \"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101717)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101717)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+    "body": "{\"error\":{\"message\":\"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101717)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
    },
-   "assert_verdict": "FAIL",
+   "assert_verdict": "PASS",
    "report_verdict": "达标"
   },
   {
@@ -6816,7 +6809,7 @@
     {
      "op": "ttl_expired",
      "expect": "空闲 375s 后不命中",
-     "actual": "hit=None write=None",
+     "actual": "hit=None write=5120",
      "ok": true,
      "ok_text": "OK"
     }
@@ -6825,12 +6818,12 @@
    "chain": null,
    "perf": null,
    "http": {
-    "status": 0,
-    "ms": 180014,
-    "req_id": "",
-    "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)",
-    "brief": "",
-    "body": ""
+    "status": 200,
+    "ms": 278226,
+    "req_id": "065b941d92af5afbad92eaa67b97fdaf, d64270aeca5ce5e9119f5545568222ec",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-b92d6355-f755-906e-a5c9-7f177adf65de\", \"object\": \"chat.completion\", \"created\": 1796723905, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"15",
+    "body": "{\"id\":\"chatcmpl-b92d6355-f755-906e-a5c9-7f177adf65de\",\"object\":\"chat.completion\",\"created\":1796723905,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"150\",\"reasoning_content\":\"We need answer user in Chinese. They provide a long text starting with '材料标识 CACHE-TTL-5M' then repeated sentence many times. Question: '这是第几句话？只回答一个数字。' Need infer what '这' refers to? The prompt includes repeated sentence; likely asks count the number of sentences? We need parse.\\n\\nWe need answer only a number. We need determine how many times the sentence is repeated? User asks \\\"这是第几句话？\\\" meaning \\\"Which sentence is this?\\\" But there is no specific marked sentence except material标识. Maybe task from a benchmark: given material with repeated sentence and question asks \\\"这是第几句话？\\\" It likely expects counting instances of the repeated sentence in the material. Need count exact repetitions of the sentence: \\\"公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。\\\" Actually the material repeats a two-sentence paragraph? Let's inspect.\\n\\nThe text after material标识: It is a sequence of the same paragraph repeated many times. Each repetition contains two Chinese…"
    },
    "obs": {
     "req": {
@@ -6852,20 +6845,25 @@
      ],
      "body": "{\"model\": \"kimi-k3\", \"messages\": [{\"role\": \"user\", \"content\": \"材料标识 CACHE-TTL-5M\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决"
     },
-    "status": 0,
-    "finish": null,
-    "usage": {},
-    "content_len": 0,
-    "content_head": "",
-    "reasoning_len": 0,
-    "reasoning_head": "",
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5146,
+     "completion_tokens": 10159,
+     "total_tokens": 15305,
+     "details.cache_write_tokens": 5120
+    },
+    "content_len": 3,
+    "content_head": "150",
+    "reasoning_len": 42434,
+    "reasoning_head": "We need answer user in Chinese. They provide a long text starting with '材料标识 CAC",
     "tools": [],
     "events": 0,
     "done": false,
-    "req_id": "",
-    "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)"
+    "req_id": "065b941d92af5afbad92eaa67b97fdaf, d64270aeca5ce5e9119f5545568222ec",
+    "err": null
    },
-   "secs": 561.81,
+   "secs": 656.34,
    "assert_verdict": "PASS",
    "report_verdict": "达标"
   },
@@ -6875,22 +6873,22 @@
    "asserts": [
     {
      "op": "ttl_1h_hit",
-     "expect": "375s 后仍命中",
-     "actual": "hit=None write=None",
+     "expect": "375s 后仍命中（渠道不支持 cache_ttl 时记实际行为）",
+     "actual": "status1=200 status2=200 hit=None write=5120",
      "ok": false,
      "ok_text": "NG"
     }
    ],
-   "note": "渠道若不支持 cache_ttl/prompt_cache_key，本条只能反映实际行为",
+   "note": "等待 375s；首次 200，二次 200",
    "chain": null,
    "perf": null,
    "http": {
-    "status": 0,
-    "ms": 180020,
-    "req_id": "",
-    "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)",
-    "brief": "",
-    "body": ""
+    "status": 200,
+    "ms": 252020,
+    "req_id": "bfbdbf8fa2de1389aae09e706bc80b6d, db5f55e9916cd4c4f89f6a2512b94251",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-817a4f22-9439-9930-ba1c-2f2a0ad1d7af\", \"object\": \"chat.completion\", \"created\": 1796723910, \"model\": \"kimi-k3\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"10",
+    "body": "{\"id\":\"chatcmpl-817a4f22-9439-9930-ba1c-2f2a0ad1d7af\",\"object\":\"chat.completion\",\"created\":1796723910,\"model\":\"kimi-k3\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"100\",\"reasoning_content\":\"The user is asking \\\"这是第几句话？\\\" (Which sentence is this?) and wants only a number as answer.\\n\\nLooking at the material, there's a repeated sentence. Let me count how many times the sentence is repeated.\\n\\nThe sentence pattern is: \\\"公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。\\\"\\n\\nWait, the question is ambiguous. \\\"这是第几句话？\\\" - \\\"Which sentence is this?\\\" \\n\\nActually, re-reading: the material has a label \\\"材料标识 CACHE-TTL-1H\\\" and then many repeated sentences. The question asks \\\"这是第几句话？只回答一个数字。\\\"\\n\\nHmm, this seems like a counting task. But \\\"这\\\" refers to what? There's no specific sentence marked. \\n\\nWait, maybe the question is asking how many sentences are in the material? Or maybe it's a test where I need to count something.\\n\\nActually, looking again: \\\"问题：这是第几句话？只回答一个数字。\\\" \\n\\nThis is strange. The material is one big block with repeated content. The phrase \\\"这是第几句话\\\" might be asking about a specific instance, but there's no pointer.\\n\\nLet…"
    },
    "obs": {
     "req": {
@@ -6916,20 +6914,25 @@
      ],
      "body": "{\"model\": \"kimi-k3\", \"messages\": [{\"role\": \"user\", \"content\": \"材料标识 CACHE-TTL-1H\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决"
     },
-    "status": 0,
-    "finish": null,
-    "usage": {},
-    "content_len": 0,
-    "content_head": "",
-    "reasoning_len": 0,
-    "reasoning_head": "",
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5146,
+     "completion_tokens": 9262,
+     "total_tokens": 14408,
+     "details.cache_write_tokens": 5120
+    },
+    "content_len": 3,
+    "content_head": "100",
+    "reasoning_len": 37746,
+    "reasoning_head": "The user is asking \"这是第几句话？\" (Which sentence is this?) and wants only a number a",
     "tools": [],
     "events": 0,
     "done": false,
-    "req_id": "",
-    "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)"
+    "req_id": "bfbdbf8fa2de1389aae09e706bc80b6d, db5f55e9916cd4c4f89f6a2512b94251",
+    "err": null
    },
-   "secs": 558.81,
+   "secs": 630.81,
    "assert_verdict": "FAIL",
    "report_verdict": "未达标"
   },
@@ -7572,14 +7575,14 @@
      "ok_text": "OK"
     },
     {
-     "op": "content_has",
+     "op": "text_has_digits",
      "expect": "362880",
-     "actual": "9! = 9×8×7×6×5×4×3×2×1；也可由 10! = 3,628,800 除以 10 得到。  \n答案是：**362,880**",
-     "ok": false,
-     "ok_text": "NG"
+     "actual": "推理：\\(8! = 40320\\)，所以 \\(9! = 40320 \\times 9 = 362880\\)。\n\n答案：**362880**\n用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 362880。可以简短展示连乘或从已知8!",
+     "ok": true,
+     "ok_text": "OK"
     }
    ],
-   "note": "effort=high；9! = 362880",
+   "note": "effort=high；9! = 362880（官方实测写作 362,880，按数字归一判）",
    "obs": {
     "req": {
      "method": "POST",
@@ -7608,33 +7611,33 @@
     "finish": "end_turn",
     "usage": {
      "prompt_tokens": 101,
-     "completion_tokens": 123,
-     "total_tokens": 224,
+     "completion_tokens": 109,
+     "total_tokens": 210,
      "input_tokens": 101,
-     "output_tokens": 123,
+     "output_tokens": 109,
      "cached_tokens": 0,
      "cache_read_input_tokens": 0,
      "cache_creation_input_tokens": 0
     },
-    "content_len": 70,
-    "content_head": "9! = 9×8×7×6×5×4×3×2×1；也可由 10! = 3,628,800 除以 10 得到。  \n答案是：**362,880**",
-    "reasoning_len": 91,
-    "reasoning_head": "用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 9×8×7×6×5×4×3×2×1。已知10!=3628800，除以10得362880。先简短推理，再",
+    "content_len": 69,
+    "content_head": "推理：\\(8! = 40320\\)，所以 \\(9! = 40320 \\times 9 = 362880\\)。\n\n答案：**362880**",
+    "reasoning_len": 102,
+    "reasoning_head": "用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 362880。可以简短展示连乘或从已知8! =40320，乘9 =362880。需要中文回答。确保先简",
     "tools": [],
     "events": 0,
     "done": false,
-    "req_id": "3c91dd5d99becd0bb559711ed19db9e6, 01a44efe72477f1951aedbd2403a9407",
+    "req_id": "dbf84afed7a4a9ae0a985c0dcf4a152f, 3db058b1617e24860cab5aeb37545233",
     "err": null
    },
    "http": {
     "status": 200,
-    "ms": 6746,
-    "req_id": "3c91dd5d99becd0bb559711ed19db9e6, 01a44efe72477f1951aedbd2403a9407",
+    "ms": 6019,
+    "req_id": "dbf84afed7a4a9ae0a985c0dcf4a152f, 3db058b1617e24860cab5aeb37545233",
     "err": null,
-    "brief": "{\"id\": \"chatcmpl-0e7a989c3e55dbb71d91ee038\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 9×8×7×6×5×4×3×2×1。已知10!=3628800，除以10得362880。先简短推理，再给数字。最终中文简",
-    "body": "{\"id\":\"chatcmpl-0e7a989c3e55dbb71d91ee038\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 9×8×7×6×5×4×3×2×1。已知10!=3628800，除以10得362880。先简短推理，再给数字。最终中文简洁。\"},{\"type\":\"text\",\"text\":\"9! = 9×8×7×6×5×4×3×2×1；也可由 10! = 3,628,800 除以 10 得到。  \\n答案是：**362,880**\"}],\"model\":\"kimi-k3\",\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":101,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":123,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens_details\":{\"thinking_tokens\":65},\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":101,\"cached_tokens\":0,\"completion_tokens\":123,\"total_tokens\":224}}"
+    "brief": "{\"id\": \"chatcmpl-0e7a9c7569b2413099ac7e7f7\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 362880。可以简短展示连乘或从已知8! =40320，乘9 =362880。需要中文回答。确保先简短推理再给数字。不",
+    "body": "{\"id\":\"chatcmpl-0e7a9c7569b2413099ac7e7f7\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"用户问9的阶乘，要求先简短推理再给数字。需要计算9! = 362880。可以简短展示连乘或从已知8! =40320，乘9 =362880。需要中文回答。确保先简短推理再给数字。不要额外复杂。最终包含数字。\"},{\"type\":\"text\",\"text\":\"推理：\\\\(8! = 40320\\\\)，所以 \\\\(9! = 40320 \\\\times 9 = 362880\\\\)。\\n\\n答案：**362880**\"}],\"model\":\"kimi-k3\",\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"usage\":{\"input_tokens\":101,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":109,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens_details\":{\"thinking_tokens\":65},\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"prompt_tokens\":101,\"cached_tokens\":0,\"completion_tokens\":109,\"total_tokens\":210}}"
    },
-   "assert_verdict": "FAIL",
+   "assert_verdict": "PASS",
    "report_verdict": "达标"
   },
   {
