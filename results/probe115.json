@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "model": "kimi-k3.1-pro",
+  "base_url": "http://www.pinducloud.com.cn",
+  "key_source": "env:PINDU_CN_TOKEN(+channel pin)",
+  "mode": "judge",
+  "started": "2026-12-08 15:12:34",
+  "finished": "2026-12-08 15:12:36",
+  "elapsed_s": 1.1,
+  "requests": 1,
+  "catalog": "admission_cases_vendor119.json",
+  "flags": {
+   "include_heavy": false,
+   "allow_wait": false,
+   "perf_samples": 5,
+   "only": "C-001",
+   "group": ""
+  },
+  "note": "断言按报告验收标准判定；REC 只记录证据不下结论；GATED 表示被成本闸门拦住"
+ },
+ "counts": {
+  "FAIL": 1
+ },
+ "overall": "FAIL",
+ "report_agreement": {
+  "agree": 0,
+  "mismatch": [
+   {
+    "id": "C-001",
+    "mine": "未达标",
+    "report": "达标"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "C-001",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 404,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"Invalid URL (GET /v1/chat/completions)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": \"\"}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "删掉 model 字段",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 404,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "97887ce85e71435176574ac60e722d19",
+    "err": "{\"message\": \"Invalid URL (GET /v1/chat/completions)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": \"\"}"
+   },
+   "http": {
+    "status": 404,
+    "ms": 1117,
+    "req_id": "97887ce85e71435176574ac60e722d19",
+    "err": "{\"message\": \"Invalid URL (GET /v1/chat/completions)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": \"\"}",
+    "brief": "{\"error\": {\"message\": \"Invalid URL (GET /v1/chat/completions)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": \"\"}}"
+   },
+   "report_verdict": "达标"
+  }
+ ]
+}

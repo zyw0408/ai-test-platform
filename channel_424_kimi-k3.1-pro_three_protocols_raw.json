@@ -1,0 +1,1740 @@
+{
+  "channel_id": 424,
+  "channel_name": "",
+  "model": "kimi-k3.1-pro",
+  "gateway": "https://pinducloud.com.cn",
+  "pinned_key_masked": "sk-***-424",
+  "prompt": "1+1=? 用一句话回答。",
+  "captured_at_epoch": 1794818354,
+  "captured_at_local": "2026-11-16 16:39:14",
+  "requests": {
+    "chat_nonstream": {
+      "url": "https://pinducloud.com.cn/v1/chat/completions",
+      "request_body": {
+        "model": "kimi-k3.1-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "stream": false
+      },
+      "mode": "non-stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 08:39:16 GMT",
+        "content-type": "application/json",
+        "content-length": "1385",
+        "connection": "close",
+        "access-control-allow-headers": "Content-Type, Authorization, X-Request-ID",
+        "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=2592000",
+        "msh-usage-cache-write-tokens-1h": "0",
+        "msh-usage-cache-write-tokens-5m": "0",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "vary": "Accept-Encoding",
+        "via": "1.1 Caddy",
+        "x-content-type-options": "nosniff",
+        "x-new-api-cache-write-usage": "final",
+        "x-new-api-version": "v1.0.0-rc.47+lmwlai.20261116.9-three-protocol-limits",
+        "x-oneapi-request-id": "202611160839143574079728268d9d6mfGeXKVi",
+        "x-request-id": "adacfb610de461f5c2e907266017173e",
+        "x-trace-id": "dc7c3ee3bff8434192c51b5aa550cb47"
+      },
+      "duration_sec": 2.544,
+      "raw_body_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"1+1=2。\",\"reasoning_content\":\"我们需要回答中文一句话。简单：1+1=2。只需一句话。\",\"role\":\"assistant\"}}],\"created\":1794818356,\"id\":\"dc7c3ee3-bff8-4341-92c5-1b5aa550cb47\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":94,\"completion_tokens\":23,\"total_tokens\":117,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"completion_tokens_details\":{\"reasoning_tokens\":16},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"official_prompt_tokens_status\":\"ready\",\"official_prompt_tokens\":94,\"official_prompt_tokens_source\":\"moonshot_reference_encoder\",\"official_prompt_tokens_encoder\":\"d9e99b0792a5e93b78ea9bea62a68167e36ddd9e\",\"official_prompt_tokens_billable\":false,\"upstream_usage\":{\"prompt_tokens\":81,\"completion_tokens\":23,\"total_tokens\":104,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"cache_creation_input_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":16},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"prompt_tokens_source\":\"moonshot_reference_encoder\",\"billing_token_count_basis\":\"upstream_usage\",\"cache_token_count_basis\":\"upstream_usage\"}}",
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "1+1=2。",
+              "reasoning_content": "我们需要回答中文一句话。简单：1+1=2。只需一句话。",
+              "role": "assistant"
+            }
+          }
+        ],
+        "created": 1794818356,
+        "id": "dc7c3ee3-bff8-4341-92c5-1b5aa550cb47",
+        "model": "kimi-k3.1-pro",
+        "object": "chat.completion",
+        "usage": {
+          "prompt_tokens": 94,
+          "completion_tokens": 23,
+          "total_tokens": 117,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "official_prompt_tokens_status": "ready",
+          "official_prompt_tokens": 94,
+          "official_prompt_tokens_source": "moonshot_reference_encoder",
+          "official_prompt_tokens_encoder": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+          "official_prompt_tokens_billable": false,
+          "upstream_usage": {
+            "prompt_tokens": 81,
+            "completion_tokens": 23,
+            "total_tokens": 104,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "cache_creation_input_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "prompt_tokens_source": "moonshot_reference_encoder",
+          "billing_token_count_basis": "upstream_usage",
+          "cache_token_count_basis": "upstream_usage"
+        }
+      },
+      "name": "chat_nonstream",
+      "summary": {
+        "top_level_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "usage"
+        ],
+        "usage_keys": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens",
+          "prompt_tokens_details",
+          "completion_tokens_details",
+          "cache_creation",
+          "official_prompt_tokens_status",
+          "official_prompt_tokens",
+          "official_prompt_tokens_source",
+          "official_prompt_tokens_encoder",
+          "official_prompt_tokens_billable",
+          "upstream_usage",
+          "prompt_tokens_source",
+          "billing_token_count_basis",
+          "cache_token_count_basis"
+        ],
+        "usage": {
+          "prompt_tokens": 94,
+          "completion_tokens": 23,
+          "total_tokens": 117,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "official_prompt_tokens_status": "ready",
+          "official_prompt_tokens": 94,
+          "official_prompt_tokens_source": "moonshot_reference_encoder",
+          "official_prompt_tokens_encoder": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+          "official_prompt_tokens_billable": false,
+          "upstream_usage": {
+            "prompt_tokens": 81,
+            "completion_tokens": 23,
+            "total_tokens": 104,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "cache_creation_input_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "prompt_tokens_source": "moonshot_reference_encoder",
+          "billing_token_count_basis": "upstream_usage",
+          "cache_token_count_basis": "upstream_usage"
+        },
+        "choices0_keys": [
+          "finish_reason",
+          "index",
+          "message"
+        ],
+        "choices0_message_keys": [
+          "content",
+          "reasoning_content",
+          "role"
+        ],
+        "finish_reason": "stop"
+      }
+    },
+    "chat_stream": {
+      "url": "https://pinducloud.com.cn/v1/chat/completions",
+      "request_body": {
+        "model": "kimi-k3.1-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "stream": true
+      },
+      "mode": "stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 08:39:18 GMT",
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "close",
+        "cache-control": "no-cache",
+        "msh-usage-cache-write-tokens-1h": "0",
+        "msh-usage-cache-write-tokens-5m": "0",
+        "x-new-api-version": "v1.0.0-rc.35-custom.14",
+        "x-oneapi-request-id": "202611160839167795574498268d9d6enDuTQXD",
+        "x-request-id": "ab417651e7ce8e3f31bab843e1519a65"
+      },
+      "duration_sec": 2.01,
+      "ttft_sec": 1.556,
+      "raw_sse_lines": [
+        {
+          "t": 1.556,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.556,
+          "line": ""
+        },
+        {
+          "t": 1.586,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"The\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.586,
+          "line": ""
+        },
+        {
+          "t": 1.596,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" user asks a\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.596,
+          "line": ""
+        },
+        {
+          "t": 1.615,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" simple question\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.615,
+          "line": ""
+        },
+        {
+          "t": 1.646,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" in\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.646,
+          "line": ""
+        },
+        {
+          "t": 1.656,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Chinese: \\\"1+\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.656,
+          "line": ""
+        },
+        {
+          "t": 1.696,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1=? 用一句话\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.696,
+          "line": ""
+        },
+        {
+          "t": 1.696,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"回答。\\\" Answer\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.696,
+          "line": ""
+        },
+        {
+          "t": 1.715,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" in one sentence\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.715,
+          "line": ""
+        },
+        {
+          "t": 1.736,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\n\\nI\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.736,
+          "line": ""
+        },
+        {
+          "t": 1.775,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" should answer conc\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.775,
+          "line": ""
+        },
+        {
+          "t": 1.775,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"isely in one sentence.\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.775,
+          "line": ""
+        },
+        {
+          "t": 1.804,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Note I\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.804,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"'m Kimi by\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.838,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Moonshot AI. But\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.838,
+          "line": ""
+        },
+        {
+          "t": 1.847,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" the system prompt\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.847,
+          "line": ""
+        },
+        {
+          "t": 1.876,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" says reasoning\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.876,
+          "line": ""
+        },
+        {
+          "t": 1.907,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" visible\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.907,
+          "line": ""
+        },
+        {
+          "t": 1.916,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\", version\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.916,
+          "line": ""
+        },
+        {
+          "t": 1.936,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" unconfirmed — that's about\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.936,
+          "line": ""
+        },
+        {
+          "t": 1.956,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" identity, not\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.956,
+          "line": ""
+        },
+        {
+          "t": 1.956,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" needed here.\\n\\nAnswer:\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.956,
+          "line": ""
+        },
+        {
+          "t": 1.956,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" 1+1=2\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.956,
+          "line": ""
+        },
+        {
+          "t": 1.986,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"。\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.986,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"+\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"=\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"2\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"。\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\"}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: {\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"object\":\"chat.completion.chunk\",\"created\":1794818358,\"model\":\"kimi-k3.1-pro\",\"system_fingerprint\":\"\",\"choices\":[],\"usage\":{\"prompt_tokens\":94,\"completion_tokens\":82,\"total_tokens\":176,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"cache_write_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":75},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"official_prompt_tokens_status\":\"ready\",\"official_prompt_tokens\":94,\"official_prompt_tokens_source\":\"moonshot_reference_encoder\",\"official_prompt_tokens_encoder\":\"d9e99b0792a5e93b78ea9bea62a68167e36ddd9e\",\"official_prompt_tokens_billable\":false,\"upstream_usage\":{\"prompt_tokens\":81,\"completion_tokens\":82,\"total_tokens\":163,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":75},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"prompt_tokens_source\":\"moonshot_reference_encoder\",\"billing_token_count_basis\":\"upstream_usage\",\"cache_token_count_basis\":\"upstream_usage\"}}"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        },
+        {
+          "t": 1.992,
+          "line": "data: [DONE]"
+        },
+        {
+          "t": 1.992,
+          "line": ""
+        }
+      ],
+      "raw_sse_text": "data: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"The\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" user asks a\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" simple question\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" in\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Chinese: \\\"1+\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"1=? 用一句话\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"回答。\\\" Answer\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" in one sentence\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\".\\n\\nI\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" should answer conc\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"isely in one sentence.\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Note I\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"'m Kimi by\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" Moonshot AI. But\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" the system prompt\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" says reasoning\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" visible\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\", version\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" unconfirmed — that's about\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" identity, not\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" needed here.\\n\\nAnswer:\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\" 1+1=2\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"reasoning_content\":\"。\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"+\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"1\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"=\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"2\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"。\"}}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"finish_reason\":\"stop\"}],\"created\":1794818358,\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"model\":\"kimi-k3.1-pro\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"id\":\"2bdfc67b-8b80-4429-a8bc-1f73ffe54c0a\",\"object\":\"chat.completion.chunk\",\"created\":1794818358,\"model\":\"kimi-k3.1-pro\",\"system_fingerprint\":\"\",\"choices\":[],\"usage\":{\"prompt_tokens\":94,\"completion_tokens\":82,\"total_tokens\":176,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"cache_write_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":75},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"official_prompt_tokens_status\":\"ready\",\"official_prompt_tokens\":94,\"official_prompt_tokens_source\":\"moonshot_reference_encoder\",\"official_prompt_tokens_encoder\":\"d9e99b0792a5e93b78ea9bea62a68167e36ddd9e\",\"official_prompt_tokens_billable\":false,\"upstream_usage\":{\"prompt_tokens\":81,\"completion_tokens\":82,\"total_tokens\":163,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":75},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"prompt_tokens_source\":\"moonshot_reference_encoder\",\"billing_token_count_basis\":\"upstream_usage\",\"cache_token_count_basis\":\"upstream_usage\"}}\n\ndata: [DONE]\n",
+      "name": "chat_stream",
+      "summary": {
+        "line_count": 66,
+        "event_types": [],
+        "event_count": 0,
+        "data_count": 33,
+        "has_done_sentinel": true
+      }
+    },
+    "anthropic_nonstream": {
+      "url": "https://pinducloud.com.cn/v1/messages",
+      "request_body": {
+        "model": "kimi-k3.1-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "max_tokens": 128,
+        "stream": false
+      },
+      "mode": "non-stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 08:39:20 GMT",
+        "content-type": "application/json",
+        "content-length": "356",
+        "connection": "close",
+        "access-control-allow-headers": "Content-Type, Authorization, X-Request-ID",
+        "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=2592000",
+        "msh-usage-cache-write-tokens-1h": "0",
+        "msh-usage-cache-write-tokens-5m": "0",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "vary": "Accept-Encoding",
+        "via": "1.1 Caddy",
+        "x-content-type-options": "nosniff",
+        "x-new-api-cache-write-usage": "final",
+        "x-new-api-version": "v1.0.0-rc.47+lmwlai.20261116.9-three-protocol-limits",
+        "x-oneapi-request-id": "202611160839188134773618268d9d6oqNa8pHw",
+        "x-request-id": "6c0b95abf4016fa0e19de2a3509c7370",
+        "x-trace-id": "8c8eb8111038444fa7cffb170c5b6099"
+      },
+      "duration_sec": 1.871,
+      "raw_body_text": "{\"id\":\"8c8eb811-1038-444f-a7cf-fb170c5b6099\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"1+1=2。\"}],\"stop_reason\":\"end_turn\",\"model\":\"kimi-k3.1-pro\",\"usage\":{\"input_tokens\":94,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":7,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0}}",
+      "body": {
+        "id": "8c8eb811-1038-444f-a7cf-fb170c5b6099",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "1+1=2。"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "model": "kimi-k3.1-pro",
+        "usage": {
+          "input_tokens": 94,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 7,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        }
+      },
+      "name": "anthropic_nonstream",
+      "summary": {
+        "top_level_keys": [
+          "id",
+          "type",
+          "role",
+          "content",
+          "stop_reason",
+          "model",
+          "usage"
+        ],
+        "usage_keys": [
+          "input_tokens",
+          "cache_creation_input_tokens",
+          "cache_read_input_tokens",
+          "output_tokens",
+          "claude_cache_creation_5_m_tokens",
+          "claude_cache_creation_1_h_tokens"
+        ],
+        "usage": {
+          "input_tokens": 94,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 7,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "content_block_types": [
+          "text"
+        ],
+        "content0_keys": [
+          "type",
+          "text"
+        ],
+        "stop_reason": "end_turn"
+      }
+    },
+    "anthropic_stream": {
+      "url": "https://pinducloud.com.cn/v1/messages",
+      "request_body": {
+        "model": "kimi-k3.1-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "max_tokens": 128,
+        "stream": true
+      },
+      "mode": "stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 08:39:21 GMT",
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "close",
+        "cache-control": "no-cache",
+        "msh-usage-cache-write-tokens-1h": "0",
+        "msh-usage-cache-write-tokens-5m": "0",
+        "x-new-api-version": "v1.0.0-rc.35-custom.14",
+        "x-oneapi-request-id": "202611160839206732219838268d9d6Gq6ZYU53",
+        "x-request-id": "8c0cf3004e2a978a672249efcb1ace2c"
+      },
+      "duration_sec": 1.727,
+      "ttft_sec": 1.342,
+      "raw_sse_lines": [
+        {
+          "t": 1.342,
+          "line": "event: message_start"
+        },
+        {
+          "t": 1.342,
+          "line": "data: {\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"model\":\"kimi-k3.1-pro\",\"usage\":{\"input_tokens\":13,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"role\":\"assistant\",\"id\":\"1a4bf6df-f513-40a7-b5a5-fbe4ee8ff41c\",\"content\":[]}}"
+        },
+        {
+          "t": 1.342,
+          "line": ""
+        },
+        {
+          "t": 1.342,
+          "line": ""
+        },
+        {
+          "t": 1.43,
+          "line": "event: content_block_start"
+        },
+        {
+          "t": 1.43,
+          "line": "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+        },
+        {
+          "t": 1.43,
+          "line": ""
+        },
+        {
+          "t": 1.43,
+          "line": ""
+        },
+        {
+          "t": 1.43,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.43,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"我们需要\"}}"
+        },
+        {
+          "t": 1.43,
+          "line": ""
+        },
+        {
+          "t": 1.43,
+          "line": ""
+        },
+        {
+          "t": 1.433,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.433,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答用户中文\"}}"
+        },
+        {
+          "t": 1.433,
+          "line": ""
+        },
+        {
+          "t": 1.433,
+          "line": ""
+        },
+        {
+          "t": 1.433,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.433,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"问题：“1\"}}"
+        },
+        {
+          "t": 1.433,
+          "line": ""
+        },
+        {
+          "t": 1.433,
+          "line": ""
+        },
+        {
+          "t": 1.433,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.433,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+1=? 用一句话\"}}"
+        },
+        {
+          "t": 1.433,
+          "line": ""
+        },
+        {
+          "t": 1.433,
+          "line": ""
+        },
+        {
+          "t": 1.519,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.519,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答。” 需要一句话\"}}"
+        },
+        {
+          "t": 1.519,
+          "line": ""
+        },
+        {
+          "t": 1.519,
+          "line": ""
+        },
+        {
+          "t": 1.519,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.519,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答\"}}"
+        },
+        {
+          "t": 1.519,
+          "line": ""
+        },
+        {
+          "t": 1.519,
+          "line": ""
+        },
+        {
+          "t": 1.519,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.519,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。直接\"}}"
+        },
+        {
+          "t": 1.519,
+          "line": ""
+        },
+        {
+          "t": 1.519,
+          "line": ""
+        },
+        {
+          "t": 1.52,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.52,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"：\"}}"
+        },
+        {
+          "t": 1.52,
+          "line": ""
+        },
+        {
+          "t": 1.52,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.611,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1+1\"}}"
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.611,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=2。用\"}}"
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.611,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一句话。可以\"}}"
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.611,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"简单\"}}"
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.611,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.676,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。注意\"}}"
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.676,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一句话\"}}"
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.676,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。最终\"}}"
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.676,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"只答\"}}"
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.676,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.717,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。\"}}"
+        },
+        {
+          "t": 1.717,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": "event: content_block_stop"
+        },
+        {
+          "t": 1.717,
+          "line": "data: {\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "t": 1.717,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": "event: content_block_start"
+        },
+        {
+          "t": 1.717,
+          "line": "data: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "t": 1.717,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": ""
+        },
+        {
+          "t": 1.717,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"=\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"。\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: content_block_stop"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"content_block_stop\",\"index\":1}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: message_delta"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"message_delta\",\"usage\":{\"input_tokens\":94,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":48,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"delta\":{\"stop_reason\":\"end_turn\"}}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": "event: message_stop"
+        },
+        {
+          "t": 1.718,
+          "line": "data: {\"type\":\"message_stop\"}"
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        },
+        {
+          "t": 1.718,
+          "line": ""
+        }
+      ],
+      "raw_sse_text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"model\":\"kimi-k3.1-pro\",\"usage\":{\"input_tokens\":13,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"role\":\"assistant\",\"id\":\"1a4bf6df-f513-40a7-b5a5-fbe4ee8ff41c\",\"content\":[]}}\n\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"我们需要\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答用户中文\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"问题：“1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+1=? 用一句话\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答。” 需要一句话\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。直接\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"：\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1+1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=2。用\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一句话。可以\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"简单\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。注意\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一句话\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。最终\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"只答\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。\"}}\n\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"=\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"。\"}}\n\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":1}\n\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"usage\":{\"input_tokens\":94,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":48,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"delta\":{\"stop_reason\":\"end_turn\"}}\n\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",
+      "name": "anthropic_stream",
+      "summary": {
+        "line_count": 120,
+        "event_types": [
+          "content_block_delta",
+          "content_block_start",
+          "content_block_stop",
+          "message_delta",
+          "message_start",
+          "message_stop"
+        ],
+        "event_count": 30,
+        "data_count": 30,
+        "has_done_sentinel": false
+      }
+    },
+    "responses_nonstream": {
+      "url": "https://pinducloud.com.cn/v1/responses",
+      "request_body": {
+        "model": "kimi-k3.1-pro",
+        "input": "1+1=? 用一句话回答。",
+        "stream": false
+      },
+      "mode": "non-stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 08:39:24 GMT",
+        "content-type": "application/json",
+        "content-length": "2080",
+        "connection": "close",
+        "access-control-allow-headers": "Content-Type, Authorization, X-Request-ID",
+        "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "access-control-allow-origin": "*",
+        "alt-svc": "h3=\":443\"; ma=2592000",
+        "msh-usage-cache-write-tokens-1h": "0",
+        "msh-usage-cache-write-tokens-5m": "0",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "vary": "Accept-Encoding",
+        "via": "1.1 Caddy",
+        "x-content-type-options": "nosniff",
+        "x-new-api-cache-write-usage": "final",
+        "x-new-api-version": "v1.0.0-rc.47+lmwlai.20261116.9-three-protocol-limits",
+        "x-oneapi-request-id": "202611160839225077842698268d9d6cfhSTNyU",
+        "x-request-id": "cd2c2eeb093b0dd3e094064574671ac3",
+        "x-trace-id": "4d22e8f9f4914f5bac21f84c76fcc1c6"
+      },
+      "duration_sec": 2.06,
+      "raw_body_text": "{\"id\":\"chatcmpl-202611160839225403300038268d9d6VjrXx0yP\",\"object\":\"response\",\"created_at\":1794818363,\"status\":\"completed\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":0,\"model\":\"kimi-k3.1-pro\",\"output\":[{\"content\":[{\"annotations\":[],\"text\":\"1+1等于2。\",\"type\":\"output_text\"}],\"id\":\"chatcmpl-202611160839225403300038268d9d6VjrXx0yP_msg_0\",\"quality\":\"\",\"role\":\"assistant\",\"size\":\"\",\"status\":\"completed\",\"type\":\"message\"},{\"content\":[{\"annotations\":null,\"text\":\"We need answer in Chinese one sentence. Need maybe \\\"1+1等于2。\\\" That's one sentence.\",\"type\":\"summary_text\"}],\"id\":\"chatcmpl-202611160839225403300038268d9d6VjrXx0yP_reasoning_0\",\"quality\":\"\",\"role\":\"\",\"size\":\"\",\"status\":\"completed\",\"type\":\"reasoning\"}],\"parallel_tool_calls\":false,\"previous_response_id\":null,\"reasoning\":null,\"store\":false,\"temperature\":0,\"tool_choice\":null,\"tools\":null,\"top_p\":0,\"truncation\":null,\"usage\":{\"prompt_tokens\":39,\"completion_tokens\":29,\"total_tokens\":68,\"billing_usage\":{\"source\":\"oai_chat\",\"semantic\":\"openai\",\"openai_usage\":{\"prompt_tokens\":39,\"completion_tokens\":29,\"total_tokens\":68,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":22},\"input_tokens\":0,\"output_tokens\":0,\"input_tokens_details\":null,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0}},\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":22},\"input_tokens\":39,\"output_tokens\":29,\"input_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"user\":null,\"metadata\":null}",
+      "body": {
+        "id": "chatcmpl-202611160839225403300038268d9d6VjrXx0yP",
+        "object": "response",
+        "created_at": 1794818363,
+        "status": "completed",
+        "incomplete_details": null,
+        "instructions": null,
+        "max_output_tokens": 0,
+        "model": "kimi-k3.1-pro",
+        "output": [
+          {
+            "content": [
+              {
+                "annotations": [],
+                "text": "1+1等于2。",
+                "type": "output_text"
+              }
+            ],
+            "id": "chatcmpl-202611160839225403300038268d9d6VjrXx0yP_msg_0",
+            "quality": "",
+            "role": "assistant",
+            "size": "",
+            "status": "completed",
+            "type": "message"
+          },
+          {
+            "content": [
+              {
+                "annotations": null,
+                "text": "We need answer in Chinese one sentence. Need maybe \"1+1等于2。\" That's one sentence.",
+                "type": "summary_text"
+              }
+            ],
+            "id": "chatcmpl-202611160839225403300038268d9d6VjrXx0yP_reasoning_0",
+            "quality": "",
+            "role": "",
+            "size": "",
+            "status": "completed",
+            "type": "reasoning"
+          }
+        ],
+        "parallel_tool_calls": false,
+        "previous_response_id": null,
+        "reasoning": null,
+        "store": false,
+        "temperature": 0,
+        "tool_choice": null,
+        "tools": null,
+        "top_p": 0,
+        "truncation": null,
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 29,
+          "total_tokens": 68,
+          "billing_usage": {
+            "source": "oai_chat",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 39,
+              "completion_tokens": 29,
+              "total_tokens": 68,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 22
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 22
+          },
+          "input_tokens": 39,
+          "output_tokens": 29,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "user": null,
+        "metadata": null
+      },
+      "name": "responses_nonstream",
+      "summary": {
+        "top_level_keys": [
+          "id",
+          "object",
+          "created_at",
+          "status",
+          "incomplete_details",
+          "instructions",
+          "max_output_tokens",
+          "model",
+          "output",
+          "parallel_tool_calls",
+          "previous_response_id",
+          "reasoning",
+          "store",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p",
+          "truncation",
+          "usage",
+          "user",
+          "metadata"
+        ],
+        "usage_keys": [
+          "prompt_tokens",
+          "completion_tokens",
+          "total_tokens",
+          "billing_usage",
+          "prompt_tokens_details",
+          "completion_tokens_details",
+          "input_tokens",
+          "output_tokens",
+          "input_tokens_details",
+          "cache_creation",
+          "claude_cache_creation_5_m_tokens",
+          "claude_cache_creation_1_h_tokens"
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 29,
+          "total_tokens": 68,
+          "billing_usage": {
+            "source": "oai_chat",
+            "semantic": "openai",
+            "openai_usage": {
+              "prompt_tokens": 39,
+              "completion_tokens": 29,
+              "total_tokens": 68,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0
+              },
+              "completion_tokens_details": {
+                "text_tokens": 0,
+                "audio_tokens": 0,
+                "image_tokens": 0,
+                "reasoning_tokens": 22
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "input_tokens_details": null,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "claude_cache_creation_5_m_tokens": 0,
+              "claude_cache_creation_1_h_tokens": 0
+            }
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0
+          },
+          "completion_tokens_details": {
+            "text_tokens": 0,
+            "audio_tokens": 0,
+            "image_tokens": 0,
+            "reasoning_tokens": 22
+          },
+          "input_tokens": 39,
+          "output_tokens": 29,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "output_types": [
+          "message",
+          "reasoning"
+        ],
+        "output0_keys": [
+          "content",
+          "id",
+          "quality",
+          "role",
+          "size",
+          "status",
+          "type"
+        ],
+        "output_message_content0_keys": [
+          "annotations",
+          "text",
+          "type"
+        ]
+      }
+    },
+    "responses_stream": {
+      "url": "https://pinducloud.com.cn/v1/responses",
+      "request_body": {
+        "model": "kimi-k3.1-pro",
+        "input": "1+1=? 用一句话回答。",
+        "stream": true
+      },
+      "mode": "stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 08:39:25 GMT",
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "close",
+        "cache-control": "no-cache",
+        "msh-usage-cache-write-tokens-1h": "0",
+        "msh-usage-cache-write-tokens-5m": "0",
+        "x-new-api-version": "v1.0.0-rc.35-custom.14",
+        "x-oneapi-request-id": "202611160839244768279048268d9d6ROLtBd65",
+        "x-request-id": "fff99540a18aef8ab2c44f35b7162a1d"
+      },
+      "duration_sec": 1.771,
+      "ttft_sec": 1.527,
+      "raw_sse_lines": [
+        {
+          "t": 1.527,
+          "line": "event: response.created"
+        },
+        {
+          "t": 1.527,
+          "line": "data: {\"type\":\"response.created\",\"response\":{\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS\",\"object\":\"response\",\"created_at\":1794818365,\"status\":\"in_progress\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":0,\"model\":\"kimi-k3.1-pro\",\"output\":[],\"parallel_tool_calls\":false,\"previous_response_id\":null,\"reasoning\":null,\"store\":false,\"temperature\":0,\"tool_choice\":null,\"tools\":null,\"top_p\":0,\"truncation\":null,\"usage\":null,\"user\":null,\"metadata\":null}}"
+        },
+        {
+          "t": 1.527,
+          "line": ""
+        },
+        {
+          "t": 1.527,
+          "line": "event: response.output_item.added"
+        },
+        {
+          "t": 1.527,
+          "line": "data: {\"type\":\"response.output_item.added\",\"item\":{\"type\":\"reasoning\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"status\":\"in_progress\",\"role\":\"\",\"content\":[],\"quality\":\"\",\"size\":\"\"},\"output_index\":0}"
+        },
+        {
+          "t": 1.527,
+          "line": ""
+        },
+        {
+          "t": 1.527,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.527,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"我们需要\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.527,
+          "line": ""
+        },
+        {
+          "t": 1.546,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.546,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"回答中文一句话\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.546,
+          "line": ""
+        },
+        {
+          "t": 1.56,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.56,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"，问题\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.56,
+          "line": ""
+        },
+        {
+          "t": 1.596,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.596,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"1+1=?\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.596,
+          "line": ""
+        },
+        {
+          "t": 1.608,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.608,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\" 用一句话回答\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.608,
+          "line": ""
+        },
+        {
+          "t": 1.628,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.628,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"。直接\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.628,
+          "line": ""
+        },
+        {
+          "t": 1.654,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.654,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"：\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.654,
+          "line": ""
+        },
+        {
+          "t": 1.683,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.683,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"1\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.683,
+          "line": ""
+        },
+        {
+          "t": 1.691,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.691,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"+1等于2。需要\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.691,
+          "line": ""
+        },
+        {
+          "t": 1.709,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.709,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"一句话\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.709,
+          "line": ""
+        },
+        {
+          "t": 1.709,
+          "line": "event: response.reasoning_summary_text.delta"
+        },
+        {
+          "t": 1.709,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"。\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}"
+        },
+        {
+          "t": 1.709,
+          "line": ""
+        },
+        {
+          "t": 1.71,
+          "line": "event: response.output_item.added"
+        },
+        {
+          "t": 1.71,
+          "line": "data: {\"type\":\"response.output_item.added\",\"item\":{\"type\":\"message\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[],\"quality\":\"\",\"size\":\"\"},\"output_index\":1}"
+        },
+        {
+          "t": 1.71,
+          "line": ""
+        },
+        {
+          "t": 1.71,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 1.71,
+          "line": "data: {\"type\":\"response.output_text.delta\",\"delta\":\"1\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.71,
+          "line": ""
+        },
+        {
+          "t": 1.71,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 1.71,
+          "line": "data: {\"type\":\"response.output_text.delta\",\"delta\":\"+\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.71,
+          "line": ""
+        },
+        {
+          "t": 1.711,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 1.711,
+          "line": "data: {\"type\":\"response.output_text.delta\",\"delta\":\"1\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.711,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.output_text.delta\",\"delta\":\"等于\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.output_text.delta\",\"delta\":\"2\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.output_text.delta\",\"delta\":\"。\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.output_text.done"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.output_text.done\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.output_item.done"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"message\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"1+1等于2。\",\"annotations\":[]}],\"quality\":\"\",\"size\":\"\"},\"output_index\":1}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.reasoning_summary_text.done"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.reasoning_summary_text.done\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"part\":{\"type\":\"summary_text\",\"text\":\"我们需要回答中文一句话，问题1+1=? 用一句话回答。直接：1+1等于2。需要一句话。\"}}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.75,
+          "line": "event: response.output_item.done"
+        },
+        {
+          "t": 1.75,
+          "line": "data: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"reasoning\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"status\":\"completed\",\"role\":\"\",\"content\":[{\"type\":\"summary_text\",\"text\":\"我们需要回答中文一句话，问题1+1=? 用一句话回答。直接：1+1等于2。需要一句话。\",\"annotations\":null}],\"quality\":\"\",\"size\":\"\"},\"output_index\":0}"
+        },
+        {
+          "t": 1.75,
+          "line": ""
+        },
+        {
+          "t": 1.751,
+          "line": "event: response.completed"
+        },
+        {
+          "t": 1.751,
+          "line": "data: {\"type\":\"response.completed\",\"response\":{\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS\",\"object\":\"response\",\"created_at\":1794818365,\"status\":\"completed\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":0,\"model\":\"kimi-k3.1-pro\",\"output\":[{\"type\":\"reasoning\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"status\":\"completed\",\"role\":\"\",\"content\":[{\"type\":\"summary_text\",\"text\":\"我们需要回答中文一句话，问题1+1=? 用一句话回答。直接：1+1等于2。需要一句话。\",\"annotations\":null}],\"quality\":\"\",\"size\":\"\"},{\"type\":\"message\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"1+1等于2。\",\"annotations\":[]}],\"quality\":\"\",\"size\":\"\"}],\"parallel_tool_calls\":false,\"previous_response_id\":null,\"reasoning\":null,\"store\":false,\"temperature\":0,\"tool_choice\":null,\"tools\":null,\"top_p\":0,\"truncation\":null,\"usage\":{\"prompt_tokens\":39,\"completion_tokens\":33,\"total_tokens\":72,\"billing_usage\":{\"source\":\"oai_chat\",\"semantic\":\"openai\",\"openai_usage\":{\"prompt_tokens\":39,\"completion_tokens\":33,\"total_tokens\":72,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":26},\"input_tokens\":0,\"output_tokens\":0,\"input_tokens_details\":null,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0}},\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":26},\"input_tokens\":39,\"output_tokens\":33,\"input_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"user\":null,\"metadata\":null}}"
+        },
+        {
+          "t": 1.752,
+          "line": ""
+        }
+      ],
+      "raw_sse_text": "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS\",\"object\":\"response\",\"created_at\":1794818365,\"status\":\"in_progress\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":0,\"model\":\"kimi-k3.1-pro\",\"output\":[],\"parallel_tool_calls\":false,\"previous_response_id\":null,\"reasoning\":null,\"store\":false,\"temperature\":0,\"tool_choice\":null,\"tools\":null,\"top_p\":0,\"truncation\":null,\"usage\":null,\"user\":null,\"metadata\":null}}\n\nevent: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"item\":{\"type\":\"reasoning\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"status\":\"in_progress\",\"role\":\"\",\"content\":[],\"quality\":\"\",\"size\":\"\"},\"output_index\":0}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"我们需要\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"回答中文一句话\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"，问题\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"1+1=?\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\" 用一句话回答\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"。直接\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"：\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"1\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"+1等于2。需要\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"一句话\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.reasoning_summary_text.delta\ndata: {\"type\":\"response.reasoning_summary_text.delta\",\"delta\":\"。\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\"}\n\nevent: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"item\":{\"type\":\"message\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[],\"quality\":\"\",\"size\":\"\"},\"output_index\":1}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"1\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"+\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"1\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"等于\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"2\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\"。\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_text.done\ndata: {\"type\":\"response.output_text.done\",\"output_index\":1,\"content_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\"}\n\nevent: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"message\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"1+1等于2。\",\"annotations\":[]}],\"quality\":\"\",\"size\":\"\"},\"output_index\":1}\n\nevent: response.reasoning_summary_text.done\ndata: {\"type\":\"response.reasoning_summary_text.done\",\"output_index\":0,\"summary_index\":0,\"item_id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"part\":{\"type\":\"summary_text\",\"text\":\"我们需要回答中文一句话，问题1+1=? 用一句话回答。直接：1+1等于2。需要一句话。\"}}\n\nevent: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"reasoning\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"status\":\"completed\",\"role\":\"\",\"content\":[{\"type\":\"summary_text\",\"text\":\"我们需要回答中文一句话，问题1+1=? 用一句话回答。直接：1+1等于2。需要一句话。\",\"annotations\":null}],\"quality\":\"\",\"size\":\"\"},\"output_index\":0}\n\nevent: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS\",\"object\":\"response\",\"created_at\":1794818365,\"status\":\"completed\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":0,\"model\":\"kimi-k3.1-pro\",\"output\":[{\"type\":\"reasoning\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_reasoning_0\",\"status\":\"completed\",\"role\":\"\",\"content\":[{\"type\":\"summary_text\",\"text\":\"我们需要回答中文一句话，问题1+1=? 用一句话回答。直接：1+1等于2。需要一句话。\",\"annotations\":null}],\"quality\":\"\",\"size\":\"\"},{\"type\":\"message\",\"id\":\"chatcmpl-202611160839245790640068268d9d62hXPtUHS_msg_0\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"1+1等于2。\",\"annotations\":[]}],\"quality\":\"\",\"size\":\"\"}],\"parallel_tool_calls\":false,\"previous_response_id\":null,\"reasoning\":null,\"store\":false,\"temperature\":0,\"tool_choice\":null,\"tools\":null,\"top_p\":0,\"truncation\":null,\"usage\":{\"prompt_tokens\":39,\"completion_tokens\":33,\"total_tokens\":72,\"billing_usage\":{\"source\":\"oai_chat\",\"semantic\":\"openai\",\"openai_usage\":{\"prompt_tokens\":39,\"completion_tokens\":33,\"total_tokens\":72,\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":26},\"input_tokens\":0,\"output_tokens\":0,\"input_tokens_details\":null,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0}},\"prompt_tokens_details\":{\"cached_tokens\":0,\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0},\"completion_tokens_details\":{\"text_tokens\":0,\"audio_tokens\":0,\"image_tokens\":0,\"reasoning_tokens\":26},\"input_tokens\":39,\"output_tokens\":33,\"input_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0}},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"user\":null,\"metadata\":null}}\n",
+      "name": "responses_stream",
+      "summary": {
+        "line_count": 75,
+        "event_types": [
+          "response.completed",
+          "response.created",
+          "response.output_item.added",
+          "response.output_item.done",
+          "response.output_text.delta",
+          "response.output_text.done",
+          "response.reasoning_summary_text.delta",
+          "response.reasoning_summary_text.done"
+        ],
+        "event_count": 25,
+        "data_count": 25,
+        "has_done_sentinel": false
+      }
+    }
+  }
+}

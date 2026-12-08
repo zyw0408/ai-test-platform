@@ -1,0 +1,2838 @@
+{
+  "channel_id": 446,
+  "channel_name": "",
+  "model": "kimi-k3",
+  "gateway": "https://pinducloud.com.cn",
+  "pinned_key_masked": "sk-***-446",
+  "prompt": "1+1=? 用一句话回答。",
+  "captured_at_epoch": 1794813800,
+  "captured_at_local": "2026-11-16 15:23:20",
+  "requests": {
+    "chat_nonstream": {
+      "url": "https://pinducloud.com.cn/v1/chat/completions",
+      "request_body": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "stream": false
+      },
+      "mode": "non-stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 07:23:21 GMT",
+        "content-type": "application/json",
+        "content-length": "699",
+        "connection": "close",
+        "vary": "Accept-Encoding",
+        "x-amzn-requestid": "3dfb132e-dfba-45b9-8941-bd501251eebc",
+        "x-new-api-version": "2.1.3",
+        "x-oneapi-request-id": "202611160723204668670118268d9d6zj2Eg3HE",
+        "x-request-id": "a37cc22360e7d568d01f535afb4d02a7"
+      },
+      "duration_sec": 1.58,
+      "raw_body_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"annotations\":[],\"content\":\"1+1=2。\",\"role\":\"assistant\",\"refusal\":null,\"reasoning_content\":\"Simple question: 1+1=? Answer in one sentence, in Chinese.\"}}],\"created\":1794813801,\"id\":\"chatcmpl-by4wjhes5nrkeaaf4gixyraqn4n5ccf5uxnl4r7ubsppz253nybq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion\",\"service_tier\":\"default\",\"usage\":{\"completion_tokens\":37,\"completion_tokens_details\":{\"accepted_prediction_tokens\":0,\"audio_tokens\":0,\"reasoning_tokens\":16,\"rejected_prediction_tokens\":0},\"prompt_tokens\":94,\"prompt_tokens_details\":{\"audio_tokens\":0,\"cache_write_tokens\":0,\"cached_tokens\":0},\"total_tokens\":131},\"system_fingerprint\":null}",
+      "body": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "annotations": [],
+              "content": "1+1=2。",
+              "role": "assistant",
+              "refusal": null,
+              "reasoning_content": "Simple question: 1+1=? Answer in one sentence, in Chinese."
+            }
+          }
+        ],
+        "created": 1794813801,
+        "id": "chatcmpl-by4wjhes5nrkeaaf4gixyraqn4n5ccf5uxnl4r7ubsppz253nybq",
+        "model": "us.moonshotai.kimi-k3",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "usage": {
+          "completion_tokens": 37,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 16,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens": 94,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 131
+        },
+        "system_fingerprint": null
+      },
+      "name": "chat_nonstream",
+      "summary": {
+        "top_level_keys": [
+          "choices",
+          "created",
+          "id",
+          "model",
+          "object",
+          "service_tier",
+          "usage",
+          "system_fingerprint"
+        ],
+        "usage_keys": [
+          "completion_tokens",
+          "completion_tokens_details",
+          "prompt_tokens",
+          "prompt_tokens_details",
+          "total_tokens"
+        ],
+        "usage": {
+          "completion_tokens": 37,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 16,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens": 94,
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "total_tokens": 131
+        },
+        "choices0_keys": [
+          "finish_reason",
+          "index",
+          "message"
+        ],
+        "choices0_message_keys": [
+          "annotations",
+          "content",
+          "role",
+          "refusal",
+          "reasoning_content"
+        ],
+        "finish_reason": "stop"
+      }
+    },
+    "chat_stream": {
+      "url": "https://pinducloud.com.cn/v1/chat/completions",
+      "request_body": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "stream": true
+      },
+      "mode": "stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 07:23:23 GMT",
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "close",
+        "cache-control": "no-cache",
+        "x-new-api-version": "v1.0.0-rc.35-custom.14",
+        "x-oneapi-request-id": "202611160723220652174288268d9d6YGAmZwXs",
+        "x-request-id": "89ccb2018c324c15d98c954d0c27aa78"
+      },
+      "duration_sec": 2.2,
+      "ttft_sec": 1.309,
+      "raw_sse_lines": [
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"refusal\":null},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"The\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmn\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" user\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuv\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" asks\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghi\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" \\\"\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdef\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqr\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"+\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"=\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHI\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"?\\\"\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJ\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.309,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" and\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwx\"}"
+        },
+        {
+          "t": 1.309,
+          "line": ""
+        },
+        {
+          "t": 1.473,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" requests\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUV\"}"
+        },
+        {
+          "t": 1.473,
+          "line": ""
+        },
+        {
+          "t": 1.473,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" a\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDE\"}"
+        },
+        {
+          "t": 1.473,
+          "line": ""
+        },
+        {
+          "t": 1.473,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" one\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijk\"}"
+        },
+        {
+          "t": 1.473,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"-s\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"entence\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" answer\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abc\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" in\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefg\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\" Chinese\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\".\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"reasoning_content\":\"\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijkl\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.475,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopq\"}"
+        },
+        {
+          "t": 1.475,
+          "line": ""
+        },
+        {
+          "t": 1.641,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"+\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefgh\"}"
+        },
+        {
+          "t": 1.641,
+          "line": ""
+        },
+        {
+          "t": 1.641,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\"}"
+        },
+        {
+          "t": 1.641,
+          "line": ""
+        },
+        {
+          "t": 1.641,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"=\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ\"}"
+        },
+        {
+          "t": 1.641,
+          "line": ""
+        },
+        {
+          "t": 2.185,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"2\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABC\"}"
+        },
+        {
+          "t": 2.185,
+          "line": ""
+        },
+        {
+          "t": 2.185,
+          "line": "data: {\"choices\":[{\"delta\":{\"content\":\"。\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456\"}"
+        },
+        {
+          "t": 2.185,
+          "line": ""
+        },
+        {
+          "t": 2.185,
+          "line": "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0,\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"accepted_prediction_tokens\":0,\"audio_tokens\":0,\"reasoning_tokens\":19,\"rejected_prediction_tokens\":0},\"prompt_tokens\":94,\"prompt_tokens_details\":{\"audio_tokens\":0,\"cache_write_tokens\":0,\"cached_tokens\":0},\"total_tokens\":134}}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrs\"}"
+        },
+        {
+          "t": 2.185,
+          "line": ""
+        },
+        {
+          "t": 2.185,
+          "line": "data: {\"choices\":[],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"accepted_prediction_tokens\":0,\"audio_tokens\":0,\"reasoning_tokens\":19,\"rejected_prediction_tokens\":0},\"prompt_tokens\":94,\"prompt_tokens_details\":{\"audio_tokens\":0,\"cache_write_tokens\":0,\"cached_tokens\":0},\"total_tokens\":134},\"system_fingerprint\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyz\"}"
+        },
+        {
+          "t": 2.185,
+          "line": ""
+        },
+        {
+          "t": 2.185,
+          "line": "data: [DONE]"
+        },
+        {
+          "t": 2.185,
+          "line": ""
+        }
+      ],
+      "raw_sse_text": "data: {\"choices\":[{\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"refusal\":null},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"The\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmn\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" user\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuv\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" asks\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghi\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" \\\"\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdef\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqr\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"+\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"=\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHI\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"?\\\"\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJ\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" and\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwx\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" requests\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUV\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" a\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDE\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" one\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijk\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"-s\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"entence\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" answer\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abc\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" in\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefg\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\" Chinese\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\".\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234\"}\n\ndata: {\"choices\":[{\"delta\":{\"reasoning_content\":\"\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijkl\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopq\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"+\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefgh\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"1\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"=\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"2\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABC\"}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"。\"},\"finish_reason\":null,\"index\":0}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456\"}\n\ndata: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0,\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"accepted_prediction_tokens\":0,\"audio_tokens\":0,\"reasoning_tokens\":19,\"rejected_prediction_tokens\":0},\"prompt_tokens\":94,\"prompt_tokens_details\":{\"audio_tokens\":0,\"cache_write_tokens\":0,\"cached_tokens\":0},\"total_tokens\":134}}],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"usage\":null,\"obfuscation\":\"abcdefghijklmnopqrs\"}\n\ndata: {\"choices\":[],\"created\":1794813802,\"id\":\"chatcmpl-ht5kpzqqifhwu45cwb5new5a33skoknmpdmxkplzbr7kecccv4aq\",\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"accepted_prediction_tokens\":0,\"audio_tokens\":0,\"reasoning_tokens\":19,\"rejected_prediction_tokens\":0},\"prompt_tokens\":94,\"prompt_tokens_details\":{\"audio_tokens\":0,\"cache_write_tokens\":0,\"cached_tokens\":0},\"total_tokens\":134},\"system_fingerprint\":null,\"obfuscation\":\"abcdefghijklmnopqrstuvwxyz\"}\n\ndata: [DONE]\n",
+      "name": "chat_stream",
+      "summary": {
+        "line_count": 60,
+        "event_types": [],
+        "event_count": 0,
+        "data_count": 30,
+        "has_done_sentinel": true
+      }
+    },
+    "anthropic_nonstream": {
+      "url": "https://pinducloud.com.cn/v1/messages",
+      "request_body": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "max_tokens": 128,
+        "stream": false
+      },
+      "mode": "non-stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 07:23:26 GMT",
+        "content-type": "application/json",
+        "content-length": "569",
+        "connection": "close",
+        "vary": "Accept-Encoding",
+        "x-amzn-requestid": "e9813e02-b602-4463-b8dc-346da2505f91",
+        "x-new-api-version": "2.1.3",
+        "x-oneapi-request-id": "202611160723242007662368268d9d6Uun4rBFp",
+        "x-request-id": "ac41d3ab2b766d61695009b7847a1215"
+      },
+      "duration_sec": 1.883,
+      "raw_body_text": "{\"id\":\"chatcmpl-sbt3cp3vrzrq5nh7rpc2bzqdjkeq46z4awgy4lvnuflfqffq2ima\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"The user asks in Chinese: \\\"1+1=? 用一句话回答\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nSimple math question. Just answer: 1+1=2.\"},{\"type\":\"text\",\"text\":\"1+1=2。\"}],\"stop_reason\":\"end_turn\",\"model\":\"us.moonshotai.kimi-k3\",\"usage\":{\"input_tokens\":94,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":63,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0}}",
+      "body": {
+        "id": "chatcmpl-sbt3cp3vrzrq5nh7rpc2bzqdjkeq46z4awgy4lvnuflfqffq2ima",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user asks in Chinese: \"1+1=? 用一句话回答\" which means \"1+1=? Answer in one sentence.\"\n\nSimple math question. Just answer: 1+1=2."
+          },
+          {
+            "type": "text",
+            "text": "1+1=2。"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "model": "us.moonshotai.kimi-k3",
+        "usage": {
+          "input_tokens": 94,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 63,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        }
+      },
+      "name": "anthropic_nonstream",
+      "summary": {
+        "top_level_keys": [
+          "id",
+          "type",
+          "role",
+          "content",
+          "stop_reason",
+          "model",
+          "usage"
+        ],
+        "usage_keys": [
+          "input_tokens",
+          "cache_creation_input_tokens",
+          "cache_read_input_tokens",
+          "output_tokens",
+          "claude_cache_creation_5_m_tokens",
+          "claude_cache_creation_1_h_tokens"
+        ],
+        "usage": {
+          "input_tokens": 94,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 63,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "content_block_types": [
+          "thinking",
+          "text"
+        ],
+        "content0_keys": [
+          "type",
+          "thinking"
+        ],
+        "stop_reason": "end_turn"
+      }
+    },
+    "anthropic_stream": {
+      "url": "https://pinducloud.com.cn/v1/messages",
+      "request_body": {
+        "model": "kimi-k3",
+        "messages": [
+          {
+            "role": "user",
+            "content": "1+1=? 用一句话回答。"
+          }
+        ],
+        "max_tokens": 128,
+        "stream": true
+      },
+      "mode": "stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 07:23:27 GMT",
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "close",
+        "cache-control": "no-cache",
+        "x-new-api-version": "v1.0.0-rc.35-custom.14",
+        "x-oneapi-request-id": "202611160723261089064778268d9d6GC6oPQuI",
+        "x-request-id": "3b2d7c13183e589e7fe6d3b2e81950d7"
+      },
+      "duration_sec": 1.993,
+      "ttft_sec": 1.345,
+      "raw_sse_lines": [
+        {
+          "t": 1.345,
+          "line": "event: message_start"
+        },
+        {
+          "t": 1.345,
+          "line": "data: {\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"model\":\"us.moonshotai.kimi-k3\",\"usage\":{\"input_tokens\":13,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"role\":\"assistant\",\"id\":\"chatcmpl-ksqscje77ut5nnvpncx72lsqcv5zitw4j423qvla5jik6gveon3q\",\"content\":[]}}"
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": "event: content_block_start"
+        },
+        {
+          "t": 1.345,
+          "line": "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.345,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}"
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.345,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}"
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.345,
+          "line": ""
+        },
+        {
+          "t": 1.355,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.355,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asks\"}}"
+        },
+        {
+          "t": 1.355,
+          "line": ""
+        },
+        {
+          "t": 1.355,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Chinese\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=?\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"用\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一句话\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。\\\"\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.505,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" which\"}}"
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.505,
+          "line": ""
+        },
+        {
+          "t": 1.66,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.66,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" means\"}}"
+        },
+        {
+          "t": 1.66,
+          "line": ""
+        },
+        {
+          "t": 1.66,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=?\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Answer\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.662,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one\"}}"
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.662,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.663,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sentence\"}}"
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.663,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\\n\\n\"}}"
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.663,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"This\"}}"
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.663,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}"
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.663,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}"
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.663,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple\"}}"
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.663,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" math\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" question\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sentence\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" as\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" requested\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.823,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}"
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.823,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Chinese\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_stop"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_start"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"=\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": "event: content_block_delta"
+        },
+        {
+          "t": 1.984,
+          "line": "data: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"。\"}}"
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.984,
+          "line": ""
+        },
+        {
+          "t": 1.985,
+          "line": "event: content_block_stop"
+        },
+        {
+          "t": 1.985,
+          "line": "data: {\"type\":\"content_block_stop\",\"index\":1}"
+        },
+        {
+          "t": 1.985,
+          "line": ""
+        },
+        {
+          "t": 1.985,
+          "line": ""
+        },
+        {
+          "t": 1.985,
+          "line": "event: message_delta"
+        },
+        {
+          "t": 1.985,
+          "line": "data: {\"type\":\"message_delta\",\"usage\":{\"input_tokens\":94,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":75,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"delta\":{\"stop_reason\":\"end_turn\"}}"
+        },
+        {
+          "t": 1.985,
+          "line": ""
+        },
+        {
+          "t": 1.985,
+          "line": ""
+        },
+        {
+          "t": 1.985,
+          "line": "event: message_stop"
+        },
+        {
+          "t": 1.985,
+          "line": "data: {\"type\":\"message_stop\"}"
+        },
+        {
+          "t": 1.985,
+          "line": ""
+        },
+        {
+          "t": 1.985,
+          "line": ""
+        }
+      ],
+      "raw_sse_text": "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"type\":\"message\",\"model\":\"us.moonshotai.kimi-k3\",\"usage\":{\"input_tokens\":13,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"role\":\"assistant\",\"id\":\"chatcmpl-ksqscje77ut5nnvpncx72lsqcv5zitw4j423qvla5jik6gveon3q\",\"content\":[]}}\n\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"The\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" user\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" asks\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Chinese\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\":\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=?\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"用\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"一句话\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"回答\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"。\\\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" which\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" means\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \\\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=?\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Answer\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sentence\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\\\"\\n\\n\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"This\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" simple\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" math\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" question\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"+\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"=\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"2\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" should\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" answer\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sentence\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" as\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" requested\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\",\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" in\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Chinese\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\"}}\n\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n\nevent: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"+\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"=\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2\"}}\n\n\nevent: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"。\"}}\n\n\nevent: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":1}\n\n\nevent: message_delta\ndata: {\"type\":\"message_delta\",\"usage\":{\"input_tokens\":94,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":75,\"claude_cache_creation_5_m_tokens\":0,\"claude_cache_creation_1_h_tokens\":0},\"delta\":{\"stop_reason\":\"end_turn\"}}\n\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n",
+      "name": "anthropic_stream",
+      "summary": {
+        "line_count": 268,
+        "event_types": [
+          "content_block_delta",
+          "content_block_start",
+          "content_block_stop",
+          "message_delta",
+          "message_start",
+          "message_stop"
+        ],
+        "event_count": 67,
+        "data_count": 67,
+        "has_done_sentinel": false
+      }
+    },
+    "responses_nonstream": {
+      "url": "https://pinducloud.com.cn/v1/responses",
+      "request_body": {
+        "model": "kimi-k3",
+        "input": "1+1=? 用一句话回答。",
+        "stream": false
+      },
+      "mode": "non-stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 07:23:30 GMT",
+        "content-type": "application/json",
+        "content-length": "1622",
+        "connection": "close",
+        "vary": "Accept-Encoding",
+        "x-amzn-requestid": "82e0f004-4810-479f-8a1f-bc41946424ff",
+        "x-new-api-version": "2.1.3",
+        "x-oneapi-request-id": "202611160723281197042738268d9d6Cq5kIwRK",
+        "x-request-id": "3e4b5cbe18ee67732c71ec543e3a02a6"
+      },
+      "duration_sec": 2.107,
+      "raw_body_text": "{\"background\":false,\"billing\":{\"payer\":\"developer\"},\"completed_at\":1794813809,\"created_at\":1794813808,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_xdhkb655nfl4golgkwu7uftafelakaydgpag4t4ctqmid7qthhba\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"The user asks \\\"1+1=?\\\" in Chinese and requests a one-sentence answer (用一句话回答 means \\\"answer in one sentence\\\").\\n\\nSimple answer: 1+1=2\\n\\nI should respond in Chinese since the question is in Chinese, and keep it to one sentence as requested.\",\"type\":\"reasoning_text\"}],\"id\":\"rs_bd7e1d6852b35656a312b2663388290d\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"}],\"id\":\"msg_0e14e10e88c25242a558edfbbd3932ce\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"status\":\"completed\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":94,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":82,\"output_tokens_details\":{\"reasoning_tokens\":61},\"total_tokens\":176},\"user\":null,\"moderation\":null}",
+      "body": {
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1794813809,
+        "created_at": 1794813808,
+        "error": null,
+        "frequency_penalty": 0.0,
+        "id": "resp_xdhkb655nfl4golgkwu7uftafelakaydgpag4t4ctqmid7qthhba",
+        "incomplete_details": null,
+        "instructions": null,
+        "max_output_tokens": null,
+        "max_tool_calls": null,
+        "metadata": {},
+        "model": "us.moonshotai.kimi-k3",
+        "object": "response",
+        "output": [
+          {
+            "content": [
+              {
+                "text": "The user asks \"1+1=?\" in Chinese and requests a one-sentence answer (用一句话回答 means \"answer in one sentence\").\n\nSimple answer: 1+1=2\n\nI should respond in Chinese since the question is in Chinese, and keep it to one sentence as requested.",
+                "type": "reasoning_text"
+              }
+            ],
+            "id": "rs_bd7e1d6852b35656a312b2663388290d",
+            "summary": [],
+            "type": "reasoning"
+          },
+          {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "1+1=2。",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_0e14e10e88c25242a558edfbbd3932ce",
+            "phase": "final_answer",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "presence_penalty": 0.0,
+        "previous_response_id": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "in_memory",
+        "reasoning": {
+          "summary": null,
+          "effort": "max",
+          "context": "all_turns"
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "store": true,
+        "temperature": 1.0,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "tool_choice": "auto",
+        "tools": [],
+        "top_logprobs": 0,
+        "top_p": 0.95,
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 94,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "reasoning_tokens": 61
+          },
+          "total_tokens": 176
+        },
+        "user": null,
+        "moderation": null
+      },
+      "name": "responses_nonstream",
+      "summary": {
+        "top_level_keys": [
+          "background",
+          "billing",
+          "completed_at",
+          "created_at",
+          "error",
+          "frequency_penalty",
+          "id",
+          "incomplete_details",
+          "instructions",
+          "max_output_tokens",
+          "max_tool_calls",
+          "metadata",
+          "model",
+          "object",
+          "output",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "previous_response_id",
+          "prompt_cache_key",
+          "prompt_cache_retention",
+          "reasoning",
+          "safety_identifier",
+          "service_tier",
+          "status",
+          "store",
+          "temperature",
+          "text",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p",
+          "truncation",
+          "usage",
+          "user",
+          "moderation"
+        ],
+        "usage_keys": [
+          "input_tokens",
+          "input_tokens_details",
+          "output_tokens",
+          "output_tokens_details",
+          "total_tokens"
+        ],
+        "usage": {
+          "input_tokens": 94,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cached_tokens": 0
+          },
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "reasoning_tokens": 61
+          },
+          "total_tokens": 176
+        },
+        "output_types": [
+          "reasoning",
+          "message"
+        ],
+        "output0_keys": [
+          "content",
+          "id",
+          "summary",
+          "type"
+        ],
+        "output_message_content0_keys": [
+          "annotations",
+          "logprobs",
+          "text",
+          "type"
+        ]
+      }
+    },
+    "responses_stream": {
+      "url": "https://pinducloud.com.cn/v1/responses",
+      "request_body": {
+        "model": "kimi-k3",
+        "input": "1+1=? 用一句话回答。",
+        "stream": true
+      },
+      "mode": "stream",
+      "status_code": 200,
+      "headers": {
+        "date": "Mon, 16 Nov 2026 07:23:31 GMT",
+        "content-type": "text/event-stream",
+        "transfer-encoding": "chunked",
+        "connection": "close",
+        "cache-control": "no-cache",
+        "x-new-api-version": "v1.0.0-rc.35-custom.14",
+        "x-oneapi-request-id": "202611160723302489786168268d9d6RyCwXgUG",
+        "x-request-id": "23ae909d3910869562c97a96e4f5f5d2"
+      },
+      "duration_sec": 2.376,
+      "ttft_sec": 1.245,
+      "raw_sse_lines": [
+        {
+          "t": 1.245,
+          "line": "event: response.created"
+        },
+        {
+          "t": 1.245,
+          "line": "data: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1794813810,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_wr3j5qunmoykiyytt25fyhxhywnu4r6tjfdjlu6v4jwjnekqfima\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":0,\"type\":\"response.created\"}"
+        },
+        {
+          "t": 1.245,
+          "line": ""
+        },
+        {
+          "t": 1.315,
+          "line": "event: response.in_progress"
+        },
+        {
+          "t": 1.315,
+          "line": "data: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1794813810,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_wr3j5qunmoykiyytt25fyhxhywnu4r6tjfdjlu6v4jwjnekqfima\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":1,\"type\":\"response.in_progress\"}"
+        },
+        {
+          "t": 1.315,
+          "line": ""
+        },
+        {
+          "t": 1.315,
+          "line": "event: response.output_item.added"
+        },
+        {
+          "t": 1.315,
+          "line": "data: {\"item\":{\"id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}"
+        },
+        {
+          "t": 1.315,
+          "line": ""
+        },
+        {
+          "t": 1.407,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.407,
+          "line": "data: {\"content_index\":0,\"delta\":\"The\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefgh\",\"output_index\":0,\"sequence_number\":3,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.407,
+          "line": ""
+        },
+        {
+          "t": 1.407,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.407,
+          "line": "data: {\"content_index\":0,\"delta\":\" user\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.407,
+          "line": ""
+        },
+        {
+          "t": 1.488,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.488,
+          "line": "data: {\"content_index\":0,\"delta\":\" asked\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmn\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.488,
+          "line": ""
+        },
+        {
+          "t": 1.488,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.488,
+          "line": "data: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmn\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.489,
+          "line": ""
+        },
+        {
+          "t": 1.491,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.491,
+          "line": "data: {\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzA\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.492,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyz\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.819,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.819,
+          "line": "data: {\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABC\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.819,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghij\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"+\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqr\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcd\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"=?\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":13,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\",\"output_index\":0,\"sequence_number\":14,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"用\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\",\"output_index\":0,\"sequence_number\":15,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"一句话\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnop\",\"output_index\":0,\"sequence_number\":16,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"回答\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrst\",\"output_index\":0,\"sequence_number\":17,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"。\\\"\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"ab\",\"output_index\":0,\"sequence_number\":18,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\" which\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOP\",\"output_index\":0,\"sequence_number\":19,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\" means\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOP\",\"output_index\":0,\"sequence_number\":20,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLM\",\"output_index\":0,\"sequence_number\":21,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzAB\",\"output_index\":0,\"sequence_number\":22,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"+\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\",\"output_index\":0,\"sequence_number\":23,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.821,
+          "line": "data: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\",\"output_index\":0,\"sequence_number\":24,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.821,
+          "line": ""
+        },
+        {
+          "t": 1.821,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\"=?\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrs\",\"output_index\":0,\"sequence_number\":25,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\" Answer\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123\",\"output_index\":0,\"sequence_number\":26,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuv\",\"output_index\":0,\"sequence_number\":27,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\" one\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":28,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\" sentence\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVW\",\"output_index\":0,\"sequence_number\":29,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\".\\\"\\n\\n\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefgh\",\"output_index\":0,\"sequence_number\":30,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\"This\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHI\",\"output_index\":0,\"sequence_number\":31,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01\",\"output_index\":0,\"sequence_number\":32,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.822,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.822,
+          "line": "data: {\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":33,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.822,
+          "line": ""
+        },
+        {
+          "t": 1.858,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.858,
+          "line": "data: {\"content_index\":0,\"delta\":\" simple\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklm\",\"output_index\":0,\"sequence_number\":34,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.858,
+          "line": ""
+        },
+        {
+          "t": 1.858,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.858,
+          "line": "data: {\"content_index\":0,\"delta\":\" math\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":0,\"sequence_number\":35,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.858,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\" question\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLM\",\"output_index\":0,\"sequence_number\":36,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012\",\"output_index\":0,\"sequence_number\":37,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\" The\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"output_index\":0,\"sequence_number\":38,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\" answer\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRST\",\"output_index\":0,\"sequence_number\":39,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefg\",\"output_index\":0,\"sequence_number\":40,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123\",\"output_index\":0,\"sequence_number\":41,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\"2\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFG\",\"output_index\":0,\"sequence_number\":42,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.859,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.859,
+          "line": "data: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345678\",\"output_index\":0,\"sequence_number\":43,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.859,
+          "line": ""
+        },
+        {
+          "t": 1.98,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.98,
+          "line": "data: {\"content_index\":0,\"delta\":\" They\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVW\",\"output_index\":0,\"sequence_number\":44,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.98,
+          "line": ""
+        },
+        {
+          "t": 1.98,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.98,
+          "line": "data: {\"content_index\":0,\"delta\":\" want\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\",\"output_index\":0,\"sequence_number\":45,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.98,
+          "line": ""
+        },
+        {
+          "t": 1.98,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.98,
+          "line": "data: {\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":46,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.98,
+          "line": ""
+        },
+        {
+          "t": 1.981,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.981,
+          "line": "data: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklm\",\"output_index\":0,\"sequence_number\":47,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.981,
+          "line": ""
+        },
+        {
+          "t": 1.981,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.981,
+          "line": "data: {\"content_index\":0,\"delta\":\" one\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\",\"output_index\":0,\"sequence_number\":48,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.981,
+          "line": ""
+        },
+        {
+          "t": 1.981,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 1.981,
+          "line": "data: {\"content_index\":0,\"delta\":\" sentence\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCD\",\"output_index\":0,\"sequence_number\":49,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 1.981,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\".\\n\\n\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcd\",\"output_index\":0,\"sequence_number\":50,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\"I\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxy\",\"output_index\":0,\"sequence_number\":51,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\" should\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGH\",\"output_index\":0,\"sequence_number\":52,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\" respond\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHI\",\"output_index\":0,\"sequence_number\":53,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":0,\"sequence_number\":54,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcde\",\"output_index\":0,\"sequence_number\":55,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\" since\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":56,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.022,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.022,
+          "line": "data: {\"content_index\":0,\"delta\":\" they\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxy\",\"output_index\":0,\"sequence_number\":57,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.022,
+          "line": ""
+        },
+        {
+          "t": 2.023,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.023,
+          "line": "data: {\"content_index\":0,\"delta\":\" asked\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklm\",\"output_index\":0,\"sequence_number\":58,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.023,
+          "line": ""
+        },
+        {
+          "t": 2.023,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.023,
+          "line": "data: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":0,\"sequence_number\":59,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.023,
+          "line": ""
+        },
+        {
+          "t": 2.023,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.023,
+          "line": "data: {\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":60,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.023,
+          "line": ""
+        },
+        {
+          "t": 2.023,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.023,
+          "line": "data: {\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvw\",\"output_index\":0,\"sequence_number\":61,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.023,
+          "line": ""
+        },
+        {
+          "t": 2.023,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.023,
+          "line": "data: {\"content_index\":0,\"delta\":\" and\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN\",\"output_index\":0,\"sequence_number\":62,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.023,
+          "line": ""
+        },
+        {
+          "t": 2.023,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.023,
+          "line": "data: {\"content_index\":0,\"delta\":\" keep\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN\",\"output_index\":0,\"sequence_number\":63,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.023,
+          "line": ""
+        },
+        {
+          "t": 2.024,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.024,
+          "line": "data: {\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567\",\"output_index\":0,\"sequence_number\":64,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.024,
+          "line": ""
+        },
+        {
+          "t": 2.184,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.184,
+          "line": "data: {\"content_index\":0,\"delta\":\" to\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\",\"output_index\":0,\"sequence_number\":65,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.184,
+          "line": ""
+        },
+        {
+          "t": 2.184,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.184,
+          "line": "data: {\"content_index\":0,\"delta\":\" one\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":66,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.184,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"content_index\":0,\"delta\":\" sentence\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJ\",\"output_index\":0,\"sequence_number\":67,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.reasoning.delta"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":68,\"type\":\"response.reasoning.delta\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.reasoning.done"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"content_index\":0,\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"output_index\":0,\"sequence_number\":69,\"text\":\"The user asked in Chinese: \\\"1+1=? 用一句话回答。\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nThis is a simple math question. The answer is 2. They want it in one sentence.\\n\\nI should respond in Chinese since they asked in Chinese, and keep it to one sentence.\",\"type\":\"response.reasoning.done\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.output_item.done"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"item\":{\"content\":[{\"text\":\"The user asked in Chinese: \\\"1+1=? 用一句话回答。\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nThis is a simple math question. The answer is 2. They want it in one sentence.\\n\\nI should respond in Chinese since they asked in Chinese, and keep it to one sentence.\",\"type\":\"reasoning_text\"}],\"id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":70,\"type\":\"response.output_item.done\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.output_item.added"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"item\":{\"content\":[],\"id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":71,\"type\":\"response.output_item.added\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.content_part.added"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"content_index\":0,\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":72,\"type\":\"response.content_part.added\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.186,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 2.186,
+          "line": "data: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghi\",\"output_index\":1,\"sequence_number\":73,\"type\":\"response.output_text.delta\"}"
+        },
+        {
+          "t": 2.186,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"delta\":\"+\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGH\",\"output_index\":1,\"sequence_number\":74,\"type\":\"response.output_text.delta\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrs\",\"output_index\":1,\"sequence_number\":75,\"type\":\"response.output_text.delta\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"delta\":\"=\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstu\",\"output_index\":1,\"sequence_number\":76,\"type\":\"response.output_text.delta\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"delta\":\"2\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\",\"output_index\":1,\"sequence_number\":77,\"type\":\"response.output_text.delta\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_text.delta"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"delta\":\"。\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefgh\",\"output_index\":1,\"sequence_number\":78,\"type\":\"response.output_text.delta\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_text.done"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":79,\"text\":\"1+1=2。\",\"type\":\"response.output_text.done\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.content_part.done"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"content_index\":0,\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"},\"sequence_number\":80,\"type\":\"response.content_part.done\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.187,
+          "line": "event: response.output_item.done"
+        },
+        {
+          "t": 2.187,
+          "line": "data: {\"item\":{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"}],\"id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":81,\"type\":\"response.output_item.done\"}"
+        },
+        {
+          "t": 2.187,
+          "line": ""
+        },
+        {
+          "t": 2.35,
+          "line": "event: response.completed"
+        },
+        {
+          "t": 2.35,
+          "line": "data: {\"response\":{\"background\":false,\"completed_at\":1794813811,\"created_at\":1794813810,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_wr3j5qunmoykiyytt25fyhxhywnu4r6tjfdjlu6v4jwjnekqfima\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"The user asked in Chinese: \\\"1+1=? 用一句话回答。\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nThis is a simple math question. The answer is 2. They want it in one sentence.\\n\\nI should respond in Chinese since they asked in Chinese, and keep it to one sentence.\",\"type\":\"reasoning_text\"}],\"id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"}],\"id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"status\":\"completed\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":94,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":87,\"output_tokens_details\":{\"reasoning_tokens\":66},\"total_tokens\":181},\"user\":null,\"moderation\":null},\"sequence_number\":82,\"type\":\"response.completed\"}"
+        },
+        {
+          "t": 2.35,
+          "line": ""
+        }
+      ],
+      "raw_sse_text": "event: response.created\ndata: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1794813810,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_wr3j5qunmoykiyytt25fyhxhywnu4r6tjfdjlu6v4jwjnekqfima\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":0,\"type\":\"response.created\"}\n\nevent: response.in_progress\ndata: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1794813810,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_wr3j5qunmoykiyytt25fyhxhywnu4r6tjfdjlu6v4jwjnekqfima\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":1,\"type\":\"response.in_progress\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"The\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefgh\",\"output_index\":0,\"sequence_number\":3,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" user\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ\",\"output_index\":0,\"sequence_number\":4,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" asked\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmn\",\"output_index\":0,\"sequence_number\":5,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmn\",\"output_index\":0,\"sequence_number\":6,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzA\",\"output_index\":0,\"sequence_number\":7,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\":\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyz\",\"output_index\":0,\"sequence_number\":8,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABC\",\"output_index\":0,\"sequence_number\":9,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghij\",\"output_index\":0,\"sequence_number\":10,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"+\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqr\",\"output_index\":0,\"sequence_number\":11,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcd\",\"output_index\":0,\"sequence_number\":12,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"=?\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":13,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\",\"output_index\":0,\"sequence_number\":14,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"用\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\",\"output_index\":0,\"sequence_number\":15,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"一句话\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnop\",\"output_index\":0,\"sequence_number\":16,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"回答\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrst\",\"output_index\":0,\"sequence_number\":17,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"。\\\"\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"ab\",\"output_index\":0,\"sequence_number\":18,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" which\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOP\",\"output_index\":0,\"sequence_number\":19,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" means\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOP\",\"output_index\":0,\"sequence_number\":20,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" \\\"\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLM\",\"output_index\":0,\"sequence_number\":21,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzAB\",\"output_index\":0,\"sequence_number\":22,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"+\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\",\"output_index\":0,\"sequence_number\":23,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\",\"output_index\":0,\"sequence_number\":24,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"=?\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrs\",\"output_index\":0,\"sequence_number\":25,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" Answer\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123\",\"output_index\":0,\"sequence_number\":26,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuv\",\"output_index\":0,\"sequence_number\":27,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" one\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":28,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" sentence\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVW\",\"output_index\":0,\"sequence_number\":29,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\".\\\"\\n\\n\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefgh\",\"output_index\":0,\"sequence_number\":30,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"This\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHI\",\"output_index\":0,\"sequence_number\":31,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01\",\"output_index\":0,\"sequence_number\":32,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" a\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":33,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" simple\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklm\",\"output_index\":0,\"sequence_number\":34,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" math\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":0,\"sequence_number\":35,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" question\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLM\",\"output_index\":0,\"sequence_number\":36,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012\",\"output_index\":0,\"sequence_number\":37,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" The\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"output_index\":0,\"sequence_number\":38,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" answer\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRST\",\"output_index\":0,\"sequence_number\":39,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" is\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefg\",\"output_index\":0,\"sequence_number\":40,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" \",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123\",\"output_index\":0,\"sequence_number\":41,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"2\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFG\",\"output_index\":0,\"sequence_number\":42,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345678\",\"output_index\":0,\"sequence_number\":43,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" They\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVW\",\"output_index\":0,\"sequence_number\":44,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" want\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\",\"output_index\":0,\"sequence_number\":45,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":46,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklm\",\"output_index\":0,\"sequence_number\":47,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" one\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\",\"output_index\":0,\"sequence_number\":48,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" sentence\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCD\",\"output_index\":0,\"sequence_number\":49,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\".\\n\\n\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcd\",\"output_index\":0,\"sequence_number\":50,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\"I\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxy\",\"output_index\":0,\"sequence_number\":51,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" should\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGH\",\"output_index\":0,\"sequence_number\":52,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" respond\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHI\",\"output_index\":0,\"sequence_number\":53,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":0,\"sequence_number\":54,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcde\",\"output_index\":0,\"sequence_number\":55,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" since\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":56,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" they\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxy\",\"output_index\":0,\"sequence_number\":57,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" asked\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklm\",\"output_index\":0,\"sequence_number\":58,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" in\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":0,\"sequence_number\":59,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" Chinese\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":60,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\",\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvw\",\"output_index\":0,\"sequence_number\":61,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" and\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN\",\"output_index\":0,\"sequence_number\":62,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" keep\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN\",\"output_index\":0,\"sequence_number\":63,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" it\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567\",\"output_index\":0,\"sequence_number\":64,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" to\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTU\",\"output_index\":0,\"sequence_number\":65,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" one\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abc\",\"output_index\":0,\"sequence_number\":66,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\" sentence\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJ\",\"output_index\":0,\"sequence_number\":67,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.delta\ndata: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0\",\"output_index\":0,\"sequence_number\":68,\"type\":\"response.reasoning.delta\"}\n\nevent: response.reasoning.done\ndata: {\"content_index\":0,\"item_id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"output_index\":0,\"sequence_number\":69,\"text\":\"The user asked in Chinese: \\\"1+1=? 用一句话回答。\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nThis is a simple math question. The answer is 2. They want it in one sentence.\\n\\nI should respond in Chinese since they asked in Chinese, and keep it to one sentence.\",\"type\":\"response.reasoning.done\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"content\":[{\"text\":\"The user asked in Chinese: \\\"1+1=? 用一句话回答。\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nThis is a simple math question. The answer is 2. They want it in one sentence.\\n\\nI should respond in Chinese since they asked in Chinese, and keep it to one sentence.\",\"type\":\"reasoning_text\"}],\"id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":70,\"type\":\"response.output_item.done\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"content\":[],\"id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":71,\"type\":\"response.output_item.added\"}\n\nevent: response.content_part.added\ndata: {\"content_index\":0,\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":72,\"type\":\"response.content_part.added\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghi\",\"output_index\":1,\"sequence_number\":73,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"+\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGH\",\"output_index\":1,\"sequence_number\":74,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"1\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrs\",\"output_index\":1,\"sequence_number\":75,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"=\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstu\",\"output_index\":1,\"sequence_number\":76,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"2\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX\",\"output_index\":1,\"sequence_number\":77,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"。\",\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"obfuscation\":\"abcdefgh\",\"output_index\":1,\"sequence_number\":78,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.done\ndata: {\"content_index\":0,\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":79,\"text\":\"1+1=2。\",\"type\":\"response.output_text.done\"}\n\nevent: response.content_part.done\ndata: {\"content_index\":0,\"item_id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"},\"sequence_number\":80,\"type\":\"response.content_part.done\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"}],\"id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":81,\"type\":\"response.output_item.done\"}\n\nevent: response.completed\ndata: {\"response\":{\"background\":false,\"completed_at\":1794813811,\"created_at\":1794813810,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"resp_wr3j5qunmoykiyytt25fyhxhywnu4r6tjfdjlu6v4jwjnekqfima\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"us.moonshotai.kimi-k3\",\"object\":\"response\",\"output\":[{\"content\":[{\"text\":\"The user asked in Chinese: \\\"1+1=? 用一句话回答。\\\" which means \\\"1+1=? Answer in one sentence.\\\"\\n\\nThis is a simple math question. The answer is 2. They want it in one sentence.\\n\\nI should respond in Chinese since they asked in Chinese, and keep it to one sentence.\",\"type\":\"reasoning_text\"}],\"id\":\"rs_6c0edcfbff7551a29440865dbf360cea\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1+1=2。\",\"type\":\"output_text\"}],\"id\":\"msg_aae0585a46c25904939ccf9cf829e32f\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"max\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"status\":\"completed\",\"store\":true,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":0.95,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":94,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":87,\"output_tokens_details\":{\"reasoning_tokens\":66},\"total_tokens\":181},\"user\":null,\"moderation\":null},\"sequence_number\":82,\"type\":\"response.completed\"}\n",
+      "name": "responses_stream",
+      "summary": {
+        "line_count": 249,
+        "event_types": [
+          "response.completed",
+          "response.content_part.added",
+          "response.content_part.done",
+          "response.created",
+          "response.in_progress",
+          "response.output_item.added",
+          "response.output_item.done",
+          "response.output_text.delta",
+          "response.output_text.done",
+          "response.reasoning.delta",
+          "response.reasoning.done"
+        ],
+        "event_count": 83,
+        "data_count": 83,
+        "has_done_sentinel": false
+      }
+    }
+  }
+}

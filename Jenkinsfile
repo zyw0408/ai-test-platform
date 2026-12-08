@@ -110,6 +110,8 @@ pipeline {
             steps {
                 script {
                     def sel = selectedGroups()
+                    // 每轮先清空产物目录：否则上一轮的 results/status/*.txt 会混进本轮门禁与归档
+                    if (isUnix()) { sh 'rm -rf results' } else { bat 'if exist results rmdir /s /q results' }
                     if (!sel) {
                         error('没有选中任何节点：勾一个分组，或勾 ALL_COMPAT，或在 GROUPS_EXTRA 填 id。')
                     }

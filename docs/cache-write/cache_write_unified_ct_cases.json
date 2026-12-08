@@ -1,0 +1,619 @@
+{
+  "items": [
+    {
+      "module": "cache",
+      "category": "缓存写入",
+      "name": "缓存主干链路 5m（8 路并发）：冷写、热读、复读",
+      "purpose": "8 路并发下验证 5m 隐式缓存的写入、命中与连续命中，确认不重复计费。（CT 侧 payload 钉住 stream=false，仅非流式；流式覆盖见本地套件）",
+      "protocols": [
+        "chat",
+        "messages",
+        "responses"
+      ],
+      "streamModes": [
+        "nonstream"
+      ],
+      "targetModels": [],
+      "assertionSummary": "并发冷写至少一份 write>0；随后两轮并发读 read>0 且无新增写入。",
+      "failSummary": "首轮无任何写入，或命中轮命中归零/仍重复写入，或并发请求报错。",
+      "enabled": true,
+      "customSpec": {
+        "specVersion": 2,
+        "mode": "script_judge",
+        "steps": [
+          {
+            "id": "s1",
+            "name": "8 路并发冷写：至少一份产生写入",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "protocolPayloads": {
+              "chat": {
+                "model": "{{model}}",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "{{vars.p}}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_completion_tokens": 64,
+                "stream": false,
+                "prompt_cache_options": {
+                  "mode": "implicit",
+                  "ttl": "5m"
+                }
+              },
+              "messages": {
+                "model": "{{model}}",
+                "system": [
+                  {
+                    "type": "text",
+                    "text": "{{vars.p}}",
+                    "cache_control": {
+                      "type": "ephemeral",
+                      "ttl": "5m"
+                    }
+                  }
+                ],
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_tokens": 64,
+                "stream": false
+              },
+              "responses": {
+                "model": "{{model}}",
+                "input": [
+                  {
+                    "role": "system",
+                    "content": "{{vars.p}}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_output_tokens": 64,
+                "stream": false,
+                "prompt_cache_options": {
+                  "mode": "implicit",
+                  "ttl": "5m"
+                }
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "name": "8 路并发热读：至少一份命中",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "protocolPayloads": {
+              "chat": {
+                "model": "{{model}}",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "{{vars.p}}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_completion_tokens": 64,
+                "stream": false,
+                "prompt_cache_options": {
+                  "mode": "implicit",
+                  "ttl": "5m"
+                }
+              },
+              "messages": {
+                "model": "{{model}}",
+                "system": [
+                  {
+                    "type": "text",
+                    "text": "{{vars.p}}",
+                    "cache_control": {
+                      "type": "ephemeral",
+                      "ttl": "5m"
+                    }
+                  }
+                ],
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_tokens": 64,
+                "stream": false
+              },
+              "responses": {
+                "model": "{{model}}",
+                "input": [
+                  {
+                    "role": "system",
+                    "content": "{{vars.p}}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_output_tokens": 64,
+                "stream": false,
+                "prompt_cache_options": {
+                  "mode": "implicit",
+                  "ttl": "5m"
+                }
+              }
+            }
+          },
+          {
+            "id": "s3",
+            "name": "8 路并发复读：连续命中不应重复计费",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "protocolPayloads": {
+              "chat": {
+                "model": "{{model}}",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "{{vars.p}}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_completion_tokens": 64,
+                "stream": false,
+                "prompt_cache_options": {
+                  "mode": "implicit",
+                  "ttl": "5m"
+                }
+              },
+              "messages": {
+                "model": "{{model}}",
+                "system": [
+                  {
+                    "type": "text",
+                    "text": "{{vars.p}}",
+                    "cache_control": {
+                      "type": "ephemeral",
+                      "ttl": "5m"
+                    }
+                  }
+                ],
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_tokens": 64,
+                "stream": false
+              },
+              "responses": {
+                "model": "{{model}}",
+                "input": [
+                  {
+                    "role": "system",
+                    "content": "{{vars.p}}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "只回复 OK 两个字母，不要解释。"
+                  }
+                ],
+                "max_output_tokens": 64,
+                "stream": false,
+                "prompt_cache_options": {
+                  "mode": "implicit",
+                  "ttl": "5m"
+                }
+              }
+            }
+          }
+        ],
+        "variables": {
+          "p": "{{random_token:CACHE_WRITE_01_P}}\n\n{{pad_tokens:1024}}"
+        },
+        "script": "\nfunction evaluate(ctx) {\n\n  function num(v){ if (v === null || v === undefined || v === '') return null;\n                   var n = Number(v); return isNaN(n) ? null : n; }\n  function nz(v){ var n = num(v); return n === null ? 0 : n; }\n  function norm(u, proto){\n    u = u || {};\n    var det = u.input_tokens_details || u.prompt_tokens_details || {};\n    var cc = u.cache_creation || {};\n    var read, write, prompt, output;\n    if (proto === 'messages'){\n      read = nz(u.cache_read_input_tokens);\n      write = nz(u.cache_creation_input_tokens);\n      prompt = nz(u.input_tokens) + read + write;\n      output = nz(u.output_tokens);\n    } else {\n      read = nz(det.cached_tokens);\n      write = num(det.cache_write_tokens);\n      if (write === null) write = num(u.cache_write_tokens);\n      if (write === null) write = num(det.cache_creation_input_tokens);\n      if (write === null) write = num(u.cache_creation_input_tokens);\n      if (write === null) write = 0;\n      prompt = num(u.prompt_tokens); if (prompt === null) prompt = nz(u.input_tokens);\n      output = num(u.completion_tokens); if (output === null) output = nz(u.output_tokens);\n    }\n    return {read: read, write: write, prompt: prompt, output: output,\n            write5m: nz(cc.ephemeral_5m_input_tokens),\n            write1h: nz(cc.ephemeral_1h_input_tokens)};\n  }\n  function tier1h(st){\n    var best = (st.obs || {}).write1h || 0, hdr = st.headers || {}, found = false;\n    for (var k in hdr){\n      var lk = String(k).toLowerCase();\n      if (lk.indexOf('cache-write-tokens') >= 0){\n        found = true;\n        if (lk.indexOf('1h') >= 0){ var n = num(hdr[k]); if (n !== null && n > best) best = n; }\n      }\n    }\n    return {best: best, found: found || best > 0};\n  }\n  function cmp(v, op, t){\n    if (v === null || v === undefined) return false;\n    if (op === 'eq') return v === t;\n    if (op === 'ne') return v !== t;\n    if (op === '>')  return v > t;\n    if (op === '>=') return v >= t;\n    if (op === '<')  return v < t;\n    if (op === '<=') return v <= t;\n    return false;\n  }\n  function statusOk(got, want){\n    if (got === null || got === undefined) return false;\n    if (Object.prototype.toString.call(want) === '[object Array]')\n      return want.indexOf(got) >= 0;\n    return got === want;\n  }\n\n  var ids = [\"s1\", \"s2\", \"s3\"];\n  var exp = [{\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": 1, \"ar\": true}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": 0, \"mr\": 1, \"ar\": true}];\n  var tierNeed = null;\n  var facts = {steps: {}}, fails = [], warns = [], unproven = [], tierFound = false, tierBest = 0;\n  function add(list, s){ list.push(s); }\n  function samplesOf(st){\n    if (st && st.samples && st.samples.length) return st.samples;\n    return [st || {}];\n  }\n  function hasN(x){ return x !== null && x !== undefined; }\n  for (var i = 0; i < ids.length; i++){\n    var id = ids[i], e = exp[i], st = (ctx.steps || {})[id] || {};\n    var proto = (ctx.meta || {}).protocol || 'chat';\n    var v = norm(st.usage, proto); st.obs = v;\n    var got = st.httpStatus;\n    facts.steps[id] = {status: got, write: v.write, read: v.read,\n                       write5m: v.write5m, write1h: v.write1h,\n                       prompt: v.prompt, output: v.output};\n    if (e.c === true){\n      // 并发步：repeat/concurrency 产生的多样本，聚合后判定（与 Python judge_conc 同语义）\n      var ms = samplesOf(st), n = ms.length, writeN = 0, readN = 0, noUsage = 0;\n      for (var s = 0; s < n; s++){\n        var sm = ms[s], sg = sm.httpStatus;\n        if (sg === null || sg === undefined){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路无响应（传输失败）'); continue;\n        }\n        if (sg === 429 || sg >= 500){\n          add(unproven, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg + '：测量无效'); continue;\n        }\n        if (!statusOk(sg, e.status)){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg +\n              '，期望 ' + JSON.stringify(e.status)); continue;\n        }\n        if (e.text){\n          var bt = String(sm.text || '').toLowerCase();\n          if (bt.indexOf(String(e.text).toLowerCase()) < 0)\n            add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路错误信息未点名 ' + e.text);\n        }\n        var sv = norm(sm.usage, proto);\n        if (sv.write > 0) writeN++;\n        if (sv.read > 0) readN++;\n        if (!sm.usage) noUsage++;\n        var t2 = tier1h(sm);\n        if (t2.found) tierFound = true;\n        if (t2.best > tierBest) tierBest = t2.best;\n      }\n      facts.steps[id].status = 'n-way';\n      facts.steps[id].n = n;\n      facts.steps[id].writeN = writeN;\n      facts.steps[id].readN = readN;\n      if (e.ro === true) continue;\n      if (e.usage === true && noUsage === n)\n        add(unproven, id + ' ' + n + ' 路均未回传 usage（不补 0、不判通过）');\n      if (hasN(e.mw) && writeN < e.mw)\n        add(fails, id + ' ' + n + ' 路中仅 ' + writeN + ' 路产生写入，期望 ≥' + e.mw);\n      if (hasN(e.xw) && writeN > e.xw)\n        add(warns, id + ' ' + n + ' 路并发抢写被拆成 ' + writeN + ' 份写入');\n      if (hasN(e.mr) && readN < e.mr)\n        add(fails, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，期望 ≥' + e.mr);\n      if (e.ar === true && readN < n)\n        add(warns, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，未全中');\n      continue;\n    }\n    if (got === null || got === undefined){\n      add(fails, id + ' 无响应（传输失败）');\n      continue;\n    }\n    if (got === 429 || got >= 500){\n      add(unproven, id + ' HTTP ' + got + '：测量无效');\n      continue;\n    }\n    if (!statusOk(got, e.status)){\n      add(fails, id + ' HTTP ' + got + '，期望 ' + JSON.stringify(e.status));\n      continue;\n    }\n    if (e.text){\n      var body = String(st.text || '') .toLowerCase();\n      if (body.indexOf(String(e.text).toLowerCase()) < 0)\n        add(fails, id + ' 错误信息未点名 ' + e.text);\n    }\n    if (e.ro === true) continue;\n    if (got !== 200) continue;\n    for (var a = 0; a < (e.hard || []).length; a++){\n      var h = e.hard[a];\n      if (!cmp(v[h[0]], h[1], h[2]))\n        add(fails, id + ' ' + h[0] + ' ' + h[1] + ' ' + h[2] + '，实际 ' + v[h[0]]);\n    }\n    if (e.usage === true && !st.usage)\n      add(unproven, id + ' 响应未回传 usage（不补 0、不判通过）');\n    for (var b = 0; b < (e.soft || []).length; b++){\n      var s2 = e.soft[b];\n      if (!cmp(v[s2[0]], s2[1], s2[2]))\n        add(warns, id + ' ' + s2[0] + ' ' + s2[1] + ' ' + s2[2] + '，实际 ' + v[s2[0]]);\n    }\n    var t = tier1h(st);\n    if (t.found) tierFound = true;\n    if (t.best > tierBest) tierBest = t.best;\n  }\n  if (tierNeed){\n    facts.tier = {need: tierNeed, best: tierBest, found: tierFound};\n    if (tierBest > 0){ /* 档位已建立 */ }\n    else if (tierFound) add(fails, '存在档位字段但 ' + tierNeed + ' 证据为 0（静默降级为默认档位）');\n    else add(unproven, '上游不回传任何档位字段，' + tierNeed + ' 无法取证');\n  }\n  facts.fail = fails; facts.warn = warns; facts.unproven = unproven;\n  if (fails.length)\n    return {verdict: 'fail', reasonCode: 'cache_write_assert_failed',\n            summary: fails[0], facts: facts};\n  if (unproven.length)\n    return {verdict: 'uncertain', reasonCode: 'cache_write_unproven',\n            summary: unproven[0], facts: facts};\n  if (warns.length)\n    return {verdict: 'pass', reasonCode: 'cache_write_pass_with_advisory',\n            summary: '通过（advisory 偏离 ' + warns.length + ' 项：' + warns[0] + '）',\n            facts: facts};\n  return {verdict: 'pass', reasonCode: 'cache_write_pass',\n          summary: '全部断言满足', facts: facts};\n}\n"
+      }
+    },
+    {
+      "module": "cache",
+      "category": "缓存写入",
+      "name": "1h 档位（8 路并发）：首次写入与 330 秒后命中",
+      "purpose": "8 路并发下验证 1h 档位真实建立（档位证据>0），且 5m 桶过期后仍可命中。",
+      "protocols": [
+        "chat"
+      ],
+      "streamModes": [
+        "nonstream",
+        "stream"
+      ],
+      "targetModels": [],
+      "assertionSummary": "并发首写至少一份 write>0 且 1h 档位证据>0；330s 后并发复读 read>0。",
+      "failSummary": "1h 档位证据为 0（静默降级为 5m），或 330s 后不再命中。",
+      "enabled": true,
+      "customSpec": {
+        "specVersion": 2,
+        "mode": "script_judge",
+        "steps": [
+          {
+            "id": "s1",
+            "name": "8 路并发 1h 首写",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": "1h"
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "name": "等 330s（5m 块寿命 301~302s）后 8 路并发复读",
+            "kind": "protocol",
+            "delayBeforeMs": 330000,
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": "1h"
+              }
+            }
+          }
+        ],
+        "variables": {
+          "p": "{{random_token:CACHE_WRITE_02_P}}\n\n{{pad_tokens:1024}}"
+        },
+        "script": "\nfunction evaluate(ctx) {\n\n  function num(v){ if (v === null || v === undefined || v === '') return null;\n                   var n = Number(v); return isNaN(n) ? null : n; }\n  function nz(v){ var n = num(v); return n === null ? 0 : n; }\n  function norm(u, proto){\n    u = u || {};\n    var det = u.input_tokens_details || u.prompt_tokens_details || {};\n    var cc = u.cache_creation || {};\n    var read, write, prompt, output;\n    if (proto === 'messages'){\n      read = nz(u.cache_read_input_tokens);\n      write = nz(u.cache_creation_input_tokens);\n      prompt = nz(u.input_tokens) + read + write;\n      output = nz(u.output_tokens);\n    } else {\n      read = nz(det.cached_tokens);\n      write = num(det.cache_write_tokens);\n      if (write === null) write = num(u.cache_write_tokens);\n      if (write === null) write = num(det.cache_creation_input_tokens);\n      if (write === null) write = num(u.cache_creation_input_tokens);\n      if (write === null) write = 0;\n      prompt = num(u.prompt_tokens); if (prompt === null) prompt = nz(u.input_tokens);\n      output = num(u.completion_tokens); if (output === null) output = nz(u.output_tokens);\n    }\n    return {read: read, write: write, prompt: prompt, output: output,\n            write5m: nz(cc.ephemeral_5m_input_tokens),\n            write1h: nz(cc.ephemeral_1h_input_tokens)};\n  }\n  function tier1h(st){\n    var best = (st.obs || {}).write1h || 0, hdr = st.headers || {}, found = false;\n    for (var k in hdr){\n      var lk = String(k).toLowerCase();\n      if (lk.indexOf('cache-write-tokens') >= 0){\n        found = true;\n        if (lk.indexOf('1h') >= 0){ var n = num(hdr[k]); if (n !== null && n > best) best = n; }\n      }\n    }\n    return {best: best, found: found || best > 0};\n  }\n  function cmp(v, op, t){\n    if (v === null || v === undefined) return false;\n    if (op === 'eq') return v === t;\n    if (op === 'ne') return v !== t;\n    if (op === '>')  return v > t;\n    if (op === '>=') return v >= t;\n    if (op === '<')  return v < t;\n    if (op === '<=') return v <= t;\n    return false;\n  }\n  function statusOk(got, want){\n    if (got === null || got === undefined) return false;\n    if (Object.prototype.toString.call(want) === '[object Array]')\n      return want.indexOf(got) >= 0;\n    return got === want;\n  }\n\n  var ids = [\"s1\", \"s2\"];\n  var exp = [{\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": 0, \"mr\": 1, \"ar\": true}];\n  var tierNeed = \"1h\";\n  var facts = {steps: {}}, fails = [], warns = [], unproven = [], tierFound = false, tierBest = 0;\n  function add(list, s){ list.push(s); }\n  function samplesOf(st){\n    if (st && st.samples && st.samples.length) return st.samples;\n    return [st || {}];\n  }\n  function hasN(x){ return x !== null && x !== undefined; }\n  for (var i = 0; i < ids.length; i++){\n    var id = ids[i], e = exp[i], st = (ctx.steps || {})[id] || {};\n    var proto = (ctx.meta || {}).protocol || 'chat';\n    var v = norm(st.usage, proto); st.obs = v;\n    var got = st.httpStatus;\n    facts.steps[id] = {status: got, write: v.write, read: v.read,\n                       write5m: v.write5m, write1h: v.write1h,\n                       prompt: v.prompt, output: v.output};\n    if (e.c === true){\n      // 并发步：repeat/concurrency 产生的多样本，聚合后判定（与 Python judge_conc 同语义）\n      var ms = samplesOf(st), n = ms.length, writeN = 0, readN = 0, noUsage = 0;\n      for (var s = 0; s < n; s++){\n        var sm = ms[s], sg = sm.httpStatus;\n        if (sg === null || sg === undefined){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路无响应（传输失败）'); continue;\n        }\n        if (sg === 429 || sg >= 500){\n          add(unproven, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg + '：测量无效'); continue;\n        }\n        if (!statusOk(sg, e.status)){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg +\n              '，期望 ' + JSON.stringify(e.status)); continue;\n        }\n        if (e.text){\n          var bt = String(sm.text || '').toLowerCase();\n          if (bt.indexOf(String(e.text).toLowerCase()) < 0)\n            add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路错误信息未点名 ' + e.text);\n        }\n        var sv = norm(sm.usage, proto);\n        if (sv.write > 0) writeN++;\n        if (sv.read > 0) readN++;\n        if (!sm.usage) noUsage++;\n        var t2 = tier1h(sm);\n        if (t2.found) tierFound = true;\n        if (t2.best > tierBest) tierBest = t2.best;\n      }\n      facts.steps[id].status = 'n-way';\n      facts.steps[id].n = n;\n      facts.steps[id].writeN = writeN;\n      facts.steps[id].readN = readN;\n      if (e.ro === true) continue;\n      if (e.usage === true && noUsage === n)\n        add(unproven, id + ' ' + n + ' 路均未回传 usage（不补 0、不判通过）');\n      if (hasN(e.mw) && writeN < e.mw)\n        add(fails, id + ' ' + n + ' 路中仅 ' + writeN + ' 路产生写入，期望 ≥' + e.mw);\n      if (hasN(e.xw) && writeN > e.xw)\n        add(warns, id + ' ' + n + ' 路并发抢写被拆成 ' + writeN + ' 份写入');\n      if (hasN(e.mr) && readN < e.mr)\n        add(fails, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，期望 ≥' + e.mr);\n      if (e.ar === true && readN < n)\n        add(warns, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，未全中');\n      continue;\n    }\n    if (got === null || got === undefined){\n      add(fails, id + ' 无响应（传输失败）');\n      continue;\n    }\n    if (got === 429 || got >= 500){\n      add(unproven, id + ' HTTP ' + got + '：测量无效');\n      continue;\n    }\n    if (!statusOk(got, e.status)){\n      add(fails, id + ' HTTP ' + got + '，期望 ' + JSON.stringify(e.status));\n      continue;\n    }\n    if (e.text){\n      var body = String(st.text || '') .toLowerCase();\n      if (body.indexOf(String(e.text).toLowerCase()) < 0)\n        add(fails, id + ' 错误信息未点名 ' + e.text);\n    }\n    if (e.ro === true) continue;\n    if (got !== 200) continue;\n    for (var a = 0; a < (e.hard || []).length; a++){\n      var h = e.hard[a];\n      if (!cmp(v[h[0]], h[1], h[2]))\n        add(fails, id + ' ' + h[0] + ' ' + h[1] + ' ' + h[2] + '，实际 ' + v[h[0]]);\n    }\n    if (e.usage === true && !st.usage)\n      add(unproven, id + ' 响应未回传 usage（不补 0、不判通过）');\n    for (var b = 0; b < (e.soft || []).length; b++){\n      var s2 = e.soft[b];\n      if (!cmp(v[s2[0]], s2[1], s2[2]))\n        add(warns, id + ' ' + s2[0] + ' ' + s2[1] + ' ' + s2[2] + '，实际 ' + v[s2[0]]);\n    }\n    var t = tier1h(st);\n    if (t.found) tierFound = true;\n    if (t.best > tierBest) tierBest = t.best;\n  }\n  if (tierNeed){\n    facts.tier = {need: tierNeed, best: tierBest, found: tierFound};\n    if (tierBest > 0){ /* 档位已建立 */ }\n    else if (tierFound) add(fails, '存在档位字段但 ' + tierNeed + ' 证据为 0（静默降级为默认档位）');\n    else add(unproven, '上游不回传任何档位字段，' + tierNeed + ' 无法取证');\n  }\n  facts.fail = fails; facts.warn = warns; facts.unproven = unproven;\n  if (fails.length)\n    return {verdict: 'fail', reasonCode: 'cache_write_assert_failed',\n            summary: fails[0], facts: facts};\n  if (unproven.length)\n    return {verdict: 'uncertain', reasonCode: 'cache_write_unproven',\n            summary: unproven[0], facts: facts};\n  if (warns.length)\n    return {verdict: 'pass', reasonCode: 'cache_write_pass_with_advisory',\n            summary: '通过（advisory 偏离 ' + warns.length + ' 项：' + warns[0] + '）',\n            facts: facts};\n  return {verdict: 'pass', reasonCode: 'cache_write_pass',\n          summary: '全部断言满足', facts: facts};\n}\n"
+      }
+    },
+    {
+      "module": "cache",
+      "category": "缓存写入",
+      "name": "缓存档位切换 5m→1h（8 路并发）：只命中不重写",
+      "purpose": "8 路并发下验证同前缀从 5m 改 1h 时只命中既有块，不触发重新写入。",
+      "protocols": [
+        "chat"
+      ],
+      "streamModes": [
+        "nonstream",
+        "stream"
+      ],
+      "targetModels": [],
+      "assertionSummary": "5m 并发写入后改 1h 并发请求：read>0 且无新增写入。",
+      "failSummary": "切档后整段重写（write>0）。",
+      "enabled": true,
+      "customSpec": {
+        "specVersion": 2,
+        "mode": "script_judge",
+        "steps": [
+          {
+            "id": "s1",
+            "name": "5m 基线并发写入",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": "5m"
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "name": "改 1h 并发请求：应只命中",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": "1h"
+              }
+            }
+          }
+        ],
+        "variables": {
+          "p": "{{random_token:CACHE_WRITE_03_P}}\n\n{{pad_tokens:1024}}"
+        },
+        "script": "\nfunction evaluate(ctx) {\n\n  function num(v){ if (v === null || v === undefined || v === '') return null;\n                   var n = Number(v); return isNaN(n) ? null : n; }\n  function nz(v){ var n = num(v); return n === null ? 0 : n; }\n  function norm(u, proto){\n    u = u || {};\n    var det = u.input_tokens_details || u.prompt_tokens_details || {};\n    var cc = u.cache_creation || {};\n    var read, write, prompt, output;\n    if (proto === 'messages'){\n      read = nz(u.cache_read_input_tokens);\n      write = nz(u.cache_creation_input_tokens);\n      prompt = nz(u.input_tokens) + read + write;\n      output = nz(u.output_tokens);\n    } else {\n      read = nz(det.cached_tokens);\n      write = num(det.cache_write_tokens);\n      if (write === null) write = num(u.cache_write_tokens);\n      if (write === null) write = num(det.cache_creation_input_tokens);\n      if (write === null) write = num(u.cache_creation_input_tokens);\n      if (write === null) write = 0;\n      prompt = num(u.prompt_tokens); if (prompt === null) prompt = nz(u.input_tokens);\n      output = num(u.completion_tokens); if (output === null) output = nz(u.output_tokens);\n    }\n    return {read: read, write: write, prompt: prompt, output: output,\n            write5m: nz(cc.ephemeral_5m_input_tokens),\n            write1h: nz(cc.ephemeral_1h_input_tokens)};\n  }\n  function tier1h(st){\n    var best = (st.obs || {}).write1h || 0, hdr = st.headers || {}, found = false;\n    for (var k in hdr){\n      var lk = String(k).toLowerCase();\n      if (lk.indexOf('cache-write-tokens') >= 0){\n        found = true;\n        if (lk.indexOf('1h') >= 0){ var n = num(hdr[k]); if (n !== null && n > best) best = n; }\n      }\n    }\n    return {best: best, found: found || best > 0};\n  }\n  function cmp(v, op, t){\n    if (v === null || v === undefined) return false;\n    if (op === 'eq') return v === t;\n    if (op === 'ne') return v !== t;\n    if (op === '>')  return v > t;\n    if (op === '>=') return v >= t;\n    if (op === '<')  return v < t;\n    if (op === '<=') return v <= t;\n    return false;\n  }\n  function statusOk(got, want){\n    if (got === null || got === undefined) return false;\n    if (Object.prototype.toString.call(want) === '[object Array]')\n      return want.indexOf(got) >= 0;\n    return got === want;\n  }\n\n  var ids = [\"s1\", \"s2\"];\n  var exp = [{\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": 0, \"mr\": 1, \"ar\": true}];\n  var tierNeed = null;\n  var facts = {steps: {}}, fails = [], warns = [], unproven = [], tierFound = false, tierBest = 0;\n  function add(list, s){ list.push(s); }\n  function samplesOf(st){\n    if (st && st.samples && st.samples.length) return st.samples;\n    return [st || {}];\n  }\n  function hasN(x){ return x !== null && x !== undefined; }\n  for (var i = 0; i < ids.length; i++){\n    var id = ids[i], e = exp[i], st = (ctx.steps || {})[id] || {};\n    var proto = (ctx.meta || {}).protocol || 'chat';\n    var v = norm(st.usage, proto); st.obs = v;\n    var got = st.httpStatus;\n    facts.steps[id] = {status: got, write: v.write, read: v.read,\n                       write5m: v.write5m, write1h: v.write1h,\n                       prompt: v.prompt, output: v.output};\n    if (e.c === true){\n      // 并发步：repeat/concurrency 产生的多样本，聚合后判定（与 Python judge_conc 同语义）\n      var ms = samplesOf(st), n = ms.length, writeN = 0, readN = 0, noUsage = 0;\n      for (var s = 0; s < n; s++){\n        var sm = ms[s], sg = sm.httpStatus;\n        if (sg === null || sg === undefined){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路无响应（传输失败）'); continue;\n        }\n        if (sg === 429 || sg >= 500){\n          add(unproven, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg + '：测量无效'); continue;\n        }\n        if (!statusOk(sg, e.status)){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg +\n              '，期望 ' + JSON.stringify(e.status)); continue;\n        }\n        if (e.text){\n          var bt = String(sm.text || '').toLowerCase();\n          if (bt.indexOf(String(e.text).toLowerCase()) < 0)\n            add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路错误信息未点名 ' + e.text);\n        }\n        var sv = norm(sm.usage, proto);\n        if (sv.write > 0) writeN++;\n        if (sv.read > 0) readN++;\n        if (!sm.usage) noUsage++;\n        var t2 = tier1h(sm);\n        if (t2.found) tierFound = true;\n        if (t2.best > tierBest) tierBest = t2.best;\n      }\n      facts.steps[id].status = 'n-way';\n      facts.steps[id].n = n;\n      facts.steps[id].writeN = writeN;\n      facts.steps[id].readN = readN;\n      if (e.ro === true) continue;\n      if (e.usage === true && noUsage === n)\n        add(unproven, id + ' ' + n + ' 路均未回传 usage（不补 0、不判通过）');\n      if (hasN(e.mw) && writeN < e.mw)\n        add(fails, id + ' ' + n + ' 路中仅 ' + writeN + ' 路产生写入，期望 ≥' + e.mw);\n      if (hasN(e.xw) && writeN > e.xw)\n        add(warns, id + ' ' + n + ' 路并发抢写被拆成 ' + writeN + ' 份写入');\n      if (hasN(e.mr) && readN < e.mr)\n        add(fails, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，期望 ≥' + e.mr);\n      if (e.ar === true && readN < n)\n        add(warns, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，未全中');\n      continue;\n    }\n    if (got === null || got === undefined){\n      add(fails, id + ' 无响应（传输失败）');\n      continue;\n    }\n    if (got === 429 || got >= 500){\n      add(unproven, id + ' HTTP ' + got + '：测量无效');\n      continue;\n    }\n    if (!statusOk(got, e.status)){\n      add(fails, id + ' HTTP ' + got + '，期望 ' + JSON.stringify(e.status));\n      continue;\n    }\n    if (e.text){\n      var body = String(st.text || '') .toLowerCase();\n      if (body.indexOf(String(e.text).toLowerCase()) < 0)\n        add(fails, id + ' 错误信息未点名 ' + e.text);\n    }\n    if (e.ro === true) continue;\n    if (got !== 200) continue;\n    for (var a = 0; a < (e.hard || []).length; a++){\n      var h = e.hard[a];\n      if (!cmp(v[h[0]], h[1], h[2]))\n        add(fails, id + ' ' + h[0] + ' ' + h[1] + ' ' + h[2] + '，实际 ' + v[h[0]]);\n    }\n    if (e.usage === true && !st.usage)\n      add(unproven, id + ' 响应未回传 usage（不补 0、不判通过）');\n    for (var b = 0; b < (e.soft || []).length; b++){\n      var s2 = e.soft[b];\n      if (!cmp(v[s2[0]], s2[1], s2[2]))\n        add(warns, id + ' ' + s2[0] + ' ' + s2[1] + ' ' + s2[2] + '，实际 ' + v[s2[0]]);\n    }\n    var t = tier1h(st);\n    if (t.found) tierFound = true;\n    if (t.best > tierBest) tierBest = t.best;\n  }\n  if (tierNeed){\n    facts.tier = {need: tierNeed, best: tierBest, found: tierFound};\n    if (tierBest > 0){ /* 档位已建立 */ }\n    else if (tierFound) add(fails, '存在档位字段但 ' + tierNeed + ' 证据为 0（静默降级为默认档位）');\n    else add(unproven, '上游不回传任何档位字段，' + tierNeed + ' 无法取证');\n  }\n  facts.fail = fails; facts.warn = warns; facts.unproven = unproven;\n  if (fails.length)\n    return {verdict: 'fail', reasonCode: 'cache_write_assert_failed',\n            summary: fails[0], facts: facts};\n  if (unproven.length)\n    return {verdict: 'uncertain', reasonCode: 'cache_write_unproven',\n            summary: unproven[0], facts: facts};\n  if (warns.length)\n    return {verdict: 'pass', reasonCode: 'cache_write_pass_with_advisory',\n            summary: '通过（advisory 偏离 ' + warns.length + ' 项：' + warns[0] + '）',\n            facts: facts};\n  return {verdict: 'pass', reasonCode: 'cache_write_pass',\n          summary: '全部断言满足', facts: facts};\n}\n"
+      }
+    },
+    {
+      "module": "cache",
+      "category": "缓存写入",
+      "name": "缓存参数严格拒绝（8 路并发）：非法 ttl/mode 必须 400 并点名字段",
+      "purpose": "8 路并发下验证非法枚举/类型被严格拒绝且错误信息点名具体字段（B 的官方基线）。",
+      "protocols": [
+        "chat",
+        "responses"
+      ],
+      "streamModes": [
+        "nonstream",
+        "stream"
+      ],
+      "targetModels": [],
+      "assertionSummary": "ttl=1H / mode=123 / ttl=300 / mode=readonly 并发 8 路均返回 4xx 并点名。",
+      "failSummary": "任一路非法值被接受（200）或错误信息不点名字段。",
+      "enabled": true,
+      "customSpec": {
+        "specVersion": 2,
+        "mode": "script_judge",
+        "steps": [
+          {
+            "id": "s1",
+            "name": "ttl 大写档位",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": "1H"
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "name": "mode 传整数",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": 123,
+                "ttl": "5m"
+              }
+            }
+          },
+          {
+            "id": "s3",
+            "name": "ttl 传整数秒",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": 300
+              }
+            }
+          },
+          {
+            "id": "s4",
+            "name": "mode 非法枚举",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "readonly",
+                "ttl": "5m"
+              }
+            }
+          }
+        ],
+        "variables": {
+          "p": "{{random_token:CACHE_WRITE_04_P}}\n\n{{pad_tokens:64}}"
+        },
+        "script": "\nfunction evaluate(ctx) {\n\n  function num(v){ if (v === null || v === undefined || v === '') return null;\n                   var n = Number(v); return isNaN(n) ? null : n; }\n  function nz(v){ var n = num(v); return n === null ? 0 : n; }\n  function norm(u, proto){\n    u = u || {};\n    var det = u.input_tokens_details || u.prompt_tokens_details || {};\n    var cc = u.cache_creation || {};\n    var read, write, prompt, output;\n    if (proto === 'messages'){\n      read = nz(u.cache_read_input_tokens);\n      write = nz(u.cache_creation_input_tokens);\n      prompt = nz(u.input_tokens) + read + write;\n      output = nz(u.output_tokens);\n    } else {\n      read = nz(det.cached_tokens);\n      write = num(det.cache_write_tokens);\n      if (write === null) write = num(u.cache_write_tokens);\n      if (write === null) write = num(det.cache_creation_input_tokens);\n      if (write === null) write = num(u.cache_creation_input_tokens);\n      if (write === null) write = 0;\n      prompt = num(u.prompt_tokens); if (prompt === null) prompt = nz(u.input_tokens);\n      output = num(u.completion_tokens); if (output === null) output = nz(u.output_tokens);\n    }\n    return {read: read, write: write, prompt: prompt, output: output,\n            write5m: nz(cc.ephemeral_5m_input_tokens),\n            write1h: nz(cc.ephemeral_1h_input_tokens)};\n  }\n  function tier1h(st){\n    var best = (st.obs || {}).write1h || 0, hdr = st.headers || {}, found = false;\n    for (var k in hdr){\n      var lk = String(k).toLowerCase();\n      if (lk.indexOf('cache-write-tokens') >= 0){\n        found = true;\n        if (lk.indexOf('1h') >= 0){ var n = num(hdr[k]); if (n !== null && n > best) best = n; }\n      }\n    }\n    return {best: best, found: found || best > 0};\n  }\n  function cmp(v, op, t){\n    if (v === null || v === undefined) return false;\n    if (op === 'eq') return v === t;\n    if (op === 'ne') return v !== t;\n    if (op === '>')  return v > t;\n    if (op === '>=') return v >= t;\n    if (op === '<')  return v < t;\n    if (op === '<=') return v <= t;\n    return false;\n  }\n  function statusOk(got, want){\n    if (got === null || got === undefined) return false;\n    if (Object.prototype.toString.call(want) === '[object Array]')\n      return want.indexOf(got) >= 0;\n    return got === want;\n  }\n\n  var ids = [\"s1\", \"s2\", \"s3\", \"s4\"];\n  var exp = [{\"status\": [400, 422], \"hard\": [], \"soft\": [], \"text\": \".ttl\", \"ro\": true, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": null, \"ar\": false}, {\"status\": [400, 422], \"hard\": [], \"soft\": [], \"text\": \".mode\", \"ro\": true, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": null, \"ar\": false}, {\"status\": [400, 422], \"hard\": [], \"soft\": [], \"text\": \".ttl\", \"ro\": true, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": null, \"ar\": false}, {\"status\": [400, 422], \"hard\": [], \"soft\": [], \"text\": \".mode\", \"ro\": true, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": null, \"ar\": false}];\n  var tierNeed = null;\n  var facts = {steps: {}}, fails = [], warns = [], unproven = [], tierFound = false, tierBest = 0;\n  function add(list, s){ list.push(s); }\n  function samplesOf(st){\n    if (st && st.samples && st.samples.length) return st.samples;\n    return [st || {}];\n  }\n  function hasN(x){ return x !== null && x !== undefined; }\n  for (var i = 0; i < ids.length; i++){\n    var id = ids[i], e = exp[i], st = (ctx.steps || {})[id] || {};\n    var proto = (ctx.meta || {}).protocol || 'chat';\n    var v = norm(st.usage, proto); st.obs = v;\n    var got = st.httpStatus;\n    facts.steps[id] = {status: got, write: v.write, read: v.read,\n                       write5m: v.write5m, write1h: v.write1h,\n                       prompt: v.prompt, output: v.output};\n    if (e.c === true){\n      // 并发步：repeat/concurrency 产生的多样本，聚合后判定（与 Python judge_conc 同语义）\n      var ms = samplesOf(st), n = ms.length, writeN = 0, readN = 0, noUsage = 0;\n      for (var s = 0; s < n; s++){\n        var sm = ms[s], sg = sm.httpStatus;\n        if (sg === null || sg === undefined){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路无响应（传输失败）'); continue;\n        }\n        if (sg === 429 || sg >= 500){\n          add(unproven, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg + '：测量无效'); continue;\n        }\n        if (!statusOk(sg, e.status)){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg +\n              '，期望 ' + JSON.stringify(e.status)); continue;\n        }\n        if (e.text){\n          var bt = String(sm.text || '').toLowerCase();\n          if (bt.indexOf(String(e.text).toLowerCase()) < 0)\n            add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路错误信息未点名 ' + e.text);\n        }\n        var sv = norm(sm.usage, proto);\n        if (sv.write > 0) writeN++;\n        if (sv.read > 0) readN++;\n        if (!sm.usage) noUsage++;\n        var t2 = tier1h(sm);\n        if (t2.found) tierFound = true;\n        if (t2.best > tierBest) tierBest = t2.best;\n      }\n      facts.steps[id].status = 'n-way';\n      facts.steps[id].n = n;\n      facts.steps[id].writeN = writeN;\n      facts.steps[id].readN = readN;\n      if (e.ro === true) continue;\n      if (e.usage === true && noUsage === n)\n        add(unproven, id + ' ' + n + ' 路均未回传 usage（不补 0、不判通过）');\n      if (hasN(e.mw) && writeN < e.mw)\n        add(fails, id + ' ' + n + ' 路中仅 ' + writeN + ' 路产生写入，期望 ≥' + e.mw);\n      if (hasN(e.xw) && writeN > e.xw)\n        add(warns, id + ' ' + n + ' 路并发抢写被拆成 ' + writeN + ' 份写入');\n      if (hasN(e.mr) && readN < e.mr)\n        add(fails, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，期望 ≥' + e.mr);\n      if (e.ar === true && readN < n)\n        add(warns, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，未全中');\n      continue;\n    }\n    if (got === null || got === undefined){\n      add(fails, id + ' 无响应（传输失败）');\n      continue;\n    }\n    if (got === 429 || got >= 500){\n      add(unproven, id + ' HTTP ' + got + '：测量无效');\n      continue;\n    }\n    if (!statusOk(got, e.status)){\n      add(fails, id + ' HTTP ' + got + '，期望 ' + JSON.stringify(e.status));\n      continue;\n    }\n    if (e.text){\n      var body = String(st.text || '') .toLowerCase();\n      if (body.indexOf(String(e.text).toLowerCase()) < 0)\n        add(fails, id + ' 错误信息未点名 ' + e.text);\n    }\n    if (e.ro === true) continue;\n    if (got !== 200) continue;\n    for (var a = 0; a < (e.hard || []).length; a++){\n      var h = e.hard[a];\n      if (!cmp(v[h[0]], h[1], h[2]))\n        add(fails, id + ' ' + h[0] + ' ' + h[1] + ' ' + h[2] + '，实际 ' + v[h[0]]);\n    }\n    if (e.usage === true && !st.usage)\n      add(unproven, id + ' 响应未回传 usage（不补 0、不判通过）');\n    for (var b = 0; b < (e.soft || []).length; b++){\n      var s2 = e.soft[b];\n      if (!cmp(v[s2[0]], s2[1], s2[2]))\n        add(warns, id + ' ' + s2[0] + ' ' + s2[1] + ' ' + s2[2] + '，实际 ' + v[s2[0]]);\n    }\n    var t = tier1h(st);\n    if (t.found) tierFound = true;\n    if (t.best > tierBest) tierBest = t.best;\n  }\n  if (tierNeed){\n    facts.tier = {need: tierNeed, best: tierBest, found: tierFound};\n    if (tierBest > 0){ /* 档位已建立 */ }\n    else if (tierFound) add(fails, '存在档位字段但 ' + tierNeed + ' 证据为 0（静默降级为默认档位）');\n    else add(unproven, '上游不回传任何档位字段，' + tierNeed + ' 无法取证');\n  }\n  facts.fail = fails; facts.warn = warns; facts.unproven = unproven;\n  if (fails.length)\n    return {verdict: 'fail', reasonCode: 'cache_write_assert_failed',\n            summary: fails[0], facts: facts};\n  if (unproven.length)\n    return {verdict: 'uncertain', reasonCode: 'cache_write_unproven',\n            summary: unproven[0], facts: facts};\n  if (warns.length)\n    return {verdict: 'pass', reasonCode: 'cache_write_pass_with_advisory',\n            summary: '通过（advisory 偏离 ' + warns.length + ' 项：' + warns[0] + '）',\n            facts: facts};\n  return {verdict: 'pass', reasonCode: 'cache_write_pass',\n          summary: '全部断言满足', facts: facts};\n}\n"
+      }
+    },
+    {
+      "module": "cache",
+      "category": "缓存写入",
+      "name": "缓存参数宽容降级（8 路并发）：空串/未知档位/null 降级为 5m 写入",
+      "purpose": "8 路并发下验证边界值不报错，且降级后仍按默认 5m 正常写入。",
+      "protocols": [
+        "chat",
+        "responses"
+      ],
+      "streamModes": [
+        "nonstream",
+        "stream"
+      ],
+      "targetModels": [],
+      "assertionSummary": "ttl=\"\" / ttl=\"30m\" / mode=null / ttl=null 并发 8 路均 200 且 write>0。",
+      "failSummary": "边界值被拒绝（4xx），或降级后没有写入。",
+      "enabled": true,
+      "customSpec": {
+        "specVersion": 2,
+        "mode": "script_judge",
+        "steps": [
+          {
+            "id": "s1",
+            "name": "ttl 空串",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": ""
+              }
+            }
+          },
+          {
+            "id": "s2",
+            "name": "ttl=30m 小写（大写 30M 属严格拒绝组，不可混用）",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": "implicit",
+                "ttl": "30m"
+              }
+            }
+          },
+          {
+            "id": "s3",
+            "name": "mode=null",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "mode": null
+              }
+            }
+          },
+          {
+            "id": "s4",
+            "name": "ttl=null",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "systemPrompt": "{{vars.p}}",
+            "userPrompt": "只回复 OK 两个字母，不要解释。",
+            "maxTokens": 64,
+            "extraBody": {
+              "prompt_cache_options": {
+                "ttl": null
+              }
+            }
+          }
+        ],
+        "variables": {
+          "p": "{{random_token:CACHE_WRITE_05_P}}\n\n{{pad_tokens:1024}}"
+        },
+        "script": "\nfunction evaluate(ctx) {\n\n  function num(v){ if (v === null || v === undefined || v === '') return null;\n                   var n = Number(v); return isNaN(n) ? null : n; }\n  function nz(v){ var n = num(v); return n === null ? 0 : n; }\n  function norm(u, proto){\n    u = u || {};\n    var det = u.input_tokens_details || u.prompt_tokens_details || {};\n    var cc = u.cache_creation || {};\n    var read, write, prompt, output;\n    if (proto === 'messages'){\n      read = nz(u.cache_read_input_tokens);\n      write = nz(u.cache_creation_input_tokens);\n      prompt = nz(u.input_tokens) + read + write;\n      output = nz(u.output_tokens);\n    } else {\n      read = nz(det.cached_tokens);\n      write = num(det.cache_write_tokens);\n      if (write === null) write = num(u.cache_write_tokens);\n      if (write === null) write = num(det.cache_creation_input_tokens);\n      if (write === null) write = num(u.cache_creation_input_tokens);\n      if (write === null) write = 0;\n      prompt = num(u.prompt_tokens); if (prompt === null) prompt = nz(u.input_tokens);\n      output = num(u.completion_tokens); if (output === null) output = nz(u.output_tokens);\n    }\n    return {read: read, write: write, prompt: prompt, output: output,\n            write5m: nz(cc.ephemeral_5m_input_tokens),\n            write1h: nz(cc.ephemeral_1h_input_tokens)};\n  }\n  function tier1h(st){\n    var best = (st.obs || {}).write1h || 0, hdr = st.headers || {}, found = false;\n    for (var k in hdr){\n      var lk = String(k).toLowerCase();\n      if (lk.indexOf('cache-write-tokens') >= 0){\n        found = true;\n        if (lk.indexOf('1h') >= 0){ var n = num(hdr[k]); if (n !== null && n > best) best = n; }\n      }\n    }\n    return {best: best, found: found || best > 0};\n  }\n  function cmp(v, op, t){\n    if (v === null || v === undefined) return false;\n    if (op === 'eq') return v === t;\n    if (op === 'ne') return v !== t;\n    if (op === '>')  return v > t;\n    if (op === '>=') return v >= t;\n    if (op === '<')  return v < t;\n    if (op === '<=') return v <= t;\n    return false;\n  }\n  function statusOk(got, want){\n    if (got === null || got === undefined) return false;\n    if (Object.prototype.toString.call(want) === '[object Array]')\n      return want.indexOf(got) >= 0;\n    return got === want;\n  }\n\n  var ids = [\"s1\", \"s2\", \"s3\", \"s4\"];\n  var exp = [{\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": 1, \"xw\": 1, \"mr\": null, \"ar\": false}];\n  var tierNeed = null;\n  var facts = {steps: {}}, fails = [], warns = [], unproven = [], tierFound = false, tierBest = 0;\n  function add(list, s){ list.push(s); }\n  function samplesOf(st){\n    if (st && st.samples && st.samples.length) return st.samples;\n    return [st || {}];\n  }\n  function hasN(x){ return x !== null && x !== undefined; }\n  for (var i = 0; i < ids.length; i++){\n    var id = ids[i], e = exp[i], st = (ctx.steps || {})[id] || {};\n    var proto = (ctx.meta || {}).protocol || 'chat';\n    var v = norm(st.usage, proto); st.obs = v;\n    var got = st.httpStatus;\n    facts.steps[id] = {status: got, write: v.write, read: v.read,\n                       write5m: v.write5m, write1h: v.write1h,\n                       prompt: v.prompt, output: v.output};\n    if (e.c === true){\n      // 并发步：repeat/concurrency 产生的多样本，聚合后判定（与 Python judge_conc 同语义）\n      var ms = samplesOf(st), n = ms.length, writeN = 0, readN = 0, noUsage = 0;\n      for (var s = 0; s < n; s++){\n        var sm = ms[s], sg = sm.httpStatus;\n        if (sg === null || sg === undefined){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路无响应（传输失败）'); continue;\n        }\n        if (sg === 429 || sg >= 500){\n          add(unproven, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg + '：测量无效'); continue;\n        }\n        if (!statusOk(sg, e.status)){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg +\n              '，期望 ' + JSON.stringify(e.status)); continue;\n        }\n        if (e.text){\n          var bt = String(sm.text || '').toLowerCase();\n          if (bt.indexOf(String(e.text).toLowerCase()) < 0)\n            add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路错误信息未点名 ' + e.text);\n        }\n        var sv = norm(sm.usage, proto);\n        if (sv.write > 0) writeN++;\n        if (sv.read > 0) readN++;\n        if (!sm.usage) noUsage++;\n        var t2 = tier1h(sm);\n        if (t2.found) tierFound = true;\n        if (t2.best > tierBest) tierBest = t2.best;\n      }\n      facts.steps[id].status = 'n-way';\n      facts.steps[id].n = n;\n      facts.steps[id].writeN = writeN;\n      facts.steps[id].readN = readN;\n      if (e.ro === true) continue;\n      if (e.usage === true && noUsage === n)\n        add(unproven, id + ' ' + n + ' 路均未回传 usage（不补 0、不判通过）');\n      if (hasN(e.mw) && writeN < e.mw)\n        add(fails, id + ' ' + n + ' 路中仅 ' + writeN + ' 路产生写入，期望 ≥' + e.mw);\n      if (hasN(e.xw) && writeN > e.xw)\n        add(warns, id + ' ' + n + ' 路并发抢写被拆成 ' + writeN + ' 份写入');\n      if (hasN(e.mr) && readN < e.mr)\n        add(fails, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，期望 ≥' + e.mr);\n      if (e.ar === true && readN < n)\n        add(warns, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，未全中');\n      continue;\n    }\n    if (got === null || got === undefined){\n      add(fails, id + ' 无响应（传输失败）');\n      continue;\n    }\n    if (got === 429 || got >= 500){\n      add(unproven, id + ' HTTP ' + got + '：测量无效');\n      continue;\n    }\n    if (!statusOk(got, e.status)){\n      add(fails, id + ' HTTP ' + got + '，期望 ' + JSON.stringify(e.status));\n      continue;\n    }\n    if (e.text){\n      var body = String(st.text || '') .toLowerCase();\n      if (body.indexOf(String(e.text).toLowerCase()) < 0)\n        add(fails, id + ' 错误信息未点名 ' + e.text);\n    }\n    if (e.ro === true) continue;\n    if (got !== 200) continue;\n    for (var a = 0; a < (e.hard || []).length; a++){\n      var h = e.hard[a];\n      if (!cmp(v[h[0]], h[1], h[2]))\n        add(fails, id + ' ' + h[0] + ' ' + h[1] + ' ' + h[2] + '，实际 ' + v[h[0]]);\n    }\n    if (e.usage === true && !st.usage)\n      add(unproven, id + ' 响应未回传 usage（不补 0、不判通过）');\n    for (var b = 0; b < (e.soft || []).length; b++){\n      var s2 = e.soft[b];\n      if (!cmp(v[s2[0]], s2[1], s2[2]))\n        add(warns, id + ' ' + s2[0] + ' ' + s2[1] + ' ' + s2[2] + '，实际 ' + v[s2[0]]);\n    }\n    var t = tier1h(st);\n    if (t.found) tierFound = true;\n    if (t.best > tierBest) tierBest = t.best;\n  }\n  if (tierNeed){\n    facts.tier = {need: tierNeed, best: tierBest, found: tierFound};\n    if (tierBest > 0){ /* 档位已建立 */ }\n    else if (tierFound) add(fails, '存在档位字段但 ' + tierNeed + ' 证据为 0（静默降级为默认档位）');\n    else add(unproven, '上游不回传任何档位字段，' + tierNeed + ' 无法取证');\n  }\n  facts.fail = fails; facts.warn = warns; facts.unproven = unproven;\n  if (fails.length)\n    return {verdict: 'fail', reasonCode: 'cache_write_assert_failed',\n            summary: fails[0], facts: facts};\n  if (unproven.length)\n    return {verdict: 'uncertain', reasonCode: 'cache_write_unproven',\n            summary: unproven[0], facts: facts};\n  if (warns.length)\n    return {verdict: 'pass', reasonCode: 'cache_write_pass_with_advisory',\n            summary: '通过（advisory 偏离 ' + warns.length + ' 项：' + warns[0] + '）',\n            facts: facts};\n  return {verdict: 'pass', reasonCode: 'cache_write_pass',\n          summary: '全部断言满足', facts: facts};\n}\n"
+      }
+    },
+    {
+      "module": "cache",
+      "category": "缓存写入",
+      "name": "messages cache_control 非法值静默接受（8 路并发）",
+      "purpose": "8 路并发下验证 Anthropic 协议 cache_control 非法值被静默吞掉仍 200（官方实测基线）。",
+      "protocols": [
+        "messages"
+      ],
+      "streamModes": [
+        "nonstream"
+      ],
+      "targetModels": [],
+      "assertionSummary": "type=readonly 与 ttl=30M 并发 8 路均返回 200 且带 usage。",
+      "failSummary": "返回 4xx，或 200 但响应无 usage。",
+      "enabled": true,
+      "customSpec": {
+        "specVersion": 2,
+        "mode": "script_judge",
+        "steps": [
+          {
+            "id": "s1",
+            "name": "cache_control.type 非法枚举",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "payload": {
+              "system": [
+                {
+                  "type": "text",
+                  "text": "{{vars.p}}",
+                  "cache_control": {
+                    "type": "readonly",
+                    "ttl": "5m"
+                  }
+                }
+              ],
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "只回复 OK 两个字母，不要解释。"
+                }
+              ],
+              "max_tokens": 64,
+              "model": "{{model}}",
+              "stream": false
+            }
+          },
+          {
+            "id": "s2",
+            "name": "cache_control.ttl 非法档位",
+            "kind": "protocol",
+            "repeat": 8,
+            "concurrency": 8,
+            "payload": {
+              "system": [
+                {
+                  "type": "text",
+                  "text": "{{vars.p}}",
+                  "cache_control": {
+                    "type": "ephemeral",
+                    "ttl": "30M"
+                  }
+                }
+              ],
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "只回复 OK 两个字母，不要解释。"
+                }
+              ],
+              "max_tokens": 64,
+              "model": "{{model}}",
+              "stream": false
+            }
+          }
+        ],
+        "variables": {
+          "p": "{{random_token:CACHE_WRITE_06_P}}\n\n{{pad_tokens:512}}"
+        },
+        "script": "\nfunction evaluate(ctx) {\n\n  function num(v){ if (v === null || v === undefined || v === '') return null;\n                   var n = Number(v); return isNaN(n) ? null : n; }\n  function nz(v){ var n = num(v); return n === null ? 0 : n; }\n  function norm(u, proto){\n    u = u || {};\n    var det = u.input_tokens_details || u.prompt_tokens_details || {};\n    var cc = u.cache_creation || {};\n    var read, write, prompt, output;\n    if (proto === 'messages'){\n      read = nz(u.cache_read_input_tokens);\n      write = nz(u.cache_creation_input_tokens);\n      prompt = nz(u.input_tokens) + read + write;\n      output = nz(u.output_tokens);\n    } else {\n      read = nz(det.cached_tokens);\n      write = num(det.cache_write_tokens);\n      if (write === null) write = num(u.cache_write_tokens);\n      if (write === null) write = num(det.cache_creation_input_tokens);\n      if (write === null) write = num(u.cache_creation_input_tokens);\n      if (write === null) write = 0;\n      prompt = num(u.prompt_tokens); if (prompt === null) prompt = nz(u.input_tokens);\n      output = num(u.completion_tokens); if (output === null) output = nz(u.output_tokens);\n    }\n    return {read: read, write: write, prompt: prompt, output: output,\n            write5m: nz(cc.ephemeral_5m_input_tokens),\n            write1h: nz(cc.ephemeral_1h_input_tokens)};\n  }\n  function tier1h(st){\n    var best = (st.obs || {}).write1h || 0, hdr = st.headers || {}, found = false;\n    for (var k in hdr){\n      var lk = String(k).toLowerCase();\n      if (lk.indexOf('cache-write-tokens') >= 0){\n        found = true;\n        if (lk.indexOf('1h') >= 0){ var n = num(hdr[k]); if (n !== null && n > best) best = n; }\n      }\n    }\n    return {best: best, found: found || best > 0};\n  }\n  function cmp(v, op, t){\n    if (v === null || v === undefined) return false;\n    if (op === 'eq') return v === t;\n    if (op === 'ne') return v !== t;\n    if (op === '>')  return v > t;\n    if (op === '>=') return v >= t;\n    if (op === '<')  return v < t;\n    if (op === '<=') return v <= t;\n    return false;\n  }\n  function statusOk(got, want){\n    if (got === null || got === undefined) return false;\n    if (Object.prototype.toString.call(want) === '[object Array]')\n      return want.indexOf(got) >= 0;\n    return got === want;\n  }\n\n  var ids = [\"s1\", \"s2\"];\n  var exp = [{\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": null, \"ar\": false}, {\"status\": 200, \"hard\": [], \"soft\": [], \"text\": null, \"ro\": false, \"usage\": true, \"c\": true, \"mw\": null, \"xw\": null, \"mr\": null, \"ar\": false}];\n  var tierNeed = null;\n  var facts = {steps: {}}, fails = [], warns = [], unproven = [], tierFound = false, tierBest = 0;\n  function add(list, s){ list.push(s); }\n  function samplesOf(st){\n    if (st && st.samples && st.samples.length) return st.samples;\n    return [st || {}];\n  }\n  function hasN(x){ return x !== null && x !== undefined; }\n  for (var i = 0; i < ids.length; i++){\n    var id = ids[i], e = exp[i], st = (ctx.steps || {})[id] || {};\n    var proto = (ctx.meta || {}).protocol || 'chat';\n    var v = norm(st.usage, proto); st.obs = v;\n    var got = st.httpStatus;\n    facts.steps[id] = {status: got, write: v.write, read: v.read,\n                       write5m: v.write5m, write1h: v.write1h,\n                       prompt: v.prompt, output: v.output};\n    if (e.c === true){\n      // 并发步：repeat/concurrency 产生的多样本，聚合后判定（与 Python judge_conc 同语义）\n      var ms = samplesOf(st), n = ms.length, writeN = 0, readN = 0, noUsage = 0;\n      for (var s = 0; s < n; s++){\n        var sm = ms[s], sg = sm.httpStatus;\n        if (sg === null || sg === undefined){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路无响应（传输失败）'); continue;\n        }\n        if (sg === 429 || sg >= 500){\n          add(unproven, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg + '：测量无效'); continue;\n        }\n        if (!statusOk(sg, e.status)){\n          add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路 HTTP ' + sg +\n              '，期望 ' + JSON.stringify(e.status)); continue;\n        }\n        if (e.text){\n          var bt = String(sm.text || '').toLowerCase();\n          if (bt.indexOf(String(e.text).toLowerCase()) < 0)\n            add(fails, id + ' 第 ' + (s + 1) + '/' + n + ' 路错误信息未点名 ' + e.text);\n        }\n        var sv = norm(sm.usage, proto);\n        if (sv.write > 0) writeN++;\n        if (sv.read > 0) readN++;\n        if (!sm.usage) noUsage++;\n        var t2 = tier1h(sm);\n        if (t2.found) tierFound = true;\n        if (t2.best > tierBest) tierBest = t2.best;\n      }\n      facts.steps[id].status = 'n-way';\n      facts.steps[id].n = n;\n      facts.steps[id].writeN = writeN;\n      facts.steps[id].readN = readN;\n      if (e.ro === true) continue;\n      if (e.usage === true && noUsage === n)\n        add(unproven, id + ' ' + n + ' 路均未回传 usage（不补 0、不判通过）');\n      if (hasN(e.mw) && writeN < e.mw)\n        add(fails, id + ' ' + n + ' 路中仅 ' + writeN + ' 路产生写入，期望 ≥' + e.mw);\n      if (hasN(e.xw) && writeN > e.xw)\n        add(warns, id + ' ' + n + ' 路并发抢写被拆成 ' + writeN + ' 份写入');\n      if (hasN(e.mr) && readN < e.mr)\n        add(fails, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，期望 ≥' + e.mr);\n      if (e.ar === true && readN < n)\n        add(warns, id + ' ' + n + ' 路中仅 ' + readN + ' 路命中，未全中');\n      continue;\n    }\n    if (got === null || got === undefined){\n      add(fails, id + ' 无响应（传输失败）');\n      continue;\n    }\n    if (got === 429 || got >= 500){\n      add(unproven, id + ' HTTP ' + got + '：测量无效');\n      continue;\n    }\n    if (!statusOk(got, e.status)){\n      add(fails, id + ' HTTP ' + got + '，期望 ' + JSON.stringify(e.status));\n      continue;\n    }\n    if (e.text){\n      var body = String(st.text || '') .toLowerCase();\n      if (body.indexOf(String(e.text).toLowerCase()) < 0)\n        add(fails, id + ' 错误信息未点名 ' + e.text);\n    }\n    if (e.ro === true) continue;\n    if (got !== 200) continue;\n    for (var a = 0; a < (e.hard || []).length; a++){\n      var h = e.hard[a];\n      if (!cmp(v[h[0]], h[1], h[2]))\n        add(fails, id + ' ' + h[0] + ' ' + h[1] + ' ' + h[2] + '，实际 ' + v[h[0]]);\n    }\n    if (e.usage === true && !st.usage)\n      add(unproven, id + ' 响应未回传 usage（不补 0、不判通过）');\n    for (var b = 0; b < (e.soft || []).length; b++){\n      var s2 = e.soft[b];\n      if (!cmp(v[s2[0]], s2[1], s2[2]))\n        add(warns, id + ' ' + s2[0] + ' ' + s2[1] + ' ' + s2[2] + '，实际 ' + v[s2[0]]);\n    }\n    var t = tier1h(st);\n    if (t.found) tierFound = true;\n    if (t.best > tierBest) tierBest = t.best;\n  }\n  if (tierNeed){\n    facts.tier = {need: tierNeed, best: tierBest, found: tierFound};\n    if (tierBest > 0){ /* 档位已建立 */ }\n    else if (tierFound) add(fails, '存在档位字段但 ' + tierNeed + ' 证据为 0（静默降级为默认档位）');\n    else add(unproven, '上游不回传任何档位字段，' + tierNeed + ' 无法取证');\n  }\n  facts.fail = fails; facts.warn = warns; facts.unproven = unproven;\n  if (fails.length)\n    return {verdict: 'fail', reasonCode: 'cache_write_assert_failed',\n            summary: fails[0], facts: facts};\n  if (unproven.length)\n    return {verdict: 'uncertain', reasonCode: 'cache_write_unproven',\n            summary: unproven[0], facts: facts};\n  if (warns.length)\n    return {verdict: 'pass', reasonCode: 'cache_write_pass_with_advisory',\n            summary: '通过（advisory 偏离 ' + warns.length + ' 项：' + warns[0] + '）',\n            facts: facts};\n  return {verdict: 'pass', reasonCode: 'cache_write_pass',\n          summary: '全部断言满足', facts: facts};\n}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,724 @@
+{
+ "schema_version": 1,
+ "suite": "vendor_retest",
+ "batch": "2026-11-20 整改建议复测",
+ "models": [
+  "deepseek-v4.1-flash",
+  "glm-5.3"
+ ],
+ "default_base_url": "https://pinducloud.com.cn",
+ "sources": {
+  "deepseek": "整改建议_deepseek-v4.1-flash_20261120_0943.md",
+  "glm": "整改建议_glm-5.3_20261120_0937.md"
+ },
+ "excluded": [
+  {
+   "doc_ref": "deepseek §2 / glm §2",
+   "item": "无效模型请求返回 HTTP 503（错误状态码契约）",
+   "reason": "用户明确指定：错误模型 503 那一项不设计用例",
+   "assert_no_case_marker": "__nonexistent_model_for_probe__"
+  },
+  {
+   "doc_ref": "deepseek §6.2",
+   "item": "性能 14 项（单请求/20 并发 × short/medium/long 的 TTFT、延迟、TPS）",
+   "reason": "用户明确指定：性能项不纳入",
+   "assert_no_case_group": "perf"
+  }
+ ],
+ "groups": {
+  "anth_tooluse": {
+   "label": "Anthropic 工具调用 tool_use 块",
+   "protocol": "messages",
+   "doc_ref": "deepseek §3"
+  },
+  "cache_type": {
+   "label": "缓存类型识别与命中记账",
+   "protocol": "chat+messages",
+   "doc_ref": "deepseek §4.1"
+  },
+  "resp_chain": {
+   "label": "Responses previous_response_id 多轮上下文",
+   "protocol": "responses",
+   "doc_ref": "deepseek §4.1 / glm §3"
+  },
+  "websearch": {
+   "label": "联网搜索引用有效性",
+   "protocol": "chat",
+   "doc_ref": "deepseek §5 / glm §5"
+  },
+  "reason_budget": {
+   "label": "推理内容挤占输出预算",
+   "protocol": "chat+responses",
+   "doc_ref": "glm §3"
+  },
+  "think_switch": {
+   "label": "思考开关实效",
+   "protocol": "chat",
+   "doc_ref": "glm §4"
+  }
+ },
+ "cases": [
+  {
+   "id": "A1",
+   "group": "anth_tooluse",
+   "title": "tools 不带 tool_choice（复现整改文档原始证据）",
+   "doc_ref": "deepseek §3.1",
+   "protocol": "messages",
+   "path": "/v1/messages",
+   "judge": "anth_tooluse",
+   "params": {
+    "require": false,
+    "tool": "get_weather"
+   },
+   "note": "模型可自由选择不调工具，本臂只做证据复现，不单独判缺陷",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "帮我查一下北京现在的天气。"
+     }
+    ],
+    "tools": [
+     {
+      "name": "get_weather",
+      "description": "查询指定城市的天气",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "location": {
+         "type": "string",
+         "description": "城市名"
+        },
+        "unit": {
+         "type": "string",
+         "description": "温度单位",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "location"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "group": "anth_tooluse",
+   "title": "tool_choice={type:any} 强制调用（判定臂）",
+   "doc_ref": "deepseek §3.2",
+   "protocol": "messages",
+   "path": "/v1/messages",
+   "judge": "anth_tooluse",
+   "params": {
+    "require": true,
+    "tool": "get_weather"
+   },
+   "note": "强制工具调用后仍无 tool_use 块，才能判定适配层缺陷而非模型选择",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "帮我查一下北京现在的天气。"
+     }
+    ],
+    "tool_choice": {
+     "type": "any"
+    },
+    "tools": [
+     {
+      "name": "get_weather",
+      "description": "查询指定城市的天气",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "location": {
+         "type": "string",
+         "description": "城市名"
+        },
+        "unit": {
+         "type": "string",
+         "description": "温度单位",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "location"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3",
+   "group": "anth_tooluse",
+   "title": "tool_choice={type:tool,name} 指定工具（判定臂）",
+   "doc_ref": "deepseek §3.2",
+   "protocol": "messages",
+   "path": "/v1/messages",
+   "judge": "anth_tooluse",
+   "params": {
+    "require": true,
+    "tool": "get_weather"
+   },
+   "note": "与 A2 互为印证：any 通过而 tool 不通过，说明按名指定工具的字段映射有缺口",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "帮我查一下北京现在的天气。"
+     }
+    ],
+    "tool_choice": {
+     "type": "tool",
+     "name": "get_weather"
+    },
+    "tools": [
+     {
+      "name": "get_weather",
+      "description": "查询指定城市的天气",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "location": {
+         "type": "string",
+         "description": "城市名"
+        },
+        "unit": {
+         "type": "string",
+         "description": "温度单位",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "location"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "C1",
+   "group": "cache_type",
+   "title": "chat 长 system 前缀 · 第 1 次（写缓存）",
+   "doc_ref": "deepseek §4.1",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "record",
+   "note": "只做基线取证：记 prompt_tokens / cached_tokens / 缓存写入字段",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 32,
+    "messages": [
+     {
+      "role": "system",
+      "content": "{{long_prefix}}"
+     },
+     {
+      "role": "user",
+      "content": "只回复 ok。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C2",
+   "group": "cache_type",
+   "title": "chat 长 system 前缀 · 第 2 次（应读缓存）",
+   "doc_ref": "deepseek §4.1",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "cache_hit",
+   "params": {
+    "expect_hit": true,
+    "protocol": "chat"
+   },
+   "note": "与 C1 请求体逐字节相同；cached_tokens 仍为 0 即申报失实",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 32,
+    "messages": [
+     {
+      "role": "system",
+      "content": "{{long_prefix}}"
+     },
+     {
+      "role": "user",
+      "content": "只回复 ok。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C3",
+   "group": "cache_type",
+   "title": "chat 换前缀对照（不应命中）",
+   "doc_ref": "deepseek §4.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "cache_hit",
+   "params": {
+    "expect_hit": false,
+    "protocol": "chat"
+   },
+   "note": "防假命中：换掉前缀仍报命中，说明 cached_tokens 不是真实统计",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 32,
+    "messages": [
+     {
+      "role": "system",
+      "content": "{{long_prefix_alt}}"
+     },
+     {
+      "role": "user",
+      "content": "只回复 ok。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C4",
+   "group": "cache_type",
+   "title": "messages 显式 cache_control · 第 1 次（写缓存）",
+   "doc_ref": "deepseek §4.1",
+   "protocol": "messages",
+   "path": "/v1/messages",
+   "judge": "record",
+   "note": "Anthropic 协议显式断点；与 chat 自动缓存对照，可区分「无缓存」与「自动缓存未开」；前缀与 chat 臂隔离（long_prefix_anth），避免读到 chat 预热缓存",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 32,
+    "system": [
+     {
+      "type": "text",
+      "text": "{{long_prefix_anth}}",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "只回复 ok。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C5",
+   "group": "cache_type",
+   "title": "messages 显式 cache_control · 第 2 次（应读缓存）",
+   "doc_ref": "deepseek §4.1",
+   "protocol": "messages",
+   "path": "/v1/messages",
+   "judge": "cache_hit",
+   "params": {
+    "expect_hit": true,
+    "protocol": "messages"
+   },
+   "note": "看 cache_read_input_tokens；与 C4 的 cache_creation_input_tokens 配对判读；前缀与 chat 臂隔离（long_prefix_anth），避免读到 chat 预热缓存",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 32,
+    "system": [
+     {
+      "type": "text",
+      "text": "{{long_prefix_anth}}",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "只回复 ok。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R1",
+   "group": "resp_chain",
+   "title": "Responses 第 1 轮（建立上下文）",
+   "doc_ref": "deepseek §4.1",
+   "protocol": "responses",
+   "path": "/v1/responses",
+   "judge": "record",
+   "extract": {
+    "resp_id": "id"
+   },
+   "note": "预算给足 512，避免与 reason_budget 项混淆",
+   "body": {
+    "model": "{{model}}",
+    "input": "请记住这个颜色：蓝月亮。只回复 ok。",
+    "max_output_tokens": 512
+   }
+  },
+  {
+   "id": "R2",
+   "group": "resp_chain",
+   "title": "Responses 第 2 轮 previous_response_id 续接",
+   "doc_ref": "deepseek §4.1",
+   "protocol": "responses",
+   "path": "/v1/responses",
+   "judge": "resp_chain",
+   "requires": [
+    "R1"
+   ],
+   "params": {
+    "expect_contains": "蓝月亮"
+   },
+   "note": "HTTP 400 = 不支持；200 但无「蓝月亮」= 上下文未传递",
+   "body": {
+    "model": "{{model}}",
+    "input": "我刚才让你记住的颜色是什么？",
+    "max_output_tokens": 512,
+    "previous_response_id": "{{case:R1.resp_id}}"
+   }
+  },
+  {
+   "id": "R3",
+   "group": "resp_chain",
+   "title": "非法 previous_response_id 对照（应拒绝）",
+   "doc_ref": "deepseek §4.2",
+   "protocol": "responses",
+   "path": "/v1/responses",
+   "judge": "reject_probe",
+   "params": {
+    "expect_status": [
+     400,
+     404
+    ],
+    "param": "previous_response_id"
+   },
+   "note": "若非法 id 也返回 200，说明网关根本没读该参数，R2 的通过也不可信",
+   "body": {
+    "model": "{{model}}",
+    "input": "我刚才让你记住的颜色是什么？",
+    "max_output_tokens": 64,
+    "previous_response_id": "resp_invalid_probe_0000000000000000"
+   }
+  },
+  {
+   "id": "W1",
+   "group": "websearch",
+   "title": "chat + web_search_options=low（判定臂）",
+   "doc_ref": "deepseek §5.1 / glm §5.1",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "websearch",
+   "params": {
+    "require_citation": true
+   },
+   "note": "三态判定：有检索标注 / 明确声明无法联网 / 无链接",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "请联网搜索\"今天的日期\"以及一条今天的科技新闻，简要回答，并附上来源链接。"
+     }
+    ],
+    "web_search_options": {
+     "search_context_size": "low"
+    }
+   }
+  },
+  {
+   "id": "W2",
+   "group": "websearch",
+   "title": "chat + web_search_options=high（档位识别）",
+   "doc_ref": "glm §5.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "websearch",
+   "params": {
+    "require_citation": true
+   },
+   "note": "与 W1 对比 prompt_tokens 体量，判断 search_context_size 是否被真实读取",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "请联网搜索\"今天的日期\"以及一条今天的科技新闻，简要回答，并附上来源链接。"
+     }
+    ],
+    "web_search_options": {
+     "search_context_size": "high"
+    }
+   }
+  },
+  {
+   "id": "W3",
+   "group": "websearch",
+   "title": "不带 web_search_options 对照",
+   "doc_ref": "deepseek §5.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "record",
+   "note": "裸请求若也给出同源链接且内容雷同，说明 W1 的链接疑似模型生成而非检索",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "请联网搜索\"今天的日期\"以及一条今天的科技新闻，简要回答，并附上来源链接。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B1",
+   "group": "reason_budget",
+   "title": "chat max_completion_tokens=64（复现正文为空）",
+   "doc_ref": "glm §3.1",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "reason_budget",
+   "params": {
+    "min_cjk": 10,
+    "max_cjk": 30,
+    "budget_class": "tight"
+   },
+   "note": "文档实证：content 空、finish_reason=length、reasoning_tokens=511/512",
+   "body": {
+    "model": "{{model}}",
+    "max_completion_tokens": 64,
+    "messages": [
+     {
+      "role": "system",
+      "content": "你是严格遵循指令的AI助手，必须完全按用户要求的格式和约束输出。"
+     },
+     {
+      "role": "user",
+      "content": "请用10到30个汉字描述春天，不要超过30个字。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B2",
+   "group": "reason_budget",
+   "title": "chat max_completion_tokens=512（文档失败档位）",
+   "doc_ref": "glm §3.1",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "reason_budget",
+   "params": {
+    "min_cjk": 10,
+    "max_cjk": 30,
+    "budget_class": "mid"
+   },
+   "note": "整改文档正是在 512 档复现正文为空，本臂为关键判定臂",
+   "body": {
+    "model": "{{model}}",
+    "max_completion_tokens": 512,
+    "messages": [
+     {
+      "role": "system",
+      "content": "你是严格遵循指令的AI助手，必须完全按用户要求的格式和约束输出。"
+     },
+     {
+      "role": "user",
+      "content": "请用10到30个汉字描述春天，不要超过30个字。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B3",
+   "group": "reason_budget",
+   "title": "chat max_completion_tokens=4096（宽预算对照）",
+   "doc_ref": "glm §3.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "reason_budget",
+   "params": {
+    "min_cjk": 10,
+    "max_cjk": 30,
+    "budget_class": "wide"
+   },
+   "note": "宽预算下正文正常，才能把 B1/B2 归因为预算分配而非能力缺失",
+   "body": {
+    "model": "{{model}}",
+    "max_completion_tokens": 4096,
+    "messages": [
+     {
+      "role": "system",
+      "content": "你是严格遵循指令的AI助手，必须完全按用户要求的格式和约束输出。"
+     },
+     {
+      "role": "user",
+      "content": "请用10到30个汉字描述春天，不要超过30个字。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B4",
+   "group": "reason_budget",
+   "title": "Responses max_output_tokens=64（复现 incomplete）",
+   "doc_ref": "glm §3.1",
+   "protocol": "responses",
+   "path": "/v1/responses",
+   "judge": "reason_budget",
+   "params": {
+    "min_cjk": 0,
+    "max_cjk": 9999,
+    "budget_class": "tight",
+    "expect_nonempty": true
+   },
+   "note": "文档实证：incomplete_details.reason=max_output_tokens，message.content 为空数组",
+   "body": {
+    "model": "{{model}}",
+    "input": "请记住这个颜色：蓝月亮。只回复 ok。",
+    "max_output_tokens": 64
+   }
+  },
+  {
+   "id": "T1",
+   "group": "think_switch",
+   "title": "reasoning_effort=minimal（关思考档）",
+   "doc_ref": "glm §4.1",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "think_switch",
+   "note": "需与 T2/T3 成对判读，单臂无法证明开关实效",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 2048,
+    "messages": [
+     {
+      "role": "user",
+      "content": "一个农场有鸡和兔共 35 只，脚共 94 只，鸡和兔各多少只？请简要说明推理过程。"
+     }
+    ],
+    "reasoning_effort": "minimal"
+   }
+  },
+  {
+   "id": "T2",
+   "group": "think_switch",
+   "title": "reasoning_effort=high（开思考档）",
+   "doc_ref": "glm §4.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "think_switch",
+   "note": "与 T1 同题同预算，仅差 effort 档位",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 2048,
+    "messages": [
+     {
+      "role": "user",
+      "content": "一个农场有鸡和兔共 35 只，脚共 94 只，鸡和兔各多少只？请简要说明推理过程。"
+     }
+    ],
+    "reasoning_effort": "high"
+   }
+  },
+  {
+   "id": "T3",
+   "group": "think_switch",
+   "title": "不传 reasoning_effort（默认档基线）",
+   "doc_ref": "glm §4.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "think_switch",
+   "note": "判断渠道默认是开思考还是关思考，为 T1/T2 差异提供锚点",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 2048,
+    "messages": [
+     {
+      "role": "user",
+      "content": "一个农场有鸡和兔共 35 只，脚共 94 只，鸡和兔各多少只？请简要说明推理过程。"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5",
+   "group": "think_switch",
+   "title": "reasoning_effort=low（低档，glm 支持集内）",
+   "doc_ref": "glm §4.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "think_switch",
+   "params": {
+    "expect_status": [
+     400,
+     422
+    ],
+    "param": "reasoning_effort",
+    "soft": true
+   },
+   "note": "glm-5.3 支持 low/high/max；补 low 档以构成 low<默认<high 完整梯度",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 2048,
+    "messages": [
+     {
+      "role": "user",
+      "content": "一个农场有鸡和兔共 35 只，脚共 94 只，鸡和兔各多少只？请简要说明推理过程。"
+     }
+    ],
+    "reasoning_effort": "low"
+   }
+  },
+  {
+   "id": "T4",
+   "group": "think_switch",
+   "title": "非法 reasoning_effort 对照（应拒绝）",
+   "doc_ref": "glm §4.2",
+   "protocol": "chat",
+   "path": "/v1/chat/completions",
+   "judge": "reject_probe",
+   "params": {
+    "expect_status": [
+     400,
+     422
+    ],
+    "param": "reasoning_effort",
+    "soft": true
+   },
+   "note": "非法值也 200，说明参数在网关被吞掉，T1/T2 的差异不能归因于档位",
+   "body": {
+    "model": "{{model}}",
+    "max_tokens": 64,
+    "messages": [
+     {
+      "role": "user",
+      "content": "只回复 ok。"
+     }
+    ],
+    "reasoning_effort": "__invalid_effort_probe__"
+   }
+  }
+ ]
+}

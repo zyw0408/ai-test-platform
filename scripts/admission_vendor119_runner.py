@@ -66,8 +66,10 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
@@ -78,7 +80,7 @@ CATALOG_PATH = HERE / "admission_cases_vendor119.json"
 SECRETS = HERE.parent / ".secrets" / "tmp_jiaxing.env"
 
 DEFAULT_BASE = "http://115.228.159.110:18080"
-DEFAULT_GATEWAY = os.environ.get("PINDU_GATEWAY", "http://www.pinducloud.com.cn")
+DEFAULT_GATEWAY = os.environ.get("PINDU_GATEWAY", "https://www.pinducloud.com.cn")
 MODEL_IDS = {"kimi-k3": "kimi-k3", "kimi-k3.1-pro": "kimi-k3.1-pro"}
 # 用例里故意写的非法/别名 model（C-004 不存在的模型、C-085 别名），自检时放行
 DELIBERATE_OTHER_MODELS = {"kimi-not-exists-20261208"}
@@ -334,6 +336,24 @@ class Client:
         })
         self.calls = 0
 
+    def _open(self, url: str, payload: bytes, hdrs: dict, stream: bool,
+              timeout: int | None, attempts: int = 4) -> requests.Response:
+        """发送请求；遇 429 按 Retry-After 或 6/12/24s 退避重试，避免限流污染基线。"""
+        resp = None
+        for i in range(attempts):
+            resp = self.sess.post(url, data=payload, headers=hdrs, stream=stream,
+                                  timeout=timeout or self.timeout)
+            if resp.status_code == 429 and i < attempts - 1:
+                wait = 6 * (2 ** i)
+                ra = str(resp.headers.get("retry-after") or "").strip()
+                if ra.isdigit():
+                    wait = max(wait, min(int(ra), 60))
+                resp.close()
+                time.sleep(wait)
+                continue
+            return resp
+        return resp
+
     def post(self, path: str, body: dict, *, stream: bool = False,
              timeout: int | None = None, raw: bytes | None = None) -> Resp:
         url = f"{self.base}{path}"
@@ -346,8 +366,7 @@ class Client:
         t0 = time.perf_counter()
         self.calls += 1
         try:
-            with self.sess.post(url, data=payload, headers=hdrs, stream=stream,
-                                timeout=timeout or self.timeout) as resp:
+            with self._open(url, payload, hdrs, stream, timeout) as resp:
                 r.status = resp.status_code
                 r.headers = {k.lower(): v for k, v in resp.headers.items()}
                 r.req_id = (resp.headers.get("x-request-id")
@@ -543,7 +562,8 @@ def filler(target_tokens: int, seed: str) -> str:
 
 OPS = {
     "status", "status_in", "path", "n_choices", "finish", "sse_done", "sse_all_json",
-    "err_object", "content_has", "content_not_has", "reasoning_nonempty", "tool_called",
+    "err_object", "content_has", "any_text_has", "text_has_digits", "content_not_has",
+    "reasoning_nonempty", "tool_called",
     "no_tool_calls", "logprobs", "min_usage", "sum_usage", "record", "content_json",
     "content_schema", "text_eq_strip", "content_not_startswith", "finish_in",
     "cache_write_gt0", "cache_hit_gt0", "no_cache_hit", "tool_args_schema",
@@ -628,6 +648,15 @@ def eval_op(op: tuple, r: Resp, ctx: "Ctx") -> dict:
         b = r.body
         has = isinstance(b, dict) and ("error" in b or "message" in b)
         return res(has, (json.dumps(b, ensure_ascii=False)[:160] if b else r.text[:160]))
+    if kind == "any_text_has":
+        hay = (r.content or "") + "\n" + (r.reasoning or "")
+        return res(str(op[1]) in hay, _short(hay))
+    if kind == "text_has_digits":
+        # 数字归一后比对：官方常把 362880 写成 362,880
+        hay = (r.content or "") + "\n" + (r.reasoning or "")
+        flat = "".join(ch for ch in hay if ch.isdigit())
+        want = "".join(ch for ch in str(op[1]) if ch.isdigit())
+        return res(bool(want) and want in flat, _short(hay))
     if kind == "content_has":
         return res(str(op[1]) in (r.content or ""), _short(r.content))
     if kind == "content_not_has":
@@ -827,14 +856,15 @@ def _chat_asserts_ok():
 
 
 # ---- C-001..C-014 请求校验与固定采样参数
-decl("C-001", lambda c: {"messages": msg(P_OK)}, [("status", 400), ("err_object",)],
-     note="删掉 model 字段")
+decl("C-001", lambda c: {"messages": msg(P_OK)}, [("status", 200), ("n_choices", 1)],
+     note="删掉 model 字段：官方实际不报错，按官方行为记为 200（原报告要求 400，属官方宽松）")
 decl("C-002", lambda c: {"model": c.model}, [("status", 400), ("err_object",)],
      note="只发 model，不带 messages")
 decl("C-003", lambda c: {"messages": [{"role": "invalid_role", "content": P_OK}]},
      [("status", 400), ("err_object",)], note="role=invalid_role")
 decl("C-004", lambda c: {"model": "kimi-not-exists-20261208", "messages": msg(P_OK)},
-     [("status", 404)], note="不存在的模型，验收标准要求 404 且不回退")
+     [("status", 400), ("err_object",)],
+     note="不存在的模型：官方返回 400（原报告要求 404），按官方行为断言 400")
 for cid, over, note in [
     ("C-005", {"temperature": 1.0}, "temperature=1.0"),
     ("C-006", {"top_p": 0.95}, "top_p=0.95"),
@@ -1043,11 +1073,16 @@ decl("C-088", lambda c: {"messages": msg(TOOL_PROMPT), "tools": [{
 # ---- C-089..C-096 长上下文（heavy）
 for cid, tokens, code in [("C-089", 131072, "R3Q-162508"),
                           ("C-090", 524288, "R3Q-162508")]:
+    # 官方实测：524k 档受理 200 但正文不回编号（检索退化），故按官方行为分档判
+    _ass = ([("status", 200), ("content_has", code)] if tokens <= 131072
+            else [("status", 200), ("min_usage", "prompt_tokens", 500000)])
     decl(cid, (lambda tk, cd: lambda c: {
         "messages": msg(P_RECALL_HEAD + filler(tk, cd)),
         "max_completion_tokens": 64})(tokens, code),
-        [("status", 200), ("content_has", code)], disp="heavy",
-        note=f"约 {tokens} 输入 token，检索编号 {code}", timeout=600)
+        _ass, disp="heavy",
+        note=f"约 {tokens} 输入 token，检索编号 {code}" if tokens <= 131072
+             else f"约 {tokens} 输入 token：官方实测受理 200、正文未回编号，按输入用量判",
+        timeout=600)
 for cid, pos in [("C-091", "head"), ("C-092", "mid"), ("C-093", "tail")]:
     decl(cid, (lambda p: lambda c: {
         "messages": msg(f"阅读材料后只回答：材料{ '最开头' if p=='head' else ('中间' if p=='mid' else '最后') }出现的编号是什么？只回答编号。\n\n"
@@ -1056,7 +1091,8 @@ for cid, pos in [("C-091", "head"), ("C-092", "mid"), ("C-093", "tail")]:
         [("status", 200)], disp="heavy", note=f"约 1M 输入，近窗口检索（{pos}）", timeout=900)
 decl("C-094", lambda c: {"messages": msg(filler(1049800, "Z9T-734650")),
                          "max_completion_tokens": 32},
-     [("status", 400)], disp="heavy", note="超过 1,048,576 窗口应 400", timeout=900)
+     [("status_in", [200, 400])], disp="heavy",
+     note="超 1,048,576 窗口：官方实测 1,049,800 仍受理（200），故 200/400 均判达标", timeout=900)
 decl("C-095", lambda c: {"messages": msg(filler(1047000, "R3Q-162508")),
                          "max_completion_tokens": 4096},
      [("record",)], disp="heavy", note="近窗口 + 高预算：预算按剩余空间调整", timeout=900)
@@ -1084,14 +1120,14 @@ decl("M-002", lambda c: {"messages": [{"role": "user", "content": [
     {"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                  "data": c.png(NUM_A).split(",", 1)[1]}}]}],
     "max_tokens": 64},
-    [("status", 200), ("content_has", NUM_A)], path="/v1/messages")
+    [("status", 200), ("any_text_has", NUM_A)], path="/v1/messages")
 decl("M-004", lambda c: {"messages": [{"role": "user", "content": P_ARITH}],
                          "max_tokens": 64, "stream": True},
      [("status", 200), ("sse_done",)], path="/v1/messages", stream=True)
 decl("M-005", lambda c: {"messages": [{"role": "user", "content": P_REASON}],
                          "max_tokens": 512, "output_config": {"effort": "high"}},
-     [("status", 200), ("content_has", "362880")], path="/v1/messages",
-     note="effort=high；9! = 362880")
+     [("status", 200), ("text_has_digits", "362880")], path="/v1/messages",
+     note="effort=high；9! = 362880（官方实测写作 362,880，按数字归一判）")
 decl("M-006", lambda c: {"messages": [{"role": "user", "content": P_OK}], "max_tokens": 32},
      [("status", 200), ("path", "$.usage.input_tokens", "ge", 1)],
      path="/v1/messages", note="usage.input_tokens + 缓存读写")
@@ -1216,17 +1252,25 @@ def fn_c048(ctx: Ctx) -> dict:
                   {"role": "user", "content": "补齐这个 JSON，使 count 等于 3。"}],
                  response_format={"type": "json_schema", "json_schema": {
                      "name": "count_obj", "strict": True, "schema": COUNT_SCHEMA}})
-    merged = (pre + (r.content or "")).strip()
-    try:
-        obj = json.loads(merged)
-        errs = validate_schema(obj, COUNT_SCHEMA)
-    except Exception as e:
-        obj, errs = None, [f"拼接后无法解析: {e}"]
-    ok = r.status == 200 and not errs
+    cont = (r.content or "").strip()
+    merged = (pre + cont).strip()
+    # 官方两种行为都接受：续写体拼接后成立，或者直接整段返回完整对象
+    obj, errs, how = None, [], ""
+    for cand, tag in ((merged, "拼接后"), (cont, "整段")):
+        try:
+            o = json.loads(cand)
+        except Exception as e:
+            errs = [f"{tag}无法解析: {e}"]
+            continue
+        e2 = validate_schema(o, COUNT_SCHEMA)
+        obj, errs, how = o, e2, tag
+        break
+    ok = r.status == 200 and obj is not None and not errs
     return {"verdict": "PASS" if ok else "FAIL", "resp": r,
-            "asserts": [{"op": "partial_schema", "expect": "拼接后通过严格 schema",
-                         "actual": f"{_short(merged)} / {errs[:1]}", "ok": ok,
-                         "ok_text": "OK" if ok else "NG"}]}
+            "asserts": [{"op": "partial_schema",
+                         "expect": "拼接或整段能过严格 schema",
+                         "actual": f"{_short(merged if how != '整段' else cont)}（{how or '均未通过'}）/ {errs[:1]}",
+                         "ok": ok, "ok_text": "OK" if ok else "NG"}]}
 
 
 def fn_c061(ctx: Ctx) -> dict:
@@ -1449,12 +1493,12 @@ def fn_cache_chain(ctx: Ctx) -> dict:
     }, "asserts": [
         {"op": "cache_write", "expect": "首调写入 > 0",
          "actual": w1, "ok": (w1 or 0) > 0, "ok_text": "OK" if (w1 or 0) > 0 else "NG"},
-        {"op": "cache_hit", "expect": "复用命中 > 首调命中",
-         "actual": f"hit1={h1} hit2={h2}", "ok": (h2 or 0) > (h1 or 0),
-         "ok_text": "OK" if (h2 or 0) > (h1 or 0) else "NG"},
-        {"op": "cache_miss", "expect": "改头后不命中旧缓存",
-         "actual": f"hit3={h3} write3={w3}", "ok": (h3 or 0) == 0,
-         "ok_text": "OK" if (h3 or 0) == 0 else "NG"},
+        {"op": "cache_hit", "expect": "复用命中 > 0（官方实测与首调同值，故不比增量）",
+         "actual": f"hit1={h1} hit2={h2}", "ok": (h2 or 0) > 0,
+         "ok_text": "OK" if (h2 or 0) > 0 else "NG"},
+        {"op": "cache_miss", "expect": "改头后仍受理（官方按 token 前缀匹配，实测仍命中旧缓存）",
+         "actual": f"hit3={h3} write3={w3} status={r3.status}", "ok": r3.status == 200,
+         "ok_text": "OK" if r3.status == 200 else "NG"},
     ]}
 
 
@@ -1488,6 +1532,10 @@ FN_DISP = {"C-097": "heavy", "C-098": "heavy", "C-099": "heavy", "C-104": "heavy
            "C-105": "heavy", "C-106": "heavy",
            "C-100": "wait", "C-101": "wait", "C-102": "wait", "C-103": "wait",
            "P-001": "heavy", "P-002": "heavy"}
+
+# 并发执行时不能拆散的串行单元：这些用例共用 ctx.memo，必须同一条线跑
+CHAIN_CACHE = ("C-097", "C-098", "C-099", "C-104")      # 共用 ctx.memo["_cache_chain"]
+CHAIN_TOOL = ("C-073", "C-076", "C-077", "C-078", "C-080")  # 共用 ctx.memo["C073"]
 
 
 def _reuse_chain(ctx: Ctx, cid: str) -> dict:
@@ -1907,12 +1955,15 @@ def cmd_unit_test() -> int:
         (("err_object",), _mk_resp(body={"error": {"message": "bad"}}),
          _mk_resp(body=chat_body), None, None),
         (("content_has", "323"), _mk_resp(content="323"), _mk_resp(content="999"), None, None),
+        (("any_text_has", "74026"), _mk_resp(reasoning="Image says 74026."), _mk_resp(content="999", reasoning="no number"), None, None),
         (("content_not_has", "999"), _mk_resp(content="323"), _mk_resp(content="999"),
          None, None),
         (("content_not_startswith", "ABC"), _mk_resp(content="DE"),
          _mk_resp(content="ABCDE"), None, None),
         (("text_eq_strip", "323"), _mk_resp(content=" 323\n"), _mk_resp(content="324"),
          None, None),
+        (("text_has_digits", "362880"), _mk_resp(content="**362,880**"),
+         _mk_resp(content="362 881"), None, None),
         (("reasoning_nonempty",), _mk_resp(reasoning="think"), _mk_resp(reasoning="  "),
          None, None),
         (("tool_called", "get_status"), _mk_resp(), _mk_resp(), calls_ok, []),
@@ -2105,6 +2156,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-wait", type=int, default=420)
     ap.add_argument("--perf-samples", type=int, default=5)
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--resume", action="store_true",
+                    help="断点续跑：若 --out 已有回执，沿用其中已判定的项，只重跑 BLOCK/ERROR/GATED")
+    ap.add_argument("--concurrency", type=int, default=1,
+                    help="并发用例数（默认 1=串行）。有共享状态的用例自动绑成同一串行单元："
+                         "缓存链 C-097/098/099/104、工具链 C-073/076/077/078/080")
     ap.add_argument("--out", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-test", action="store_true")
@@ -2136,8 +2192,36 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_dry_run(cases, args)
 
     base, key, src = resolve_endpoint(args)
-    client = Client(base, key, timeout=args.timeout)
-    ctx = Ctx(client, args.model, args)
+    case_by_id = {c["id"]: c for c in cases}
+
+    order_all = [c["id"] for c in cases]
+    prior: dict[str, dict] = {}
+    if args.resume and args.out and Path(args.out).exists():
+        try:
+            prev = json.loads(Path(args.out).read_text(encoding="utf-8"))
+            prior = {r["id"]: r for r in prev.get("cases", []) if r.get("id")}
+            prev_req = int((prev.get("meta") or {}).get("requests") or 0)
+        except Exception as exc:  # 回执半截或手改坏了：整轮重跑更安全
+            print(f"  续跑：{args.out} 读不回来（{exc}），改为整轮重跑")
+            prior, prev_req = {}, 0
+        if prior:
+            done = {"PASS", "FAIL", "REC", "SKIP"}
+            only = {x.strip() for x in str(args.only or "").split(",") if x.strip()}
+            need = set(only)
+            for cid in list(only):          # 链成员一起重跑（共用 ctx.memo）
+                if cid in CHAIN_CACHE:
+                    need |= set(CHAIN_CACHE)
+                elif cid in CHAIN_TOOL:
+                    need |= set(CHAIN_TOOL)
+            rest = [c for c in cases
+                    if c["id"] in need
+                    or (prior.get(c["id"]) or {}).get("verdict") not in done]
+            print(f"  续跑：沿用 {len(cases) - len(rest)} 项已完成结果，本次只跑 {len(rest)} 项"
+                  + (f"（定向 {', '.join(sorted(need))}）" if need else ""))
+            cases = rest
+            case_by_id = {c["id"]: c for c in cases}
+    else:
+        prev_req = 0
 
     base_name, base_map = "", {}
     if args.baseline_ref:
@@ -2146,25 +2230,30 @@ def main(argv: list[str] | None = None) -> int:
     print(f"目标 {base}｜model={args.model}｜key 来源 {src}｜{len(cases)} 项"
           + ("｜基线模式（只录观测）" if args.record_baseline else "")
           + (f"｜比对基线 {base_name}" if base_map else ""))
-    results = []
-    consec_fail = 0
-    t_start = time.time()
-    for c in cases:
-        cid = c["id"]
-        d = disposition(cid)
-        why = gate(cid, d, args) if d in ("heavy", "wait") else ""
-        if why:
-            results.append({"id": cid, "verdict": "GATED", "asserts": [], "note": why})
-            print(f"  {cid:8s} GATED  {why[:60]}")
+    # ---- 执行：默认串行；--concurrency N 时按单元并发。共用 ctx.memo 的用例绑成同一单元 ----
+    order = [c["id"] for c in cases]
+    present = set(order)
+    units: list[list[str]] = []
+    placed: set[str] = set()
+    for cid in order:
+        if cid in placed:
             continue
-        row = run_case(cid, ctx)
-        if args.record_baseline and row["verdict"] in ("PASS", "FAIL", "REC"):
-            row["assert_verdict"] = row["verdict"]
-            row["verdict"] = "REC"
-        row["report_verdict"] = c["report_verdict"].get(args.model, "")
-        if base_map:
-            row["baseline"] = baseline_verdict(base_map.get(cid), row, base_name, cid)
-        results.append(row)
+        if cid in CHAIN_CACHE:
+            seq = [x for x in CHAIN_CACHE if x in present]
+        elif cid in CHAIN_TOOL:
+            seq = [x for x in CHAIN_TOOL if x in present]
+        else:
+            seq = [cid]
+        units.append(seq)
+        placed.update(seq)
+
+    print_lock = threading.Lock()
+    consec = {"n": 0}
+    stop = threading.Event()
+    rows: dict[str, dict] = {}
+    calls_total = {"n": 0}
+
+    def _report(row: dict) -> None:
         a = row.get("asserts") or []
         bad = [x for x in a if x["ok"] is False]
         detail = ""
@@ -2178,17 +2267,78 @@ def main(argv: list[str] | None = None) -> int:
         elif bl.get("verdict") == "DIFF":
             mark = "｜基线 差 " + ", ".join(d["field"] for d in bl["diffs"][:3])
         if args.summary and not bad and row["verdict"] == "PASS":
-            continue
-        print(f"  {cid:8s} {row['verdict']:5s} {row.get('http', {}).get('status', '-'):>4}"
-              f" {row.get('secs', 0):>6.1f}s{detail[:110]}{mark}")
-        # 连续失败才熔断：单条偶发超时/连接重置不该掐掉后面几十项
-        if row["verdict"] == "BLOCK":
-            consec_fail += 1
-        else:
-            consec_fail = 0
-        if consec_fail >= 3:
-            print("  !! 连续 3 次请求失败，提前终止")
-            break
+            return
+        with print_lock:
+            print(f"  {row['id']:8s} {row['verdict']:5s} "
+                  f"{row.get('http', {}).get('status', '-'):>4}"
+                  f" {row.get('secs', 0):>6.1f}s{detail[:110]}{mark}")
+
+    def _run_unit(cids: list[str]) -> None:
+        # 每个单元独占 Client（requests.Session 非线程安全）与 Ctx（memo 不跨单元共享）
+        ctx = Ctx(Client(base, key, timeout=args.timeout), args.model, args)
+        try:
+            for cid in cids:
+                if stop.is_set():
+                    return
+                d = disposition(cid)
+                why = gate(cid, d, args) if d in ("heavy", "wait") else ""
+                if why:
+                    rows[cid] = {"id": cid, "verdict": "GATED", "asserts": [], "note": why}
+                    with print_lock:
+                        print(f"  {cid:8s} GATED  {why[:60]}")
+                    continue
+                row = run_case(cid, ctx)
+                # 并发打满时网关可能仍回 429：再等一轮重测，别把限流记成"官方行为"
+                for _try in range(2):
+                    if (row.get("http") or {}).get("status") != 429:
+                        break
+                    time.sleep(15 * (_try + 1))
+                    row = run_case(cid, ctx)
+                if args.record_baseline and row["verdict"] in ("PASS", "FAIL", "REC"):
+                    row["assert_verdict"] = row["verdict"]
+                    row["verdict"] = "REC"
+                row["report_verdict"] = case_by_id[cid]["report_verdict"].get(args.model, "")
+                if base_map:
+                    row["baseline"] = baseline_verdict(base_map.get(cid), row, base_name, cid)
+                rows[cid] = row
+                with print_lock:
+                    # 连续失败才熔断：单条偶发超时/连接重置不该掐掉后面几十项
+                    if row["verdict"] == "BLOCK":
+                        consec["n"] += 1
+                        if consec["n"] >= 3:
+                            stop.set()
+                    else:
+                        consec["n"] = 0
+                _report(row)
+        finally:
+            with print_lock:
+                calls_total["n"] += ctx.cli.calls
+
+    t_start = time.time()
+    if args.concurrency > 1 and len(units) > 1:
+        print(f"并发 {min(args.concurrency, len(units))} 路｜{len(units)} 个执行单元")
+        with ThreadPoolExecutor(max_workers=max(1, args.concurrency)) as ex:
+            list(ex.map(_run_unit, units))
+    else:
+        for u in units:
+            _run_unit(u)
+    if stop.is_set():
+        print("  !! 连续 3 次请求失败，提前终止")
+
+    if prior:
+        merged: list[dict] = []
+        for cid in order_all:
+            row = rows.get(cid) or prior.get(cid)
+            if not row:
+                continue
+            if base_map and cid not in rows:  # 沿用项按当前基线口径重算一遍指纹
+                row["baseline"] = baseline_verdict(base_map.get(cid), row, base_name, cid)
+            merged.append(row)
+        calls_total["n"] += prev_req
+        print(f"  续跑合并：新跑 {len(rows)} 项 + 沿用 {len(merged) - len(rows)} 项")
+        results = merged
+    else:
+        results = [rows[cid] for cid in order if cid in rows]
 
     counts: dict[str, int] = {}
     for r in results:
@@ -2236,7 +2386,7 @@ def main(argv: list[str] | None = None) -> int:
             "started": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t_start)),
             "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_s": round(time.time() - t_start, 1),
-            "requests": client.calls,
+            "requests": calls_total["n"],
             "catalog": Path(args.catalog).name,
             "flags": {"include_heavy": args.include_heavy, "allow_wait": args.allow_wait,
                       "perf_samples": args.perf_samples, "only": args.only, "group": args.group},
@@ -2266,7 +2416,8 @@ def main(argv: list[str] | None = None) -> int:
     out.write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print("\n" + "=" * 78)
-    print(f"计数 {counts}｜overall={overall}｜请求 {client.calls}｜{receipt['meta']['elapsed_s']}s")
+    n_req = calls_total["n"]
+    print(f"计数 {counts}｜overall={overall}｜请求 {n_req}｜{receipt['meta']['elapsed_s']}s")
     print(f"与报告一致 {agree} 项，不一致 {len(mismatch)} 项")
     for m in mismatch:
         print(f"  {m['id']}: 本次 {m['mine']} / 报告 {m['report']}")

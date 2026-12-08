@@ -54,6 +54,10 @@ pipeline {
                 description: '性能采样次数（仅 heavy 档生效）')
         string(name: 'TIMEOUT_SEC', defaultValue: '180',
                 description: '单请求超时秒数')
+        booleanParam(name: 'RESUME', defaultValue: false,
+                description: '断点续跑：沿用 OUT_DIR 里已有回执的判定，只重跑 BLOCK/ERROR/GATED（同一次构建重试时勾上）')
+        string(name: 'CONCURRENCY', defaultValue: '6',
+                description: '并发用例数（1=串行）。缓存链 C-097/098/099/104 与工具链 C-073/076/077/078/080 自动绑成串行单元')
         string(name: 'PYTHON_PATH', defaultValue: '',
                 description: 'python 解释器路径；留空=自动探测（python3/python/…），都找不到则按 BOOTSTRAP_PY 现场装一个')
         booleanParam(name: 'BOOTSTRAP_PY', defaultValue: true,
@@ -416,6 +420,7 @@ def cmdArgs() {
              '--out', receiptPath(),
              '--summary',
              '--timeout', val(params.TIMEOUT_SEC) ?: '180',
+             '--concurrency', val(params.CONCURRENCY) ?: '6',
              '--perf-samples', val(params.PERF_SAMPLES) ?: '5']
     def g = groupsArg()
     if (g) { a += ['--group', g] }
@@ -434,6 +439,7 @@ def cmdArgs() {
               '--baseline-gate', val(params.BASELINE_GATE) ?: 'off',
               '--baseline-max-diff', val(params.BASELINE_MAX_DIFF) ?: '0']
     }
+    if (isTrue(params.RESUME)) { a += ['--resume'] }
     if (isTrue(params.DRY_RUN)) { a += ['--dry-run'] }
     return a.join(' ')
 }

@@ -1,0 +1,12 @@
+{
+  "name": "@local/dsh-workspace-presets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "工作区三窄角色子预设：test / query / office-clerk",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

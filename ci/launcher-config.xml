@@ -44,14 +44,14 @@
           <name>GROUPS</name>
           <description>测试分支（可多选）：每个分支会再展开成若干测试节点</description>
           <script class="org.biouno.unochoice.model.GroovyScript">
-            <script>return ['G01': 'G01 对照组（3 例：基础应答 / 流式 / 错误请求）', 'G02': 'G02 Token 基础（7 例：用量一致性、ID 回显、上限）', 'G03': 'G03 Token 反馈（4 例：finish_reason 文案）', 'G04': 'G04 参数与流式（3 例：seed / usage 开关）', 'G05': 'G05 工具调用（6 例：tool 选项组合）', 'G06': 'G06 工具结果（4 例：单调用 / 并行 / 回传）', 'G07': 'G07 结构化输出（2 例：JSON 对象 / schema）', 'G08': 'G08 消息结构（1 例：双 system）', 'G09': 'G09 离线自检（矩阵套件自检，不联网）', 'G10': 'G10 渠道定测（按渠道号钉 Key，可拆成每用例一节点）', 'G11': 'G11 全矩阵（多渠道多模型压测）']</script>
+            <script>return ['G01': 'G01 对照组（3 例：基础应答 / 流式 / 错误请求）', 'G02': 'G02 Token 基础（7 例：用量一致性、ID 回显、上限）', 'G03': 'G03 Token 反馈（4 例：finish_reason 文案）', 'G04': 'G04 参数与流式（3 例：seed / usage 开关）', 'G05': 'G05 工具调用（6 例：tool 选项组合）', 'G06': 'G06 工具结果（4 例：单调用 / 并行 / 回传）', 'G07': 'G07 结构化输出（2 例：JSON 对象 / schema）', 'G08': 'G08 消息结构（1 例：双 system）', 'G09': 'G09 离线自检（矩阵套件自检，不联网）', 'G10': 'G10 渠道定测（按渠道号钉 Key，可拆成每用例一节点）', 'G11': 'G11 全矩阵（多渠道多模型压测）', 'G12': 'G12 缓存写入（档位/字段验证，耗时较长）']</script>
             <fallbackScript>return ['G01']</fallbackScript>
           </script>
           <choiceType>PT_MULTI_SELECT</choiceType>
           <filterable>false</filterable>
           <filterLength>1</filterLength>
           <selectedValue></selectedValue>
-          <visibleItemCount>11</visibleItemCount>
+          <visibleItemCount>12</visibleItemCount>
           <referencedParameters></referencedParameters>
         </org.biouno.unochoice.ChoiceParameter>
         <hudson.model.BooleanParameterDefinition>
@@ -84,7 +84,7 @@
             booleanParam(name: 'DRY_RUN', value: params.DRY_RUN),
             booleanParam(name: 'PARALLEL_CASES', value: true)
           ]
-          ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11'].each { g -&gt;
+          ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12'].each { g -&gt;
             list.add(booleanParam(name: g, value: gs.any { it.trim().startsWith(g) }))
           }
           echo "站点=${params.SITE} 渠道=${params.CHANNELS} 模型=${params.MODELS} 分支=${gs.join(' / ')}"
