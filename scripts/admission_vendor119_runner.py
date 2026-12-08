@@ -112,20 +112,38 @@ def _read_env_file(path: Path) -> dict[str, str]:
     return out
 
 
+def _env_or_reg(name: str) -> str:
+    """环境变量优先，其次 Windows 注册表 HKCU\\Environment（AGENTS.md §4 承诺的 fallback）。"""
+    val = os.environ.get(name, "")
+    if val:
+        return val
+    if os.name != "nt":
+        return ""
+    try:
+        import winreg
+
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            got, _ = winreg.QueryValueEx(k, name)
+            return str(got or "")
+    except OSError:
+        return ""
+
+
 def resolve_endpoint(args) -> tuple[str, str, str]:
     """返回 (base_url, key, key_source)。key 绝不打印。"""
     env = os.environ
     if args.via_gateway:
-        base = args.base_url or env.get("PINDU_GATEWAY") or DEFAULT_GATEWAY
-        raw = env.get("PINDU_CN_TOKEN") or env.get("NEWAPI_ADMIN_KEY") or ""
+        base = args.base_url or env.get("PINDU_GATEWAY") or _env_or_reg("PINDU_GATEWAY") or DEFAULT_GATEWAY
+        raw = _env_or_reg("PINDU_CN_TOKEN") or _env_or_reg("NEWAPI_ADMIN_KEY") or ""
         if not raw:
-            raise SystemExit("--via-gateway 需要 PINDU_CN_TOKEN / NEWAPI_ADMIN_KEY")
+            raise SystemExit("--via-gateway 需要 PINDU_CN_TOKEN / NEWAPI_ADMIN_KEY（环境变量或 HKCU\\Environment）")
         key = raw if raw.endswith(f"-{args.channel}") else f"{raw}-{args.channel}"
-        return base.rstrip("/"), key, "env:PINDU_CN_TOKEN(+channel pin)"
+        return base.rstrip("/"), key, "PINDU_CN_TOKEN(+channel pin)"
 
     secrets = _read_env_file(SECRETS)
     base = args.base_url or env.get("VENDOR115_BASE") or secrets.get("JX_BASE") or DEFAULT_BASE
-    key = env.get("VENDOR115_KEY") or secrets.get("JX_KEY") or env.get("JX_KEY") or ""
+    key = (env.get("VENDOR115_KEY") or _env_or_reg("VENDOR115_KEY")
+           or secrets.get("JX_KEY") or env.get("JX_KEY") or "")
     src = "env:VENDOR115_KEY" if env.get("VENDOR115_KEY") else f"file:{SECRETS.name}:JX_KEY"
     if args.key_env:
         key = env.get(args.key_env, "")
@@ -1276,33 +1294,38 @@ def fn_c041(ctx: Ctx) -> dict:
 
 
 def fn_c046(ctx: Ctx) -> dict:
-    """Partial Mode：给前缀 ABC，只应续写 DE，不得重复前缀。"""
-    r = ctx.chat([{"role": "assistant", "content": "ABC", "partial": True},
-                  {"role": "user", "content": "请紧接着已经写好的内容再写 DE，不要重复 ABC。"}])
+    """Partial Mode：前缀必须是**最后一条** assistant 消息（带 partial=True），只应续写第 3 项。
+
+    2026-12-08 实测：官方两条渠道（166 kimi-k3 / 354 kimi-k3.1-pro）都认这个形态——
+    给 `1. 苹果\\n2. 香蕉\\n3. ` 只回 `橙子`；把前缀放前面再跟一条 user，则会整段重写。
+    """
+    pre = "1. 苹果\n2. 香蕉\n3. "
+    r = ctx.chat([{"role": "assistant", "content": pre, "partial": True}], max_tokens=256)
     txt = (r.content or "").strip()
-    ok = r.status == 200 and txt.upper().startswith("DE") and not txt.upper().startswith("ABC")
+    up = txt.upper()
+    repeated = ("苹果" in txt) or ("香蕉" in txt) or up.startswith("1.")
+    ok = r.status == 200 and bool(txt) and not repeated
     return {"verdict": "PASS" if ok else "FAIL", "resp": r,
-            "asserts": [{"op": "partial_prefix", "expect": "续写 DE 且不重复 ABC",
+            "asserts": [{"op": "partial_prefix", "expect": "只续写第 3 项，不重写前两项",
                          "actual": _short(txt), "ok": ok, "ok_text": "OK" if ok else "NG"}]}
 
 
 def fn_c047(ctx: Ctx) -> dict:
-    """续写截断正文：前缀是 1..5，续写应从 6 起，不重复已有数字。"""
+    """续写截断正文：前缀 `1, 2, 3, 4, 5,`，续写应从 6 起、不重复前面的数字。"""
     pre = "1, 2, 3, 4, 5,"
-    r = ctx.chat([{"role": "assistant", "content": pre, "partial": True},
-                  {"role": "user", "content": "接着上面的数字继续数到 10，只写后续数字。"}])
+    r = ctx.chat([{"role": "assistant", "content": pre, "partial": True}], max_tokens=256)
     txt = (r.content or "").strip()
-    ok = r.status == 200 and not txt.startswith("1, 2, 3") and "6" in txt
+    ok = r.status == 200 and txt.startswith("6") and "1, 2, 3" not in txt
     return {"verdict": "PASS" if ok else "FAIL", "resp": r,
             "asserts": [{"op": "partial_continue", "expect": "从 6 续写、不重复前缀",
                          "actual": _short(txt), "ok": ok, "ok_text": "OK" if ok else "NG"}]}
 
 
 def fn_c048(ctx: Ctx) -> dict:
-    """Partial + 严格 schema：已有片段拼接后应通过 schema。"""
+    """Partial + 严格 schema：前缀 `{"count":` 后应补成合法 JSON，count=3。"""
     pre = '{"count":'
-    r = ctx.chat([{"role": "assistant", "content": pre, "partial": True},
-                  {"role": "user", "content": "补齐这个 JSON，使 count 等于 3。"}],
+    r = ctx.chat([{"role": "assistant", "content": pre, "partial": True}],
+                 max_tokens=256,
                  response_format={"type": "json_schema", "json_schema": {
                      "name": "count_obj", "strict": True, "schema": COUNT_SCHEMA}})
     cont = (r.content or "").strip()
