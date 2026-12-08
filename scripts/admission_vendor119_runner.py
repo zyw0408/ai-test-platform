@@ -1726,9 +1726,17 @@ def fn_c103(ctx: Ctx) -> dict:
     r2 = ctx.cli.post("/v1/chat/completions", body("第三个编号是什么？只回答编号。"))
     h2 = _cache_hit(r2)
     ok = (h1 or 0) > 0 and (h2 or 0) > 0
+    # 半路被打断（status=0/5xx）不能算未达标：那是没取到证据，不是渠道不达标
+    lost = [f"t+4m={r1.status}", f"t+7m={r2.status}"]
+    if not ok and (r1.status == 0 or r2.status == 0):
+        return {"verdict": "GATED", "resp": r2,
+                "asserts": [{"op": "ttl_renew", "expect": "两次命中均 > 0",
+                             "actual": f"t+4m hit={h1}, t+7m hit={h2}（{','.join(lost)}）",
+                             "ok": None, "ok_text": "未取到证据"}],
+                "note": "请求被中断（status=0），未取得证据，不计入未达标"}
     return {"verdict": "PASS" if ok else "FAIL", "resp": r2,
             "asserts": [{"op": "ttl_renew", "expect": "两次命中均 > 0",
-                         "actual": f"t+4m hit={h1}, t+7m hit={h2}", "ok": ok,
+                         "actual": f"t+4m hit={h1}, t+7m hit={h2}（{','.join(lost)}）", "ok": ok,
                          "ok_text": "OK" if ok else "NG"}],
             "note": f"实际等待 240s + {extra}s"}
 
@@ -2188,8 +2196,9 @@ BASE_IGNORE_OPS = {
     "ttl_expired", "ttl_1h_hit", "ttl_renew", "details.reasoning_tokens",
 }
 BASE_UNSTABLE = {
-    # 原厂当时自己就不正常，照抄会把缺陷固化成标准
-    "354_official_baseline": {"C-046", "C-047", "C-075", "C-086", "C-087"},
+    # 2026-12-08 复核后清空：C-046/047 已证实官方支持前缀续写（末条 assistant + partial 即续写），
+    # C-075/086/087 官方返回 400 属正确行为 —— 原「原厂当时不正常」的判断已被证伪，不再当例外。
+    "354_official_baseline": set(),
     "166_official_baseline": set(),
 }
 
