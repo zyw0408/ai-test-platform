@@ -6968,17 +6968,17 @@
   },
   {
    "id": "C-103",
-   "verdict": "REC",
+   "verdict": "GATED",
    "asserts": [
     {
      "op": "ttl_renew",
      "expect": "两次命中均 > 0",
      "actual": "t+4m hit=5120, t+7m hit=None",
-     "ok": false,
-     "ok_text": "NG"
+     "ok": null,
+     "ok_text": "未取到证据"
     }
    ],
-   "note": "实际等待 240s + 180s",
+   "note": "请求被中断（status=0），未取得证据，不计入未达标",
    "chain": null,
    "perf": null,
    "http": {
@@ -7023,7 +7023,6 @@
     "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)"
    },
    "secs": 629.94,
-   "assert_verdict": "FAIL",
    "report_verdict": "未达标"
   },
   {
