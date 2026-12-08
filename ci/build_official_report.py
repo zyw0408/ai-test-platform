@@ -14,8 +14,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GROUP_LABEL = {"P": "性能指标", "C": "契约与错误码", "M": "消息与内容块", "R": "Responses 协议",
-               "J": "视频解析"}
+GROUP_LABEL = {"P": "性能指标", "C": "契约与错误码", "M": "消息与内容块", "R": "Responses 协议"}
 ORDER = ["P", "C", "M", "R"]
 
 VERDICT_LABEL = {
@@ -340,6 +339,14 @@ def main(argv=None) -> int:
     judged = n_pass + n_fail
     rate = f"{round(n_pass * 100 / judged)}%" if judged else "-"
     n_diff = bref.get("diff")
+    # 与报告验收标准的一致性：报告说达标、本次却未达标（或反之）都要显式计数，
+    # 否则页面上"通过率 99%"会和报告里的"7 项未达标"打架。
+    rep_map = {"PASS": "达标", "FAIL": "未达标", "SKIP": "不适用",
+               "GATED": "受阻", "BLOCK": "受阻", "ERROR": "受阻", "REC": "基线"}
+    rep_pairs = [(c.get("report_verdict"), eff_verdict(c)) for c in cases
+                 if c.get("report_verdict") and eff_verdict(c) != "REC"]   # 基线记录不算判定
+    n_agree = sum(1 for rep, eff in rep_pairs if rep == rep_map.get(eff, eff))
+    agree_num = f"{n_agree}/{len(rep_pairs)}" if rep_pairs else "-"
 
     title = args.title or "金总测试脚本 · 接口实测记录"
     out_path = Path(args.out) if args.out else Path(args.receipt).with_suffix(".html")
@@ -408,7 +415,8 @@ def main(argv=None) -> int:
         ("pass", n_pass, "通过"),
         ("fail", n_fail, "未通过"),
         ("skip", n_skip, "跳过 / 未实测"),
-        ("rate", rate, "通过率"),
+        ("rate", rate, "本次实测通过率"),
+        ("agree", agree_num, "与报告标准一致"),
         ("base", n_diff if n_diff is not None else "-", "与官方基线偏差"),
     ]
     card_html = "".join(
