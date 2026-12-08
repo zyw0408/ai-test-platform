@@ -40,6 +40,8 @@ pipeline {
                 description: '允许 wait 类（4 项，单条最长 420s）')
         booleanParam(name: 'BASELINE', defaultValue: false,
                 description: '基线模式：只录观测快照、不下达标结论（拿官方 166/354 基线时用）')
+        booleanParam(name: 'RENDER_ONLY', defaultValue: false,
+                description: '只出报告：跳过执行与判定，直接用仓库里已有的回执渲染 4 份页面（改完报告样式或并完基线数据后用）')
         string(name: 'BASELINE_REF', defaultValue: 'reports/2026-12/354_official_baseline.json',
                 description: '官方基线回执：逐项标出实测与基线是否一致；留空=不做比对')
         choice(name: 'BASELINE_GATE', choices: ['off', 'soft', 'hard'],
@@ -135,7 +137,9 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
         stage('2-Run 119 项执行') {
             steps {
                 script {
-                    if (isTrue(params.DRY_RUN)) {
+                    if (isTrue(params.RENDER_ONLY)) {
+                        echo 'RENDER_ONLY：跳过执行，直接用仓库里已有回执渲染报告。'
+                    } else if (isTrue(params.DRY_RUN)) {
                         echo 'DRY_RUN：跳过执行，只做计划预览。'
                     } else {
                         def bindings = []
@@ -190,7 +194,9 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
         stage('3-Gate 判定') {
             steps {
                 script {
-                    if (isTrue(params.DRY_RUN)) {
+                    if (isTrue(params.RENDER_ONLY)) {
+                        echo 'RENDER_ONLY：跳过门禁判定。'
+                    } else if (isTrue(params.DRY_RUN)) {
                         echo 'DRY_RUN：跳过判定。'
                     } else {
                         def raw = readReceipt()
