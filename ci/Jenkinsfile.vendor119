@@ -49,7 +49,9 @@ pipeline {
         string(name: 'TIMEOUT_SEC', defaultValue: '180',
                 description: '单请求超时秒数')
         string(name: 'PYTHON_PATH', defaultValue: '',
-                description: 'python 解释器路径；留空=unix python3 / windows python')
+                description: 'python 解释器路径；留空=自动探测（python3/python/…），都找不到则按 BOOTSTRAP_PY 现场装一个')
+        booleanParam(name: 'BOOTSTRAP_PY', defaultValue: true,
+                description: 'agent 上没有 python 时，用 uv 装一个到 $HOME/.local（无 root，约 30MB，首次构建慢）')
         choice(name: 'KEY_MODE', choices: ['credential', 'file', 'none'],
                 description: '管理员 Key 来源：credential=Jenkins 凭据 / file=从 ENV_FILE_PATH 里抓 sk- / none=不注入')
         string(name: 'CRED_ID_KEY', defaultValue: 'newapi-admin-key',
@@ -88,6 +90,8 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                     } else {
                         bat(returnStatus: true, script: 'where python')
                     }
+                    // 解释器在这一步定死并写进 env，后续 pyExe() 直接复用，避免每处都重探一遍
+                    env.V119_PY = resolvePy()
                     echo """
 ┌─ 渠道 / 型号   : ${val(params.CHANNEL)} / ${val(params.MODEL)}
 ├─ 站点          : ${site()}  →  ${resolveBaseUrl()}
@@ -226,12 +230,14 @@ def receiptPath() {
     return "${outDir()}/vendor119_ch${val(params.CHANNEL)}_${m}.json"
 }
 
-// 解释器不再硬编码 python3：Jenkins agent 上不一定叫这个名字
-// （vendor119-admission build #1 就死在 `python3: not found`）。
-// 优先级：显式参数 > 逐个 command -v 探测 > python3（探测全失败时的兜底，报错信息最直观）。
+// 解释器不再硬编码 python3：Jenkins 这个 agent 是 Debian 13 容器，PATH 只有
+// /opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin，
+// 里面**一个 python 都没有**（vendor119 build #1/#3 都死在 `python3: not found`）。
+// 解析顺序：显式参数 → PATH 里探测 → uv 现场装（无 root，装到 $HOME/.local）。
 def pyExe() {
     def p = val(params.PYTHON_PATH)
     if (p) { return p }
+    if (env.V119_PY) { return env.V119_PY }
     if (!isUnix()) { return 'python' }
     for (c in ['python3', 'python3.12', 'python3.11', 'python3.10', 'python3.9',
                'python', '/usr/bin/python3', '/usr/local/bin/python3']) {
@@ -239,6 +245,37 @@ def pyExe() {
         if (rc == 0) { return c }
     }
     return 'python3'
+}
+
+def resolvePy() {
+    def found = pyExe()
+    if (found != 'python3') { return found }
+    if (!isTrue(params.BOOTSTRAP_PY)) { return found }
+    bootstrapPy()
+    return "\$HOME/.local/bin/uv run --python 3.11 python"
+}
+
+// uv 是静态单文件二进制，不需要 root、不碰系统包管理器；python 装进 $HOME/.local。
+// 用 `uv run --python X python` 当命令前缀，调用方照常拼 "python script.py" 即可。
+def bootstrapPy() {
+    echo '▶ agent 无 python，用 uv 现场装一个（首次约 30~60s，装完留在 $HOME/.local 复用）'
+    def rc = sh(returnStatus: true, script: '''
+set -u
+UV="$HOME/.local/bin/uv"
+if [ ! -x "$UV" ]; then
+  if command -v curl >/dev/null 2>&1; then
+    curl -LsSf https://astral.sh/uv/install.sh | sh || exit 11
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO- https://astral.sh/uv/install.sh | sh || exit 12
+  else
+    echo "curl/wget 都没有，无法装 uv"; exit 13
+  fi
+fi
+[ -x "$UV" ] || { echo "uv 没装上"; exit 14; }
+"$UV" python install 3.11 || exit 15
+"$UV" python find 3.11 || exit 16
+''')
+    if (rc != 0) { error("python 自举失败（uv 安装 exit=${rc}）：请在 Job 里把 PYTHON_PATH 指向一个已有解释器，或让管理员在 agent 镜像里装 python3") }
 }
 
 def keyMode() {
