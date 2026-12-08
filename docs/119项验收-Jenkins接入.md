@@ -1,0 +1,106 @@
+# 119 项验收接入 Jenkins
+
+把 `115_Kimi_K3_第三方接口测试验收报告.pdf` 与 `115_Kimi_K31_Pro_第三方接口测试验收报告.pdf`
+里的 **119 项**用例做成可重复执行的流水线，不再靠人肉按报告点。
+
+## 1. 涉及文件
+
+| 文件 | 作用 |
+| :--- | :--- |
+| `scripts/admission_cases_vendor119.json` | 两份报告机械抽取的用例目录（编号 / 标题 / 分组 / 报告判定 / 验收标准原文），**不手工编辑** |
+| `scripts/admission_vendor119_runner.py` | 执行器：119 条实现 + 断言引擎 + 判定与回执 |
+| `ci/Jenkinsfile.vendor119` | 本流水线（独立 Job 用，不动主线 `Jenkinsfile` 的 G01~G12） |
+| `docs/119项验收-Jenkins接入.md` | 本文 |
+
+用例分级（由目录里的 `disposition` 决定，任何脚本都不许改）：
+
+- `exec` 96 项 —— 默认就跑。
+- `heavy` 15 项 —— 长上下文 / 缓存 / 性能采样，**有真实费用**，必须 `INCLUDE_HEAVY=true`。
+- `wait` 4 项 —— 长等待（单条最长 420s），必须 `ALLOW_WAIT=true`。
+- `skip` 4 项 —— 需官方基线或特定素材，本地不可判，永远 SKIP。
+
+## 2. 三种跑法
+
+| 场景 | 参数 | 说明 |
+| :--- | :--- | :--- |
+| 验收判定 | `BASELINE=false` | 按报告"验收标准"逐项判 PASS/FAIL，过门禁线才 SUCCESS |
+| 官方基线 | `BASELINE=true` | 渠道 166 / 354 原厂，只录观测快照、不下结论（`overall=BASELINE`） |
+| 看计划 | `DRY_RUN=true` | 不发请求、不需要凭据 |
+
+判定口径：`REC` 只记证据（响应码 / 字段 / 数值），`GATED` 是被成本闸门拦住，两者都不计入通过率分母。
+
+## 3. 本地跑（与 Jenkins 同一套参数）
+
+```powershell
+# 离线自检：目录完整性 + 断言引擎单测，不联网
+python scripts/admission_vendor119_runner.py --self-test
+python scripts/admission_vendor119_runner.py --unit-test
+
+# 验收判定（经网关、渠道 115、K3.1 Pro）
+python scripts/admission_vendor119_runner.py `
+  --base-url https://www.pinducloud.com.cn --channel 115 --via-gateway `
+  --model kimi-k3.1-pro --group P,C,M,R --summary `
+  --out reports/2026-12/115_kimi-k31-pro_119.json
+
+# 官方基线（只录观测；166=K3 原厂、354=K3.1 Pro 原厂）
+python scripts/admission_vendor119_runner.py `
+  --base-url https://www.pinducloud.com.cn --channel 166 --via-gateway `
+  --model kimi-k3 --group P,C,M,R --record-baseline --summary `
+  --out reports/2026-12/166_official_baseline.json
+```
+
+> ⚠️ 站点地址必须带 `https`。`http://www.pinducloud.com.cn` 对 POST 会返回
+> `404 {"error":{"message":"Invalid URL (GET /v1/chat/completions)"}}`，看着像接口不存在，其实是网关判的。
+
+## 4. Jenkins 里怎么建
+
+Job 类型 **Pipeline script from SCM**（与主线同仓库）：
+
+- Repository：`https://github.com/zyw0408/ai-test-platform.git`
+- Branch：`*/main`
+- Script Path：`ci/Jenkinsfile.vendor119`
+- 建议 Job 名：`vendor119-admission`
+
+首次建 Job 后先跑一次 **`DRY_RUN=true`**：不碰凭据、不发请求，确认参数与路径都通。
+
+### 参数速查
+
+| 参数 | 默认 | 说明 |
+| :--- | :--- | :--- |
+| `CHANNEL` | 115 | 渠道号；`VIA_GATEWAY=true` 时管理员 Key 自动拼 `-<渠道号>` 钉住 |
+| `MODEL` | kimi-k3 | `kimi-k3` / `kimi-k3.1-pro` |
+| `SITE` / `BASE_URL` | cn / 空 | cn=`https://www.pinducloud.com.cn`；`BASE_URL` 非空时优先 |
+| `GROUPS` | P,C,M,R | P=协议面 C=能力面 M=多轮 R=Responses |
+| `INCLUDE_HEAVY` / `ALLOW_WAIT` | false | heavy 与 wait 闸门 |
+| `BASELINE` | false | 只录观测 |
+| `MIN_PASS_RATE` | 100 | 已判定项通过率门禁 |
+| `VIA_GATEWAY` | true | 关掉=直连厂商 Key（`VENDOR115_KEY` / `JX_KEY`） |
+| `KEY_MODE` / `CRED_ID_KEY` | credential / `newapi-admin-key` | 凭据来源；`file` 时从 `ENV_FILE_PATH` 抓 `sk-` |
+| `PAT_MODE` / `CRED_ID_PAT` | credential / `newapi-pat` | PAT 来源 |
+| `OUT_DIR` | results | 回执 JSON 与服务端日志归档目录 |
+
+密钥口径与主线一致：**永不进命令行**，只以环境变量注入（`NEWAPI_ADMIN_KEY` / `VENDOR115_KEY` /
+`JX_KEY` / `PINDU_CN_TOKEN`），控制台自动打码。
+
+## 5. 阶段与产物
+
+| 阶段 | 做什么 |
+| :--- | :--- |
+| `0-Plan 计划` | 清 `results/`、打印渠道/型号/站点/分组/闸门 |
+| `1-SelfTest 离线自检` | `--self-test` + `--unit-test`，任一失败直接中断（先证明执行器没坏） |
+| `2-Run 119 项执行` | 跑用例，回执写 `results/vendor119_ch<渠道>_<型号>.json` |
+| `3-Gate 判定` | 读回执算通过率，按 `MIN_PASS_RATE` 定档；基线模式恒 SUCCESS |
+
+产物：回执 JSON（含每项的 `asserts`、`observe` 快照、`report_verdict`、与报告的 `report_agreement` 对照）
++ `results/exit_code.txt`（执行器原始退出码，0 正常 / 2 网络不可达 / 3 有未达标项）。
+
+## 6. 官方基线怎么用
+
+基线是"原厂口径"，用来回答"这条期望在官方那边成立吗"：
+
+- 基线跑完看 `report_agreement`：`agree` / `mismatch`。mismatch 就是**报告期望与原厂行为不一致**的项。
+- 166（K3）首次基线实测：96 项录得证据、19 GATED、4 SKIP、99 次请求；
+  与报告判定一致 86 项，不一致 4 项 —— `C-001`（删 `model` 字段官方仍 200，报告期望 400）、
+  `C-046` / `C-047`（本次达标、报告未达标）、`C-049`（要求原样输出 `A|CUT|B`，官方 content 为空、reasoning 吃掉预算）。
+- 结论：报告里一批状态码期望是**原厂直连口径**，经 NewAPI 网关跑天然对不齐；判定这类项必须拿基线对照，
+  不能拿网关结果直接判渠道不合格。

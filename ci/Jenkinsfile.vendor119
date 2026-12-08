@@ -1,0 +1,362 @@
+// ============================================================================
+// 115 渠道 · Kimi K3 / K3.1 Pro · 119 项第三方接口验收流水线
+// ----------------------------------------------------------------------------
+// 用例来源：两份验收报告（K3 2026-12-06~07、K3.1 Pro 2026-12-07），119 项已机械抽取到
+//   scripts/admission_cases_vendor119.json（P 421 项中的 4 项 wait、15 项 heavy 在成本闸门后）
+// 执行器：scripts/admission_vendor119_runner.py（同一文件可本地跑，参数一致）
+//
+// 三种跑法：
+//   ① 验收判定（默认）      BASELINE=false —— 按报告"验收标准"逐项判定，过门禁线才 SUCCESS
+//   ② 官方基线（只录证据）  BASELINE=true  —— 渠道 166/354 原厂，只记观测、不下结论
+//   ③ 看分支图              DRY_RUN=true   —— 不发请求、不需凭据
+//
+// 密钥口径（与主线一致）：永不进命令行，只以环境变量注入，控制台自动打码。
+// 详细说明：docs/119项验收-Jenkins接入.md
+// ============================================================================
+
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '50', artifactNumToKeepStr: '20'))
+        disableConcurrentBuilds()
+    }
+
+    parameters {
+        string(name: 'CHANNEL', defaultValue: '115',
+                description: '被测渠道号；配合 VIA_GATEWAY=true 时管理员 Key 会自动拼 -<渠道号> 钉住')
+        choice(name: 'MODEL', choices: ['kimi-k3', 'kimi-k3.1-pro'],
+                description: '被测型号（两份报告各对应一个）')
+        choice(name: 'SITE', choices: ['cn', 'global', 'video'],
+                description: '站点；cn=https://www.pinducloud.com.cn / global=https://pinducloud.cc / video=http://video.pinducloud.com.cn')
+        string(name: 'BASE_URL', defaultValue: '',
+                description: '网关地址；留空=按 SITE 取默认（注意 cn 必须带 https，http 会被 NewAPI 判成 404）')
+        string(name: 'GROUPS', defaultValue: 'P,C,M,R',
+                description: '分组：P=协议面 C=能力面 M=多轮 R=Responses；留空=全部')
+        booleanParam(name: 'INCLUDE_HEAVY', defaultValue: false,
+                description: '跑 heavy/wait 项（长上下文、缓存、性能采样、长等待 —— 会产生真实费用）')
+        booleanParam(name: 'ALLOW_WAIT', defaultValue: false,
+                description: '允许 wait 类（4 项，单条最长 420s）')
+        booleanParam(name: 'BASELINE', defaultValue: false,
+                description: '基线模式：只录观测快照、不下达标结论（拿官方 166/354 基线时用）')
+        string(name: 'MIN_PASS_RATE', defaultValue: '100',
+                description: '门禁线：已判定项（PASS+FAIL）通过率阈值，低于它构建记 UNSTABLE/FAILURE')
+        booleanParam(name: 'VIA_GATEWAY', defaultValue: true,
+                description: '经 NewAPI 网关（管理员 Key 拼渠道后缀）；关=直连厂商 Key（从 VENDOR115_KEY / JX_KEY 取）')
+        string(name: 'PERF_SAMPLES', defaultValue: '5',
+                description: '性能采样次数（仅 heavy 档生效）')
+        string(name: 'TIMEOUT_SEC', defaultValue: '180',
+                description: '单请求超时秒数')
+        string(name: 'PYTHON_PATH', defaultValue: '',
+                description: 'python 解释器路径；留空=unix python3 / windows python')
+        choice(name: 'KEY_MODE', choices: ['credential', 'file', 'none'],
+                description: '管理员 Key 来源：credential=Jenkins 凭据 / file=从 ENV_FILE_PATH 里抓 sk- / none=不注入')
+        string(name: 'CRED_ID_KEY', defaultValue: 'newapi-admin-key',
+                description: 'KEY_MODE=credential 时的凭据 ID')
+        choice(name: 'PAT_MODE', choices: ['credential', 'file', 'none'],
+                description: 'PAT 来源（仅渠道元数据类步骤需要）')
+        string(name: 'CRED_ID_PAT', defaultValue: 'newapi-pat',
+                description: 'PAT_MODE=credential 时的凭据 ID')
+        string(name: 'ENV_FILE_PATH', defaultValue: '',
+                description: 'KEY_MODE/PAT_MODE=file 时读取的 env 文件；留空=工作区/测试参数和key.env')
+        string(name: 'OUT_DIR', defaultValue: 'results',
+                description: '回执 JSON 输出目录')
+        booleanParam(name: 'DRY_RUN', defaultValue: false,
+                description: '只打印将执行的动作、不真正发请求；也不需要凭据')
+    }
+
+    stages {
+        // ====================================================================
+        stage('0-Plan 计划') {
+            steps {
+                script {
+                    if (isUnix()) { sh "rm -rf ${outDir()}" } else { bat "if exist ${outDir()} rmdir /s /q ${outDir()}" }
+                    echo """
+┌─ 渠道 / 型号   : ${val(params.CHANNEL)} / ${val(params.MODEL)}
+├─ 站点          : ${site()}  →  ${resolveBaseUrl()}
+├─ 分组          : ${groupsArg() ?: '(全部)'}
+├─ 模式          : ${isTrue(params.BASELINE) ? '官方基线（只录观测）' : '验收判定'}
+├─ heavy / wait  : ${isTrue(params.INCLUDE_HEAVY)} / ${isTrue(params.ALLOW_WAIT)}
+├─ 门禁线        : 通过率 ≥ ${val(params.MIN_PASS_RATE)}%
+├─ Key 来源      : ${keyMode()}（${isTrue(params.VIA_GATEWAY) ? '经网关' : '直连厂商'}）
+├─ 解释器        : ${pyExe()}
+└─ DRY_RUN       : ${isTrue(params.DRY_RUN)}
+"""
+                }
+            }
+        }
+
+        // ====================================================================
+        stage('1-SelfTest 离线自检') {
+            steps {
+                script {
+                    // 目录完整性 + 断言引擎，都不联网、不需凭据：先证明执行器本身没坏
+                    def rc1 = runPython("scripts/admission_vendor119_runner.py --self-test")
+                    def rc2 = runPython("scripts/admission_vendor119_runner.py --unit-test")
+                    if (rc1 != 0 || rc2 != 0) {
+                        error("离线自检失败：self-test=${rc1} unit-test=${rc2}")
+                    }
+                }
+            }
+        }
+
+        // ====================================================================
+        stage('2-Run 119 项执行') {
+            steps {
+                script {
+                    if (isTrue(params.DRY_RUN)) {
+                        echo 'DRY_RUN：跳过执行，只做计划预览。'
+                    } else {
+                        def bindings = []
+                        if (keyMode() == 'credential') {
+                            bindings << string(credentialsId: val(params.CRED_ID_KEY), variable: 'BOUND_KEY')
+                        }
+                        if (patMode() == 'credential') {
+                            bindings << string(credentialsId: val(params.CRED_ID_PAT), variable: 'BOUND_PAT')
+                        }
+                        def body = {
+                            withEnv(placeholderEnv() + credentialEnv()) {
+                                def rc = runPython(cmdArgs())
+                                writeFile file: "${outDir()}/exit_code.txt", text: "${rc}\n"
+                                if (rc == 3) { echo '执行器返回 3：存在未达标项（由门禁阶段定档）。' }
+                                else if (rc != 0) { error("执行器异常退出：${rc}（2=网络不可达/全部 BLOCK）") }
+                            }
+                        }
+                        if (bindings) {
+                            withCredentials(bindings) { body() }
+                        } else {
+                            body()
+                        }
+                    }
+                }
+            }
+        }
+
+        // ====================================================================
+        stage('3-Gate 判定') {
+            steps {
+                script {
+                    if (isTrue(params.DRY_RUN)) {
+                        echo 'DRY_RUN：跳过判定。'
+                    } else {
+                        def line = gateLine(readReceipt())
+                        if (!line) {
+                            error("没找到回执 ${receiptPath()}，判定无法进行。")
+                        }
+                        echo line
+                        def m = line.trim().split(/\s+/)
+                        def judged = m[1] as Integer
+                        def pass = m[2] as Integer
+                        def rate = m[3] as Double
+                        def overall = m[4]
+                        def gate = val(params.MIN_PASS_RATE) as Double
+                        if (isTrue(params.BASELINE)) {
+                            echo "基线模式：overall=${overall}，只归档不下结论（达标 ${pass}/${judged}）"
+                            currentBuild.result = 'SUCCESS'
+                        } else if (judged == 0) {
+                            currentBuild.result = 'UNSTABLE'
+                            echo '⚠️ 没有任何可判定项（全部 REC/GATED/SKIP）：检查分组、模型名与凭据。'
+                        } else if (rate >= gate) {
+                            currentBuild.result = 'SUCCESS'
+                            echo "✅ 通过率 ${rate}% ≥ 门禁 ${gate}%"
+                        } else {
+                            currentBuild.result = 'FAILURE'
+                            echo "❌ 通过率 ${rate}% < 门禁 ${gate}%"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: "${outDir()}/**", allowEmptyArchive: true, fingerprint: true
+        }
+    }
+}
+
+// ---- 参数与派生 -------------------------------------------------------------
+
+def val(Object o) {
+    return o == null ? '' : o.toString().trim()
+}
+
+def isTrue(Object o) {
+    return val(o).toLowerCase() == 'true'
+}
+
+def site() {
+    return val(params.SITE) ?: 'cn'
+}
+
+def resolveBaseUrl() {
+    def explicit = val(params.BASE_URL)
+    if (explicit) { return explicit }
+    switch (site()) {
+        case 'global': return 'https://pinducloud.cc'
+        case 'video':  return 'http://video.pinducloud.com.cn'
+        default:       return 'https://www.pinducloud.com.cn'
+    }
+}
+
+def outDir() {
+    return val(params.OUT_DIR) ?: 'results'
+}
+
+def receiptPath() {
+    def m = val(params.MODEL).replaceAll(/[^A-Za-z0-9._-]/, '_')
+    return "${outDir()}/vendor119_ch${val(params.CHANNEL)}_${m}.json"
+}
+
+def pyExe() {
+    def p = val(params.PYTHON_PATH)
+    if (p) { return p }
+    return isUnix() ? 'python3' : 'python'
+}
+
+def keyMode() {
+    def m = val(params.KEY_MODE).toLowerCase()
+    return m ? m : 'credential'
+}
+
+def patMode() {
+    def m = val(params.PAT_MODE).toLowerCase()
+    return m ? m : 'credential'
+}
+
+def envFilePath() {
+    def p = val(params.ENV_FILE_PATH)
+    return p ? p : "${env.WORKSPACE}/测试参数和key.env"
+}
+
+def groupsArg() {
+    return val(params.GROUPS)
+}
+
+// ---- 命令行 ----------------------------------------------------------------
+
+def cmdArgs() {
+    def a = ['--channel', val(params.CHANNEL) ?: '115',
+             '--model', val(params.MODEL) ?: 'kimi-k3',
+             '--catalog', 'scripts/admission_cases_vendor119.json',
+             '--out', receiptPath(),
+             '--summary',
+             '--timeout', val(params.TIMEOUT_SEC) ?: '180',
+             '--perf-samples', val(params.PERF_SAMPLES) ?: '5']
+    def g = groupsArg()
+    if (g) { a += ['--group', g] }
+    def base = resolveBaseUrl()
+    if (isTrue(params.VIA_GATEWAY)) {
+        a += ['--via-gateway']
+        if (val(params.BASE_URL)) { a += ['--base-url', base] }
+    } else {
+        a += ['--base-url', base]
+    }
+    if (isTrue(params.INCLUDE_HEAVY)) { a += ['--include-heavy'] }
+    if (isTrue(params.ALLOW_WAIT)) { a += ['--allow-wait'] }
+    if (isTrue(params.BASELINE)) { a += ['--record-baseline'] }
+    if (isTrue(params.DRY_RUN)) { a += ['--dry-run'] }
+    return a.join(' ')
+}
+
+// 参数 → 环境变量（脚本本来就认这些名字，源码零改动）
+def placeholderEnv() {
+    return [
+        "TARGET_CHANNEL_ID=${val(params.CHANNEL)}",
+        "CHANNEL_ID=${val(params.CHANNEL)}",
+        "MODEL_NAME=${val(params.MODEL)}",
+        "GATEWAY_URL=${resolveBaseUrl()}",
+        "PINDU_CN_BASE_URL=${resolveBaseUrl()}",
+        "PYTHONIOENCODING=utf-8"
+    ]
+}
+
+// 凭据 → 脚本认识的变量名（凭据变量本身只在 withCredentials 闭包内可见）
+def credentialEnv() {
+    def extra = []
+    def k = (keyMode() == 'credential') ? val(env.BOUND_KEY)
+                                        : (keyMode() == 'file' ? firstMatch(envFilePath(), ~/sk-[A-Za-z0-9_\-]{10,}/) : '')
+    def p = (patMode() == 'credential') ? val(env.BOUND_PAT)
+                                        : (patMode() == 'file' ? firstEnvValue(envFilePath(), ['PINDU_CN_PAT', 'NEWAPI_ADMIN_ACCESS_TOKEN', 'PINDU_PAT', 'PAT']) : '')
+    if (k) {
+        // 经网关时执行器要的是 NEWAPI_ADMIN_KEY（会自己拼渠道后缀）；直连时给它厂商 Key 名
+        extra += ["NEWAPI_ADMIN_KEY=${k}", "VENDOR115_KEY=${k}", "JX_KEY=${k}"]
+    }
+    if (p) {
+        extra += ["PINDU_CN_TOKEN=${p}", "NEWAPI_ADMIN_ACCESS_TOKEN=${p}"]
+    }
+    if (keyMode() == 'file' && !k) { echo "⚠️ ${envFilePath()} 里没找到 sk- 令牌，Key 为空。" }
+    return extra
+}
+
+// ---- 执行与取证 -------------------------------------------------------------
+
+def runPython(String args) {
+    def cmd = "${pyExe()} ${args}"
+    if (isUnix()) {
+        return sh(returnStatus: true, script: cmd)
+    }
+    return bat(returnStatus: true, script: cmd)
+}
+
+// 用 python 读回执并回一行 "GATE <可判定数> <达标数> <通过率> <overall>"
+def readReceipt() {
+    def py = """
+import json, sys
+p = r'''${receiptPath()}'''
+try:
+    d = json.load(open(p, encoding='utf-8'))
+except Exception:
+    print('')
+    sys.exit(0)
+c = d.get('counts') or {}
+ok = c.get('PASS', 0)
+bad = c.get('FAIL', 0)
+judged = ok + bad
+rate = round(ok * 100.0 / judged, 1) if judged else 0.0
+print("GATE %d %d %.1f %s" % (judged, ok, rate, d.get('overall', '?')))
+"""
+    def tmp = "${outDir()}/_gate.py"
+    writeFile file: tmp, text: py
+    def runner = "${pyExe()} ${tmp}"
+    if (isUnix()) {
+        return sh(returnStdout: true, script: runner).trim()
+    }
+    return bat(returnStdout: true, script: runner).trim()
+}
+
+// 从 readReceipt 的原始输出里挑出 GATE 行（Windows 的 bat 会把命令行本身也回显进来）
+def gateLine(String raw) {
+    if (!raw) { return '' }
+    def hits = raw.readLines().collect { it.trim() }.findAll { it.startsWith('GATE ') }
+    return hits ? hits[-1] : ''
+}
+
+def firstMatch(String path, java.util.regex.Pattern p) {    try {
+        def txt = readFile(path)
+        def m = txt =~ p
+        if (m.find()) { return m.group() }
+    } catch (e) {
+        echo "读取 ${path} 失败或不存在：${e.message}"
+    }
+    return ''
+}
+
+def firstEnvValue(String path, List names) {
+    try {
+        for (line in readFile(path).split('\n')) {
+            def t = line.trim()
+            if (!t || t.startsWith('#')) { continue }
+            def idx = t.indexOf('=')
+            if (idx <= 0) { continue }
+            def k = t.substring(0, idx).trim()
+            def v = t.substring(idx + 1).trim().replaceAll(/^["']|["']$/, '')
+            if (names.contains(k) && v) { return v }
+        }
+    } catch (e) {
+        echo "读取 ${path} 失败或不存在：${e.message}"
+    }
+    return ''
+}
