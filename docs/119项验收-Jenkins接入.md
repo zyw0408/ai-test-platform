@@ -132,7 +132,6 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
   「一致 / 偏差 / 不比对」三数打进构建日志。
 
 ## 7. 执行器环境（Jenkins agent 无 python）
-
 `vendor119-admission` 的 agent 是 **Debian 13 (trixie) 容器**，`PATH` 只有
 `/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`，
 **里面没有任何 python**（`python3` / `python` / `python3.x` 全部 not found，也没有 docker）。
@@ -174,7 +173,23 @@ $cfg = @{}; Get-Content .secrets\sankoutian.env | ForEach-Object { $l=$_.Trim();
 $env:SANKOUTIAN_TOKEN = $cfg['SANKOUTIAN_TOKEN']
 python scripts/admission_vendor119_runner.py --model kimi-k3.1-pro `
   --base-url $cfg['SANKOUTIAN_BASE_URL'] --key-env SANKOUTIAN_TOKEN `
+  --baseline-ref reports/2026-12/354_official_baseline.json `
   --summary --out reports/2026-12/jinzong_115_kimi-k3.1-pro.json
 ```
+
+### 8.1 报告版式（对齐《模型准出测试报告》）
+
+页面结构固定为五段，与星冕那套准出报告一致：
+
+1. 顶部渐变 header：标题 + 芯片（端点 / 模型 / 判定口径 / 比对基线 / 报告时间 / 用例清单 / 请求次数 / 耗时）
+2. 六张指标卡：用例总数 / 通过 / 未通过 / 跳过·未实测 / 通过率 / 与官方基线偏差
+3. 模块统计：按 P / C / M / R 四组画三段进度条（绿通过·红未通过·黄跳过）+ 分组合计
+4. 未通过用例速览：编号 + 标题 + 是否基线不一致，点号跳转
+5. 左树右详情：左侧静态用例树（锚点跳转，不依赖 JS），右侧每条用例一张卡 ——
+   `断言判断`（✓/✗ + 期望/实得）、`请求数据 / 响应数据`（左请求右响应 + 真实报文）、
+   `官方基线对照`（一致绿条 / 不一致差异表「字段 | 官方基线 | 本次实测」/ 不比对原因）
+
+生成：`python ci/build_official_report.py <回执.json> -o <页面.html> --title "<标题>"`，
+同目录产出同名 `.css`。
 
 
