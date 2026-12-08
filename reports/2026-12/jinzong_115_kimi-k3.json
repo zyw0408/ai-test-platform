@@ -1,0 +1,6446 @@
+{
+ "meta": {
+  "model": "kimi-k3",
+  "base_url": "https://sankoutian.xyz",
+  "key_source": "env:SANKOUTIAN_TOKEN",
+  "mode": "judge",
+  "started": "2026-12-08 15:25:05",
+  "finished": "2026-12-08 15:25:38",
+  "elapsed_s": 32.8,
+  "requests": 95,
+  "catalog": "admission_cases_vendor119.json",
+  "flags": {
+   "include_heavy": false,
+   "allow_wait": false,
+   "perf_samples": 5,
+   "only": "",
+   "group": ""
+  },
+  "note": "断言按报告验收标准判定；REC 只记录证据不下结论；GATED 表示被成本闸门拦住"
+ },
+ "counts": {
+  "GATED": 19,
+  "FAIL": 86,
+  "PASS": 2,
+  "REC": 6,
+  "ERROR": 1,
+  "SKIP": 5
+ },
+ "overall": "FAIL",
+ "report_agreement": {
+  "agree": 4,
+  "mismatch": [
+   {
+    "id": "C-001",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-003",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-004",
+    "mine": "达标",
+    "report": "未达标"
+   },
+   {
+    "id": "C-005",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-006",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-007",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-008",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-009",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-010",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-011",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-012",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-013",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-014",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-015",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-016",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-017",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-018",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-021",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-022",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-023",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-025",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-027",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-028",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-029",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-030",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-031",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-032",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-033",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-035",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-036",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-037",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-038",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-040",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-041",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-042",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-043",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-044",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-045",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-049",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-050",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-051",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-052",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-053",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-054",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-055",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-056",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-057",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-058",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-059",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-060",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-061",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-062",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-067",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-068",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-069",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-070",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-071",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-072",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-073",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-074",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-075",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-076",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-077",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-078",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-079",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-080",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-081",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-082",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-085",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-086",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-087",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-088",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-096",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "M-001",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "M-002",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "M-003",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "M-004",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "M-005",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "M-006",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "R-001",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "R-002",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "R-003",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "R-004",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "R-005",
+    "mine": "未达标",
+    "report": "达标"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "P-001",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "P-002",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-001",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725068843748838268d9d6qN9bgw9c)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "删掉 model 字段",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725066474865098268d9d65jJTJKSV",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725068843748838268d9d6qN9bgw9c)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 879,
+    "req_id": "202612080725066474865098268d9d65jJTJKSV",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725068843748838268d9d6qN9bgw9c)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725068843748838268d9d6qN9bgw9c)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-002",
+   "verdict": "PASS",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"field messages is required (request id: 202612080725070285507758268d9d6ETx56vjX)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "只发 model，不带 messages",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 0,
+     "roles": [],
+     "chars": 0,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "model"
+     ]
+    },
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725070285507758268d9d6ETx56vjX",
+    "err": "{\"message\": \"field messages is required (request id: 202612080725070285507758268d9d6ETx56vjX)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid_request\"}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 88,
+    "req_id": "202612080725070285507758268d9d6ETx56vjX",
+    "err": "{\"message\": \"field messages is required (request id: 202612080725070285507758268d9d6ETx56vjX)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid_request\"}",
+    "brief": "{\"error\": {\"message\": \"field messages is required (request id: 202612080725070285507758268d9d6ETx56vjX)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid_request\"}}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-003",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725075570674008268d9d6khfE7WRI)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "role=invalid_role",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "invalid_role"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725071180830288268d9d6aJjBWn89",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725075570674008268d9d6khfE7WRI)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 576,
+    "req_id": "202612080725071180830288268d9d6aJjBWn89",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725075570674008268d9d6khfE7WRI)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725075570674008268d9d6khfE7WRI)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-004",
+   "verdict": "PASS",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "404",
+     "actual": 404,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "不存在的模型，验收标准要求 404 且不回退",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-not-exists-20261208",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 404,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725076951161108268d9d6EiXqxeXh",
+    "err": "{\"code\": \"model_not_found\", \"message\": \"Model kimi-not-exists-20261208 is not configured for any group available to this request (request id: 202612080725076951161108268d9d6EiXqxeXh)\", \"type\": \"new_ap"
+   },
+   "http": {
+    "status": 404,
+    "ms": 96,
+    "req_id": "202612080725076951161108268d9d6EiXqxeXh",
+    "err": "{\"code\": \"model_not_found\", \"message\": \"Model kimi-not-exists-20261208 is not configured for any group available to this request (request id: 202612080725076951161108268d9d6EiXqxeXh)\", \"type\": \"new_api_error\"}",
+    "brief": "{\"error\": {\"code\": \"model_not_found\", \"message\": \"Model kimi-not-exists-20261208 is not configured for any group available to this request (request id: 202612080725076951161108268d9d6EiXqxeXh)\", \"type\": \"new_api_error\"}}"
+   },
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-005",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "temperature=1.0",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "temperature": 1.0
+     },
+     "keys": [
+      "messages",
+      "model",
+      "temperature"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725077835369788268d9d6lb1CJndw",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725085175950358268d9d6kejmDsdm)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 853,
+    "req_id": "202612080725077835369788268d9d6lb1CJndw",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725085175950358268d9d6kejmDsdm)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725085175950358268d9d6kejmDsdm)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-006",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "top_p=0.95",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "top_p": 0.95
+     },
+     "keys": [
+      "messages",
+      "model",
+      "top_p"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725086381404228268d9d6E8OjQWxa",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725086845179298268d9d67871aP0j)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 176,
+    "req_id": "202612080725086381404228268d9d6E8OjQWxa",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725086845179298268d9d67871aP0j)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725086845179298268d9d67871aP0j)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-007",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "n=1",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "n": 1
+     },
+     "keys": [
+      "messages",
+      "model",
+      "n"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725089152297948268d9d6Ubk7wTBk",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725093509210548268d9d6Y9evQZwS)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 640,
+    "req_id": "202612080725089152297948268d9d6Ubk7wTBk",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725093509210548268d9d6Y9evQZwS)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725093509210548268d9d6Y9evQZwS)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-008",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "presence_penalty=0",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "presence_penalty"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725094547654208268d9d6Dc4SV4eb",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725094994829268268d9d6LmdVfJRx)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 199,
+    "req_id": "202612080725094547654208268d9d6Dc4SV4eb",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725094994829268268d9d6LmdVfJRx)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725094994829268268d9d6LmdVfJRx)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-009",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "frequency_penalty=0",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "frequency_penalty",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725096651424188268d9d6dmdGE0iY",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725097107763358268d9d6gKEoG1zW)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 170,
+    "req_id": "202612080725096651424188268d9d6dmdGE0iY",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725097107763358268d9d6gKEoG1zW)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725097107763358268d9d6gKEoG1zW)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-010",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725098697140178268d9d63cnwEaCa)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "temperature 偏离固定值",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "temperature": 0.6
+     },
+     "keys": [
+      "messages",
+      "model",
+      "temperature"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725098233624508268d9d6ZKbmWtjZ",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725098697140178268d9d63cnwEaCa)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 175,
+    "req_id": "202612080725098233624508268d9d6ZKbmWtjZ",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725098697140178268d9d63cnwEaCa)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725098697140178268d9d63cnwEaCa)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-011",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725100519843108268d9d6EYjCFrjd)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "top_p 偏离固定值",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "top_p": 0.8
+     },
+     "keys": [
+      "messages",
+      "model",
+      "top_p"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725100055640248268d9d6LRKqVsYD",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725100519843108268d9d6EYjCFrjd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 183,
+    "req_id": "202612080725100055640248268d9d6LRKqVsYD",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725100519843108268d9d6EYjCFrjd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725100519843108268d9d6EYjCFrjd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-012",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725102274717388268d9d6sefN2XcJ)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "n=2",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "n": 2
+     },
+     "keys": [
+      "messages",
+      "model",
+      "n"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725101822670038268d9d6ijhLR7lI",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725102274717388268d9d6sefN2XcJ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 166,
+    "req_id": "202612080725101822670038268d9d6ijhLR7lI",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725102274717388268d9d6sefN2XcJ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725102274717388268d9d6sefN2XcJ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-013",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725104032523528268d9d6M61tKkiy)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "presence_penalty=0.5",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "presence_penalty"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725103563181948268d9d6KvBEYzge",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725104032523528268d9d6M61tKkiy)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 169,
+    "req_id": "202612080725103563181948268d9d6KvBEYzge",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725104032523528268d9d6M61tKkiy)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725104032523528268d9d6M61tKkiy)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-014",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725105986896448268d9d6O8HQEZzo)\", \"typ",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "frequency_penalty=0.5",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "frequency_penalty",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725105533791038268d9d6URrs5ELO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725105986896448268d9d6O8HQEZzo)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 197,
+    "req_id": "202612080725105533791038268d9d6URrs5ELO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725105986896448268d9d6O8HQEZzo)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725105986896448268d9d6O8HQEZzo)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-015",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=0",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "reasoning_effort=\"low\"",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "reasoning_effort"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725107290843288268d9d6gBsPmH9H",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725107754091288268d9d6dEO9xPlA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 168,
+    "req_id": "202612080725107290843288268d9d6gBsPmH9H",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725107754091288268d9d6dEO9xPlA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725107754091288268d9d6dEO9xPlA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-016",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=0",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "reasoning_effort=\"high\"",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "reasoning_effort"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725108968148178268d9d60GDgWZPI",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725109430561278268d9d6rIUfAynO)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 165,
+    "req_id": "202612080725108968148178268d9d60GDgWZPI",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725109430561278268d9d6rIUfAynO)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725109430561278268d9d6rIUfAynO)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-017",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=0",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "reasoning_effort=\"max\"",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "reasoning_effort"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725110505878538268d9d6gdzhxIC7",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725117810988738268d9d60mPJY6eD)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 856,
+    "req_id": "202612080725110505878538268d9d6gdzhxIC7",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725117810988738268d9d60mPJY6eD)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725117810988738268d9d60mPJY6eD)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-018",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=0",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "省略 reasoning_effort，默认档行为",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725121377775738268d9d6jFOFPUV8",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725121844041858268d9d6H3x4XXv6)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 413,
+    "req_id": "202612080725121377775738268d9d6jFOFPUV8",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725121844041858268d9d6H3x4XXv6)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725121844041858268d9d6H3x4XXv6)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-019",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "reasoning_effort=\"medium\"：项目口径按约定只记录渠道额外档位",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "reasoning_effort"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725123458790228268d9d6nHMFSfWx",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725123915850938268d9d6o6szD7ok)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 186,
+    "req_id": "202612080725123458790228268d9d6nHMFSfWx",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725123915850938268d9d6o6szD7ok)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725123915850938268d9d6o6szD7ok)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-020",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "reasoning_effort=\"none\"：项目口径按约定只记录渠道额外档位",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "reasoning_effort"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725125047621868268d9d6dmHwkBQk",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725125505867508268d9d6hzTAyV4K)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 166,
+    "req_id": "202612080725125047621868268d9d6dmHwkBQk",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725125505867508268d9d6hzTAyV4K)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725125505867508268d9d6hzTAyV4K)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-021",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "thinking={\"type\":\"disabled\"}",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "thinking": "{\"type\": \"disabled\"}"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "thinking"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725126681223698268d9d6KBYKzNlV",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725127981784178268d9d6JVKH2Yc2)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 254,
+    "req_id": "202612080725126681223698268d9d6KBYKzNlV",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725127981784178268d9d6JVKH2Yc2)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725127981784178268d9d6JVKH2Yc2)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-022",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "path",
+     "expect": "$.usage.completion_tokens le 16",
+     "actual": "MISSING",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "预算 16",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 46,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 16
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725130523588908268d9d61ixEwvT6",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725130983371908268d9d6px4DWSED)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 278,
+    "req_id": "202612080725130523588908268d9d61ixEwvT6",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725130983371908268d9d6px4DWSED)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725130983371908268d9d6px4DWSED)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-023",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "length",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "预算耗尽 → length",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 46,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 16
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725137993023338268d9d6km9cB2AG",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725138457465928268d9d6Iesh6wsx)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 774,
+    "req_id": "202612080725137993023338268d9d6km9cB2AG",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725138457465928268d9d6Iesh6wsx)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725138457465928268d9d6Iesh6wsx)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-024",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "默认上限 131072：需耗尽预算才能验证，只记录一次省略上限的调用",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 46,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725139944181328268d9d6hXoztRFX",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725144390755568268d9d6yUxWw3Ie)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 598,
+    "req_id": "202612080725139944181328268d9d6hXoztRFX",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725144390755568268d9d6yUxWw3Ie)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725144390755568268d9d6yUxWw3Ie)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-025",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "上限 1048576",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 1048576
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725145761419088268d9d64ForYdox",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725147055445798268d9d6aOrlDk6x)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 256,
+    "req_id": "202612080725145761419088268d9d64ForYdox",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725147055445798268d9d6aOrlDk6x)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725147055445798268d9d6aOrlDk6x)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-026",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "超上限 1：报告双方均 200，只记录边界行为",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 1048577
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725148345907018268d9d61UfrCU3h",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725148807873498268d9d6Ew3IvbHB)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 178,
+    "req_id": "202612080725148345907018268d9d61UfrCU3h",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725148807873498268d9d6Ew3IvbHB)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725148807873498268d9d6Ew3IvbHB)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-027",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "path",
+     "expect": "$.usage.completion_tokens le 16",
+     "actual": "MISSING",
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "length",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "旧字段 max_tokens=16",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 46,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_tokens": 16
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725150129252978268d9d6TukWIwXF",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725154941529318268d9d6GvRvAV2C)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 644,
+    "req_id": "202612080725150129252978268d9d6TukWIwXF",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725154941529318268d9d6GvRvAV2C)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725154941529318268d9d6GvRvAV2C)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-028",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sse_all_json",
+     "expect": "",
+     "actual": "json_events=0 bad=0",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725156531166078268d9d6ugdEquU4",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 598,
+    "req_id": "202612080725156531166078268d9d6ugdEquU4",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-029",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=0",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725163083627948268d9d6ceNHuRTN",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 498,
+    "req_id": "202612080725163083627948268d9d6ceNHuRTN",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-030",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "323",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 19,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725170931840358268d9d6dgsHqOB3",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 899,
+    "req_id": "202612080725170931840358268d9d6dgsHqOB3",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-031",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 46,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725176563487968268d9d6z1evW98e",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 172,
+    "req_id": "202612080725176563487968268d9d6z1evW98e",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-032",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sse_done",
+     "expect": "",
+     "actual": "None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725178196334758268d9d6GLTo4BSF",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 148,
+    "req_id": "202612080725178196334758268d9d6GLTo4BSF",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-033",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "min_usage",
+     "expect": "prompt_tokens 1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sum_usage",
+     "expect": "prompt_tokens completion_tokens total_tokens",
+     "actual": "None+None vs None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "include_usage=true",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream",
+      "stream_options"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725179733949068268d9d6wXZT5gzU",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 152,
+    "req_id": "202612080725179733949068268d9d6wXZT5gzU",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-034",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "省略/关闭用量：默认行为需官方对照，只记录",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream",
+      "stream_options"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725181253605518268d9d6clHi4F29",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 236,
+    "req_id": "202612080725181253605518268d9d6clHi4F29",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-035",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "abort",
+     "expect": "首段后断开且无 [DONE]",
+     "actual": "events=0 done=False",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "客户端主动断开，允许缺用量块",
+   "chain": null,
+   "perf": null,
+   "secs": 0.18,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-036",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "min_usage",
+     "expect": "prompt_tokens 1",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725185403393298268d9d6IUMJL1ik",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725185892264478268d9d6HtRWC3jk)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 150,
+    "req_id": "202612080725185403393298268d9d6IUMJL1ik",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725185892264478268d9d6HtRWC3jk)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725185892264478268d9d6HtRWC3jk)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-037",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "reasoning<=completion",
+     "expect": "rt ≤ ct",
+     "actual": "ct=None rt=None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "completion_tokens 含推理；若给 reasoning_tokens 应不超过 ct",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 1251,
+    "req_id": "202612080725186906418078268d9d6Vrb2Mn85",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725198139623428268d9d69cmFhcbf)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725198139623428268d9d69cmFhcbf)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725186906418078268d9d6Vrb2Mn85",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725198139623428268d9d69cmFhcbf)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 1.25,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-038",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sum_usage",
+     "expect": "prompt_tokens completion_tokens total_tokens",
+     "actual": "None+None vs None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725199424349878268d9d6L9hftR8I",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725203901608098268d9d6BlKBVlbT)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 557,
+    "req_id": "202612080725199424349878268d9d6L9hftR8I",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725203901608098268d9d6BlKBVlbT)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725203901608098268d9d6BlKBVlbT)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-039",
+   "verdict": "ERROR",
+   "asserts": [],
+   "note": "TypeError: Object of type object is not JSON serializable",
+   "trace": "                               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\python\\Lib\\json\\__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"D:\\python\\Lib\\json\\encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"D:\\python\\Lib\\json\\encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"D:\\python\\Lib\\json\\encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type object is not JSON serializable\n",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-040",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "path",
+     "expect": "$.choices[0].message.reasoning_content len_ge 1",
+     "actual": "MISSING",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725207600843488268d9d613OvHy3o",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725208051994458268d9d60JrKcCl3)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 160,
+    "req_id": "202612080725207600843488268d9d613OvHy3o",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725208051994458268d9d60JrKcCl3)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725208051994458268d9d60JrKcCl3)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-041",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "multi_turn_recall",
+     "expect": "次轮答出 KA-173869",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "assistant 历史带 reasoning_content 回传",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 181,
+    "req_id": "202612080725214592221578268d9d61sMvzcg1",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725215058255778268d9d6qyLVLhJs)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725215058255778268d9d6qyLVLhJs)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 3,
+     "roles": [
+      "user",
+      "assistant",
+      "user"
+     ],
+     "chars": 50,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725214592221578268d9d61sMvzcg1",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725215058255778268d9d6qyLVLhJs)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.72,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-042",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_json",
+     "expect": "",
+     "actual": "解析失败 Expecting value: line 1 column 1 (char 0)",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 33,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "response_format": "{\"type\": \"json_object\"}"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "response_format"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725216807726608268d9d6944Ub6nG",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725217278155898268d9d6Stb7OtFA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 200,
+    "req_id": "202612080725216807726608268d9d6944Ub6nG",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725217278155898268d9d6Stb7OtFA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725217278155898268d9d6Stb7OtFA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-043",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_json",
+     "expect": "",
+     "actual": "解析失败 Expecting value: line 1 column 1 (char 0)",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 33,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "response_format": "{\"type\": \"json_object\"}"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "response_format",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725218531333398268d9d6UUoNJk6K",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 169,
+    "req_id": "202612080725218531333398268d9d6UUoNJk6K",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-044",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_schema",
+     "expect": "{'type': 'object', 'properties': {'count': {'type': 'integer'}}, 'required': ['count'], 'additionalProperties': False}",
+     "actual": "解析失败 Expecting value: line 1 column 1 (char 0)",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 18,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "response_format": "{\"type\": \"json_schema\", \"json_schema\": {\"name\": \"count_obj\", \"strict\": true, \"schema\": {\"type\": \"object\", \"properties\": "
+     },
+     "keys": [
+      "messages",
+      "model",
+      "response_format"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725220433761968268d9d68JKSkfX0",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725225336892548268d9d6ngVN8zGr)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 637,
+    "req_id": "202612080725220433761968268d9d68JKSkfX0",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725225336892548268d9d6ngVN8zGr)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725225336892548268d9d6ngVN8zGr)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-045",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "非法 schema：官方拒绝，本脚本要求 400",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 9,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "response_format": "{\"type\": \"json_schema\", \"json_schema\": {\"name\": \"bad\", \"strict\": true, \"schema\": {\"type\": \"object\", \"properties\": {\"coun"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "response_format"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725226506127968268d9d6uj0qgQUO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725226978366778268d9d6DScp3D7o)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 152,
+    "req_id": "202612080725226506127968268d9d6uj0qgQUO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725226978366778268d9d6DScp3D7o)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725226978366778268d9d6DScp3D7o)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-046",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "partial_prefix",
+     "expect": "续写 DE 且不重复 ABC",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 154,
+    "req_id": "202612080725228051711778268d9d6J4HJ0vPK",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725228520908458268d9d6Sb9GR8P8)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725228520908458268d9d6Sb9GR8P8)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 2,
+     "roles": [
+      "assistant",
+      "user"
+     ],
+     "chars": 29,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725228051711778268d9d6J4HJ0vPK",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725228520908458268d9d6Sb9GR8P8)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.15,
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-047",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "partial_continue",
+     "expect": "从 6 续写、不重复前缀",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 202,
+    "req_id": "202612080725229561451968268d9d6o9tpQwvU",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725230018362608268d9d6okxfyCJI)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725230018362608268d9d6okxfyCJI)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 2,
+     "roles": [
+      "assistant",
+      "user"
+     ],
+     "chars": 36,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725229561451968268d9d6o9tpQwvU",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725230018362608268d9d6okxfyCJI)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.2,
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-048",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "partial_schema",
+     "expect": "拼接后通过严格 schema",
+     "actual": "{\"count\": / ['拼接后无法解析: Expecting value: line 1 column 10 (char 9)']",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 152,
+    "req_id": "202612080725231576533328268d9d6A2xInqQS",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725232040633858268d9d6PDvjxSSU)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725232040633858268d9d6PDvjxSSU)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 2,
+     "roles": [
+      "assistant",
+      "user"
+     ],
+     "chars": 32,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "response_format": "{\"type\": \"json_schema\", \"json_schema\": {\"name\": \"count_obj\", \"strict\": true, \"schema\": {\"type\": \"object\", \"properties\": "
+     },
+     "keys": [
+      "messages",
+      "model",
+      "response_format"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725231576533328268d9d6A2xInqQS",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725232040633858268d9d6PDvjxSSU)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.15,
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-049",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "A",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_not_has",
+     "expect": "|CUT|",
+     "actual": "",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 27,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "stop": "|CUT|"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "stop"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725233133921868268d9d6uVfDeiDU",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725237180433358268d9d6sjyZU7Og)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 517,
+    "req_id": "202612080725233133921868268d9d6uVfDeiDU",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725237180433358268d9d6sjyZU7Og)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725237180433358268d9d6sjyZU7Og)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-050",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_not_has",
+     "expect": "|CUT|",
+     "actual": "",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 27,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "stop": "[\"|MISS|\", \"|CUT|\"]"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "stop"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725238259554048268d9d6bfqBOW1m",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725240796569538268d9d6ODvgcQfG)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 377,
+    "req_id": "202612080725238259554048268d9d6bfqBOW1m",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725240796569538268d9d6ODvgcQfG)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725240796569538268d9d6ODvgcQfG)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-051",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "6 个停止词，上限 5",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "stop": "[\"<1>\", \"<2>\", \"<3>\", \"<4>\", \"<5>\", \"<6>\"]"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "stop"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725242065112618268d9d6Y1U99qom",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725243151492778268d9d6QfSS6ur7)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 214,
+    "req_id": "202612080725242065112618268d9d6Y1U99qom",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725243151492778268d9d6QfSS6ur7)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725243151492778268d9d6QfSS6ur7)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-052",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "33 字节停止词，上限 32",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "stop": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "stop"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725244447660538268d9d63YUj33e2",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725244918069178268d9d6B2tD6ETg)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 177,
+    "req_id": "202612080725244447660538268d9d63YUj33e2",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725244918069178268d9d6B2tD6ETg)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725244918069178268d9d6B2tD6ETg)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-053",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "logprobs",
+     "expect": "",
+     "actual": "absent",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "logprobs",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725246002059868268d9d62p5AOoxt",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725246460364818268d9d6dL8hwGgP)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 164,
+    "req_id": "202612080725246002059868268d9d62p5AOoxt",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725246460364818268d9d6dL8hwGgP)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725246460364818268d9d6dL8hwGgP)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-054",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "logprobs",
+     "expect": "",
+     "actual": "absent",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "logprobs",
+      "messages",
+      "model",
+      "top_logprobs"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725247613988658268d9d6TQbbt7wm",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725248077934258268d9d6RNJ4joyB)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 164,
+    "req_id": "202612080725247613988658268d9d6TQbbt7wm",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725248077934258268d9d6RNJ4joyB)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725248077934258268d9d6RNJ4joyB)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-055",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "top_logprobs 上限 20",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "logprobs",
+      "messages",
+      "model",
+      "top_logprobs"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725250548299828268d9d6lYuxNpYR",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725251129032578268d9d6SdD594hl)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 312,
+    "req_id": "202612080725250548299828268d9d6lYuxNpYR",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725251129032578268d9d6SdD594hl)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725251129032578268d9d6SdD594hl)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-056",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "prediction"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725252404759308268d9d6xMq5AEen",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725252861694198268d9d6hm0Ir3tz)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 163,
+    "req_id": "202612080725252404759308268d9d6xMq5AEen",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725252861694198268d9d6hm0Ir3tz)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725252861694198268d9d6hm0Ir3tz)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-057",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "safety_identifier"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725254054220938268d9d6WOw955H7",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725255387411148268d9d6vanDyv05)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 241,
+    "req_id": "202612080725254054220938268d9d6WOw955H7",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725255387411148268d9d6vanDyv05)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725255387411148268d9d6vanDyv05)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-058",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "PNG Base64 直传",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 17,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725258688110558268d9d6Gms3yQ3h",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725261177089558268d9d6MKrNXWYf)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 386,
+    "req_id": "202612080725258688110558268d9d6Gms3yQ3h",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725261177089558268d9d6MKrNXWYf)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725261177089558268d9d6MKrNXWYf)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-059",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "91357",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "多图顺序",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 19,
+     "images": 2,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725262694030368268d9d6kokXGS5u",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725269214425058268d9d6RAabI78d)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 797,
+    "req_id": "202612080725262694030368268d9d6kokXGS5u",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725269214425058268d9d6RAabI78d)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725269214425058268d9d6RAabI78d)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-060",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "图文联合",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 27,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725270444719538268d9d6Angwl8OO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725273095549568268d9d6WmqVKj0c)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 375,
+    "req_id": "202612080725270444719538268d9d6Angwl8OO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725273095549568268d9d6WmqVKj0c)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725273095549568268d9d6WmqVKj0c)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-061",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "vision_tokens",
+     "expect": "有图 prompt_tokens > 无图",
+     "actual": "无图=None 有图=None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 633,
+    "req_id": "202612080725275801017088268d9d6LOWicmQf",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725281030125248268d9d6PRL4vlo0)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725281030125248268d9d6PRL4vlo0)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 17,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725275801017088268d9d6LOWicmQf",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725281030125248268d9d6PRL4vlo0)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.79,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-062",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "图像流式回传",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 17,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725283074655738268d9d69PJX5T9N",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 509,
+    "req_id": "202612080725283074655738268d9d69PJX5T9N",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-063",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "文件 ID 引用（purpose=image 上传后 ms:// 引用）被报告口径排除在本轮范围外",
+   "report_verdict": "不适用"
+  },
+  {
+   "id": "C-064",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "视频文件 ID 引用（purpose=video）同样被报告口径排除",
+   "report_verdict": "不适用"
+  },
+  {
+   "id": "C-065",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "需真实 MP4 素材（含三个编号的视频），脚本不内建视频编码器",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-066",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "文件 API 删除：本轮未创建测试文件，无对象可删",
+   "report_verdict": "不适用"
+  },
+  {
+   "id": "C-067",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "公网 URL：官方不支持，要求 400",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 8,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725287188609308268d9d6Pc6UxvbX",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725287648551048268d9d61sbIN91A)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 164,
+    "req_id": "202612080725287188609308268d9d6Pc6UxvbX",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725287648551048268d9d61sbIN91A)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725287648551048268d9d61sbIN91A)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-068",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "SVG 输入应被拒绝",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 8,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725288847936468268d9d6DX3xmEcr",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725289297780388268d9d6Z38qkmId)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 202,
+    "req_id": "202612080725288847936468268d9d6DX3xmEcr",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725289297780388268d9d6Z38qkmId)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725289297780388268d9d6Z38qkmId)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-069",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "损坏的 base64",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 8,
+     "images": 1,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725290848323418268d9d61UqSNThO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725295108353418268d9d6eJ5BDDpg)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 532,
+    "req_id": "202612080725290848323418268d9d61UqSNThO",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725295108353418268d9d6eJ5BDDpg)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725295108353418268d9d6eJ5BDDpg)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-070",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_not_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "content 数组被序列化成字符串：不应识别为有效视觉输入",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 10637,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725296164592608268d9d66IQ536NV",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725299305739308268d9d618pWkA3p)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 426,
+    "req_id": "202612080725296164592608268d9d66IQ536NV",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725299305739308268d9d618pWkA3p)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725299305739308268d9d618pWkA3p)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-071",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "tool_called",
+     "expect": "get_status",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "auto"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725300427389758268d9d6RFbYde9o",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725300898867668268d9d6vbRK1afJ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 152,
+    "req_id": "202612080725300427389758268d9d6RFbYde9o",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725300898867668268d9d6vbRK1afJ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725300898867668268d9d6vbRK1afJ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-072",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "no_tool_calls",
+     "expect": "",
+     "actual": 0,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "none"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725301957049628268d9d61zr3IRiL",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725302456059818268d9d6ZfZQAiAF)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 168,
+    "req_id": "202612080725301957049628268d9d61zr3IRiL",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725302456059818268d9d6ZfZQAiAF)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725302456059818268d9d6ZfZQAiAF)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-073",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "tool_called",
+     "expect": "get_status",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725303639502848268d9d6o6PUKpYq",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725308210234168268d9d6Epv8Cb0L)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 569,
+    "req_id": "202612080725303639502848268d9d6o6PUKpYq",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725308210234168268d9d6Epv8Cb0L)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725308210234168268d9d6Epv8Cb0L)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-074",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "思考开启时强制指定函数应 400",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "{\"type\": \"function\", \"function\": {\"name\": \"get_status\"}}"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725309354636008268d9d6vcevqLLj",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725309826094318268d9d6wpUYhdEL)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 181,
+    "req_id": "202612080725309354636008268d9d6vcevqLLj",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725309826094318268d9d6wpUYhdEL)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725309826094318268d9d6wpUYhdEL)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-075",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "required 但未声明工具",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725311162350228268d9d6dU8Z2kx8",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725318143210568268d9d6nxCiGufA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 816,
+    "req_id": "202612080725311162350228268d9d6dU8Z2kx8",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725318143210568268d9d6nxCiGufA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725318143210568268d9d6nxCiGufA)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-076",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "finish",
+     "expect": "tool_calls",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 210,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.21,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-077",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "tool_call_id",
+     "expect": "非空 ID",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 210,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.0,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-078",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "tool_args",
+     "expect": "arguments 可解析且过 schema",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 210,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.0,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-079",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "tool_called",
+     "expect": "get_status",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "tool_args_schema",
+     "expect": "{'type': 'object', 'required': ['city'], 'properties': {'city': {'type': 'string'}}}",
+     "actual": "无 tool_calls",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "流式工具参数按 index 拼接",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "stream",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725322070274408268d9d6QSa7BgJl",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 224,
+    "req_id": "202612080725322070274408268d9d6QSa7BgJl",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-080",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "tool_name",
+     "expect": "get_status",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 210,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725319825172358268d9d65IOZ339U",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725320286234988268d9d6i7AKkZKc)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.0,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-081",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "tool_history",
+     "expect": "首轮有 tool_calls",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 566,
+    "req_id": "202612080725326799168698268d9d62uTHn40A",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725328091189848268d9d6ThtItbO6)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725328091189848268d9d6ThtItbO6)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725326799168698268d9d62uTHn40A",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725328091189848268d9d6ThtItbO6)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.57,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-082",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "tool_result_content",
+     "expect": "首轮有 tool_calls",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 169,
+    "req_id": "202612080725329350064148268d9d6Zq6mbvzT",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725329818544478268d9d6i2SMkskz)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725329818544478268d9d6i2SMkskz)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725329350064148268d9d6Zq6mbvzT",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725329818544478268d9d6i2SMkskz)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.17,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-083",
+   "verdict": "SKIP",
+   "asserts": [
+    {
+     "op": "multi_tool",
+     "expect": "两次调用",
+     "actual": 0,
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "模型未发起两次调用，无法验证关联",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 169,
+    "req_id": "202612080725331031545798268d9d6JFu5pfl3",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725331600792698268d9d6Bld6v7sV)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725331600792698268d9d6Bld6v7sV)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 55,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "tool_choice": "required"
+     },
+     "keys": [
+      "messages",
+      "model",
+      "tool_choice",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725331031545798268d9d6JFu5pfl3",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725331600792698268d9d6Bld6v7sV)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.17,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-084",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "dyn_tool",
+     "expect": "记录 system.tools 是否生效",
+     "actual": "status=503 calls=[]",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "报告称需按官方示例调整声明位置；本条只记录行为，不下结论",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 197,
+    "req_id": "202612080725333065493998268d9d6ATncFdcs",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725333526776978268d9d6MrLU94eL)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725333526776978268d9d6MrLU94eL)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 2,
+     "roles": [
+      "user",
+      "system"
+     ],
+     "chars": 52,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725333065493998268d9d6ATncFdcs",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725333526776978268d9d6MrLU94eL)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.2,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-085",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "dyn_tool_revoked",
+     "expect": "不再产生 tool_calls",
+     "actual": [],
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 417,
+    "req_id": "202612080725339612109988268d9d6REquSuCS",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725340063354178268d9d64Le3HSfa)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725340063354178268d9d64Le3HSfa)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 3,
+     "roles": [
+      "user",
+      "assistant",
+      "user"
+     ],
+     "chars": 59,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725339612109988268d9d6REquSuCS",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725340063354178268d9d64Le3HSfa)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.66,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-086",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "system 内同时带 tools 与 content",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 2,
+     "roles": [
+      "system",
+      "user"
+     ],
+     "chars": 50,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725342007507358268d9d6fJZT7hop",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725342479466768268d9d6r71p5cJk)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 225,
+    "req_id": "202612080725342007507358268d9d6fJZT7hop",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725342479466768268d9d6r71p5cJk)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725342479466768268d9d6r71p5cJk)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-087",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "工具缺 function.name",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "?"
+     ],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725343832688818268d9d622dQRt0F",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725344295811968268d9d6Z1yYysDY)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 186,
+    "req_id": "202612080725343832688818268d9d622dQRt0F",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725344295811968268d9d6Z1yYysDY)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725344295811968268d9d6Z1yYysDY)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-088",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "非法工具 schema",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "bad_tool"
+     ],
+     "params": {},
+     "keys": [
+      "messages",
+      "model",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725345427846308268d9d6VqxV7egQ",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725345889849558268d9d6JOpbcEtG)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 169,
+    "req_id": "202612080725345427846308268d9d6VqxV7egQ",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725345889849558268d9d6JOpbcEtG)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725345889849558268d9d6JOpbcEtG)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-089",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-090",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-091",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-092",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-093",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-094",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-095",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-096",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "finish",
+     "expect": "length",
+     "actual": null,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "预算压到 8，验证预算耗尽即 length",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 151,
+    "req_id": "202612080725347055461888268d9d6rvlrwOla",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725347508864238268d9d6yzDJ7Kud)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725347508864238268d9d6yzDJ7Kud)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 46,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 8
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725347055461888268d9d6rvlrwOla",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725347508864238268d9d6yzDJ7Kud)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "secs": 0.15,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-097",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-098",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-099",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-100",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-101",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-102",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-103",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-104",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-105",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-106",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "M-001",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "323",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/messages",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 19,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_tokens": 64
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725348569447298268d9d67yvCquz6",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725349067862488268d9d6zzmgmFZm) (request id: 2026120807253485"
+   },
+   "http": {
+    "status": 503,
+    "ms": 160,
+    "req_id": "202612080725348569447298268d9d67yvCquz6",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725349067862488268d9d6zzmgmFZm) (request id: 202612080725348569447298268d9d67yvCquz6)\"}",
+    "brief": "{\"error\": {\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725349067862488268d9d6zzmgmFZm) (request id: 20261208072534856944729826"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-002",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/messages",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 17,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_tokens": 64
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725350176095808268d9d6hZ7OErXO",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725353095440118268d9d6eR8yvN2Y) (request id: 2026120807253501"
+   },
+   "http": {
+    "status": 503,
+    "ms": 394,
+    "req_id": "202612080725350176095808268d9d6hZ7OErXO",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725353095440118268d9d6eR8yvN2Y) (request id: 202612080725350176095808268d9d6hZ7OErXO)\"}",
+    "brief": "{\"error\": {\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725353095440118268d9d6eR8yvN2Y) (request id: 20261208072535017609580826"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-003",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "messages_tool",
+     "expect": "首轮 tool_use",
+     "actual": "status=503 blocks=[]",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 503,
+    "ms": 159,
+    "req_id": "202612080725354125241958268d9d6zSzzt8TK",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725354587304018268d9d6JPvMXfMO) (request id: 202612080725354125241958268d9d6zSzzt8TK)\"}",
+    "brief": "{\"error\": {\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725354587304018268d9d6JPvMXfMO) (request id: 202612"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/messages",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 45,
+     "images": 0,
+     "tools": [
+      "get_status"
+     ],
+     "params": {
+      "max_tokens": 256
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model",
+      "tools"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725354125241958268d9d6zSzzt8TK",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725354587304018268d9d6JPvMXfMO) (request id: 2026120807253541"
+   },
+   "secs": 0.16,
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-004",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sse_done",
+     "expect": "",
+     "actual": "None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/messages",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 19,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_tokens": 64
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725355731599008268d9d6zlI2geSt",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 151,
+    "req_id": "202612080725355731599008268d9d6zlI2geSt",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-005",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "362880",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "effort=high；9! = 362880",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/messages",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 22,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_tokens": 512
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model",
+      "output_config"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725357529444648268d9d6XywkxvNs",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725361971350398268d9d6dVcTPXm7) (request id: 2026120807253575"
+   },
+   "http": {
+    "status": 503,
+    "ms": 586,
+    "req_id": "202612080725357529444648268d9d6XywkxvNs",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725361971350398268d9d6dVcTPXm7) (request id: 202612080725357529444648268d9d6XywkxvNs)\"}",
+    "brief": "{\"error\": {\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725361971350398268d9d6dVcTPXm7) (request id: 20261208072535752944464826"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-006",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "path",
+     "expect": "$.usage.input_tokens ge 1",
+     "actual": "MISSING",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "usage.input_tokens + 缓存读写",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/messages",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 7,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_tokens": 32
+     },
+     "keys": [
+      "max_tokens",
+      "messages",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725363118586018268d9d6IaDSIUXw",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725363586901018268d9d6w3ayLspi) (request id: 2026120807253631"
+   },
+   "http": {
+    "status": 503,
+    "ms": 155,
+    "req_id": "202612080725363118586018268d9d6IaDSIUXw",
+    "err": "{\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725363586901018268d9d6w3ayLspi) (request id: 202612080725363118586018268d9d6IaDSIUXw)\"}",
+    "brief": "{\"error\": {\"type\": \"model_not_found\", \"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725363586901018268d9d6w3ayLspi) (request id: 20261208072536311858601826"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-001",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "323",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/responses",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 0,
+     "roles": [],
+     "chars": 0,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "input",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725364733350948268d9d6sc7dJ4Va",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725365197939958268d9d6saQ580Th)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 165,
+    "req_id": "202612080725364733350948268d9d6sc7dJ4Va",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725365197939958268d9d6saQ580Th)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725365197939958268d9d6saQ580Th)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-002",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "362880",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/responses",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 0,
+     "roles": [],
+     "chars": 0,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "input",
+      "model",
+      "reasoning"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725368918342318268d9d6iBsehQx2",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725369378960378268d9d6ngQ9a4kZ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 414,
+    "req_id": "202612080725368918342318268d9d6iBsehQx2",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725369378960378268d9d6ngQ9a4kZ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725369378960378268d9d6ngQ9a4kZ)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-003",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_schema",
+     "expect": "{'type': 'object', 'properties': {'count': {'type': 'integer'}}, 'required': ['count'], 'additionalProperties': False}",
+     "actual": "解析失败 Expecting value: line 1 column 1 (char 0)",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/responses",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 0,
+     "roles": [],
+     "chars": 0,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "input",
+      "model",
+      "text"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725372539904868268d9d6KBnTuDOL",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725373860359598268d9d63jXRto8V)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 485,
+    "req_id": "202612080725372539904868268d9d6KBnTuDOL",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725373860359598268d9d63jXRto8V)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725373860359598268d9d63jXRto8V)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-004",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sse_done",
+     "expect": "",
+     "actual": "None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/responses",
+     "stream": true,
+     "model": "kimi-k3",
+     "messages": 0,
+     "roles": [],
+     "chars": 0,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "input",
+      "model",
+      "stream"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725376453084908268d9d6ZhqSWyBk",
+    "err": null
+   },
+   "http": {
+    "status": 503,
+    "ms": 298,
+    "req_id": "202612080725376453084908268d9d6ZhqSWyBk",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": null, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"\"}}], \"output_text\": \"\", \"stop_reason\": null, \"streamed\": true}"
+   },
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-005",
+   "verdict": "FAIL",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 503,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "sum_usage",
+     "expect": "input_tokens output_tokens total_tokens",
+     "actual": "None+None vs None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/responses",
+     "stream": false,
+     "model": "kimi-k3",
+     "messages": 0,
+     "roles": [],
+     "chars": 0,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "input",
+      "model"
+     ]
+    },
+    "status": 503,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "202612080725378279348898268d9d6jkXdlZlw",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725388226750088268d9d6LVt4l688)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_n"
+   },
+   "http": {
+    "status": 503,
+    "ms": 1123,
+    "req_id": "202612080725378279348898268d9d6jkXdlZlw",
+    "err": "{\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725388226750088268d9d6LVt4l688)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}",
+    "brief": "{\"error\": {\"message\": \"No available channel for model kimi-k3 under group admin_test1 (distributor) (request id: 202612080725388226750088268d9d6LVt4l688)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"model_not_found\"}"
+   },
+   "report_verdict": "达标"
+  }
+ ]
+}

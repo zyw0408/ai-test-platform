@@ -137,3 +137,28 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
 这两个凭据目前在 Jenkins 上**不存在**（404），所以只能先跑 `DRY_RUN`；要真跑，二选一：
 建这两个凭据，或用 `KEY_MODE=file` + `ENV_FILE_PATH` 指向工作区里的 env 文件。
 
+## 8. 报告命名与产物（金总测试脚本）
+
+对外统一叫 **金总测试脚本**，内部文件名保持不变（流水线按路径引用，改名会断）：
+
+| 对象 | 显示名 | 回执 / 页面 |
+| :--- | :--- | :--- |
+| 166 官方基线 | 金总测试脚本 · kimi-k3 官方接口实测记录 | `reports/2026-12/166_official_baseline.{json,html}` |
+| 354 官方基线 | 金总测试脚本 · kimi-k3.1-pro 官方接口实测记录 | `reports/2026-12/354_official_baseline.{json,html}` |
+| 115 第三方（K3.1 Pro） | 金总测试脚本 · kimi-k3.1-pro 第三方接口（渠道 115） | `reports/2026-12/jinzong_115_kimi-k3.1-pro.{json,html}` |
+| 115 第三方（K3） | 金总测试脚本 · kimi-k3 第三方接口（渠道 115） | `reports/2026-12/jinzong_115_kimi-k3.{json,html}` |
+
+HTML 不入库，由 `ci/build_official_report.py` 在构建时现渲染（`4-Publish 报告` 阶段），
+样式走外部 `.css` —— Jenkins 归档视图的 CSP 是 `style-src 'self'`，内联 style 和脚本都会被掐。
+
+渠道 115 的第三方接口直连（不走品度网关，因为网关侧 `-115` 钉住目前返回 404）：
+
+```powershell
+$cfg = @{}; Get-Content .secrets\sankoutian.env | ForEach-Object { $l=$_.Trim(); if($l -and -not $l.StartsWith('#') -and $l.Contains('=')){ $i=$l.IndexOf('='); $cfg[$l.Substring(0,$i)]=$l.Substring($i+1) } }
+$env:SANKOUTIAN_TOKEN = $cfg['SANKOUTIAN_TOKEN']
+python scripts/admission_vendor119_runner.py --model kimi-k3.1-pro `
+  --base-url $cfg['SANKOUTIAN_BASE_URL'] --key-env SANKOUTIAN_TOKEN `
+  --summary --out reports/2026-12/jinzong_115_kimi-k3.1-pro.json
+```
+
+

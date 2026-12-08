@@ -217,12 +217,26 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
         stage('4-Publish 报告') {
             steps {
                 script {
-                    // 官方基线报告在构建时现渲染：仓库只存回执 JSON + 生成脚本，
+                    // 报告统一叫「金总测试脚本」，在构建时现渲染：仓库只存回执 JSON + 生成脚本，
                     // 不提交 140KB 生成物，样式改动也不必重新灌一遍产物。
-                    for (String n in ['166_official_baseline', '354_official_baseline']) {
-                        if (fileExists("reports/2026-12/${n}.json")) {
-                            def rcR = runPython("ci/build_official_report.py reports/2026-12/${n}.json -o reports/2026-12/${n}.html")
-                            echo "渲染 ${n}.html → rc=${rcR}"
+                    def reports = [
+                        [src: 'reports/2026-12/166_official_baseline.json',
+                         out: 'reports/2026-12/166_official_baseline.html',
+                         ttl: '金总测试脚本 · kimi-k3 官方接口实测记录'],
+                        [src: 'reports/2026-12/354_official_baseline.json',
+                         out: 'reports/2026-12/354_official_baseline.html',
+                         ttl: '金总测试脚本 · kimi-k3.1-pro 官方接口实测记录'],
+                        [src: 'reports/2026-12/jinzong_115_kimi-k3.1-pro.json',
+                         out: 'reports/2026-12/jinzong_115_kimi-k3.1-pro.html',
+                         ttl: '金总测试脚本 · kimi-k3.1-pro 第三方接口（渠道 115）'],
+                        [src: 'reports/2026-12/jinzong_115_kimi-k3.json',
+                         out: 'reports/2026-12/jinzong_115_kimi-k3.html',
+                         ttl: '金总测试脚本 · kimi-k3 第三方接口（渠道 115）'],
+                    ]
+                    for (def r in reports) {
+                        if (fileExists(r.src)) {
+                            def rcR = runPython("ci/build_official_report.py ${r.src} -o ${r.out} --title \"${r.ttl}\"")
+                            echo "渲染 ${r.out} → rc=${rcR}"
                         }
                     }
                     publishHTML(target: [
@@ -231,7 +245,15 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                         keepAll              : true,
                         reportDir            : 'reports/2026-12',
                         reportFiles          : '166_official_baseline.html,354_official_baseline.html',
-                        reportName           : '官方基线（166 / 354）'
+                        reportName           : '金总测试脚本 · 官方基线（166 / 354）'
+                    ])
+                    publishHTML(target: [
+                        allowMissing         : true,
+                        alwaysLinkToLastBuild: true,
+                        keepAll              : true,
+                        reportDir            : 'reports/2026-12',
+                        reportFiles          : 'jinzong_115_*.html',
+                        reportName           : '金总测试脚本 · 渠道 115'
                     ])
                     if (!isTrue(params.DRY_RUN)) {
                         publishHTML(target: [
@@ -240,7 +262,7 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                             keepAll              : true,
                             reportDir            : outDir(),
                             reportFiles          : 'vendor119_ch*.html',
-                            reportName           : '本次 119 项验收'
+                            reportName           : '金总测试脚本 · 本次 119 项验收'
                         ])
                     }
                 }

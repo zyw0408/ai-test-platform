@@ -69,7 +69,7 @@ h2.group .gsub{font-size:12px;color:#6b7280;font-weight:400;margin-left:8px}
 table.kv{width:100%;border-collapse:collapse}
 table.kv td{border:1px solid #eef0f3;padding:3px 8px;font-size:12px;vertical-align:top;word-break:break-word}
 table.kv td.k{width:42%;color:#475569;background:#f8fafc;white-space:nowrap}
-pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto;line-height:1.5}
+pre{background:#f8fafc;color:#334155;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto;line-height:1.5}
 pre.mono-light{background:#f8fafc;color:#334155;border:1px solid #e5e7eb}
 .obs{padding:12px 16px;border-top:1px solid #eef0f3;background:#fcfdff}
 .obs h4{font-size:12px;color:#64748b;margin-bottom:8px}
@@ -293,7 +293,7 @@ def main() -> int:
         '<link rel="stylesheet" href="' + Path(args.out or src.with_suffix('.html')).with_suffix('.css').name + '">',
         "</head><body><div class='wrap'>",
         "<header class='top'>",
-        f"<h1>{esc(title)}<span class='sub'>119 项 · 只记录官方接口真实表现</span></h1>",
+        f"<h1>{esc(title)}<span class='sub'>119 项 · 只记录接口真实返回</span></h1>",
         "<div class='meta-chips'>",
         f"<div class='chip'>端点 <b>{esc(base)}</b></div>",
         f"<div class='chip'>模型 <b>{esc(model)}</b></div>",
@@ -379,7 +379,7 @@ def main() -> int:
 
     out.append(
         f"<footer>数据来源 {esc(src.name)} · 由 ci/build_official_report.py 生成 · "
-        f"所有字段为官方接口原样返回的观测值</footer>"
+        f"所有字段为接口原样返回的观测值</footer>"
     )
     out.append("</div></body></html>")
 
