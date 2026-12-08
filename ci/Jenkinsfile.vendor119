@@ -143,10 +143,10 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
                         echo 'DRY_RUN：跳过执行，只做计划预览。'
                     } else {
                         def bindings = []
-                        if (keyMode() == 'credential') {
+                        if (keyMode() == 'credential' && credExists(val(params.CRED_ID_KEY))) {
                             bindings << string(credentialsId: val(params.CRED_ID_KEY), variable: 'BOUND_KEY')
                         }
-                        if (patMode() == 'credential') {
+                        if (patMode() == 'credential' && credExists(val(params.CRED_ID_PAT))) {
                             bindings << string(credentialsId: val(params.CRED_ID_PAT), variable: 'BOUND_PAT')
                         }
                         def body = {
@@ -401,6 +401,19 @@ fi
 def keyMode() {
     def m = val(params.KEY_MODE).toLowerCase()
     return m ? m : 'credential'
+}
+
+/** 凭据不存在时不要让整个 stage 炸掉：探一下，不存在就退回 ENV_FILE/占位符注入。 */
+def credExists(String id) {
+    if (!id) { return false }
+    def ok = false
+    try {
+        withCredentials([string(credentialsId: id, variable: 'PROBE_CRED')]) { ok = true }
+    } catch (err) {
+        echo "⚠️ 凭据 ${id} 不存在，改用 ENV_FILE / 占位符注入"
+        ok = false
+    }
+    return ok
 }
 
 def patMode() {
