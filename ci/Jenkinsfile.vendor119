@@ -72,6 +72,22 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) { sh "rm -rf ${outDir()}" } else { bat "if exist ${outDir()} rmdir /s /q ${outDir()}" }
+                    // 环境自证：agent 里到底有没有 python、PATH 长什么样，打一次省得反复猜
+                    if (isUnix()) {
+                        sh(returnStatus: true, script: '''
+echo "== PATH =="; echo "$PATH"
+echo "== OS =="; head -2 /etc/os-release 2>/dev/null || true
+echo "== python 候选 =="
+for c in python3 python python3.12 python3.11 /usr/bin/python3 /usr/local/bin/python3; do
+  if command -v "$c" >/dev/null 2>&1; then echo "  OK   $c -> $(command -v $c) [$(python3 --version 2>&1 || python --version 2>&1)]"
+  else echo "  --   $c 不在 PATH"; fi
+done
+ls -1 /usr/bin 2>/dev/null | grep -i '^python' | head -5 || echo "  /usr/bin 下没有 python*"
+echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2>/dev/null | head -5
+''')
+                    } else {
+                        bat(returnStatus: true, script: 'where python')
+                    }
                     echo """
 ┌─ 渠道 / 型号   : ${val(params.CHANNEL)} / ${val(params.MODEL)}
 ├─ 站点          : ${site()}  →  ${resolveBaseUrl()}
@@ -210,10 +226,19 @@ def receiptPath() {
     return "${outDir()}/vendor119_ch${val(params.CHANNEL)}_${m}.json"
 }
 
+// 解释器不再硬编码 python3：Jenkins agent 上不一定叫这个名字
+// （vendor119-admission build #1 就死在 `python3: not found`）。
+// 优先级：显式参数 > 逐个 command -v 探测 > python3（探测全失败时的兜底，报错信息最直观）。
 def pyExe() {
     def p = val(params.PYTHON_PATH)
     if (p) { return p }
-    return isUnix() ? 'python3' : 'python'
+    if (!isUnix()) { return 'python' }
+    for (c in ['python3', 'python3.12', 'python3.11', 'python3.10', 'python3.9',
+               'python', '/usr/bin/python3', '/usr/local/bin/python3']) {
+        def rc = sh(returnStatus: true, script: "command -v ${c} >/dev/null 2>&1")
+        if (rc == 0) { return c }
+    }
+    return 'python3'
 }
 
 def keyMode() {
