@@ -14,10 +14,10 @@
 
 用例分级（由目录里的 `disposition` 决定，任何脚本都不许改）：
 
-- `exec` 96 项 —— 默认就跑。
+- `exec` 97 项 —— 默认就跑。
 - `heavy` 15 项 —— 长上下文 / 缓存 / 性能采样，**有真实费用**，必须 `INCLUDE_HEAVY=true`。
 - `wait` 4 项 —— 长等待（单条最长 420s），必须 `ALLOW_WAIT=true`。
-- `skip` 4 项 —— 需官方基线或特定素材，本地不可判，永远 SKIP。
+- `skip` 3 项 —— 报告口径记「不适用」（文件 ID 引用 / 删除文件合同项），本地不可判，永远 SKIP。
 
 ## 2. 三种跑法
 
@@ -78,6 +78,13 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
 | `KEY_MODE` / `CRED_ID_KEY` | credential / `newapi-admin-key` | 凭据来源；`file` 时从 `ENV_FILE_PATH` 抓 `sk-` |
 | `PAT_MODE` / `CRED_ID_PAT` | credential / `newapi-pat` | PAT 来源 |
 | `OUT_DIR` | results | 回执 JSON 与服务端日志归档目录 |
+| `BASELINE_REF` | 空=按 `MODEL` 自动选 | `kimi-k3`→`166_official_baseline.json`，`kimi-k3.1-pro`→`354_official_baseline.json`；写 `none` 关掉比对 |
+| `BASELINE_GATE` / `BASELINE_MAX_DIFF` | off / 0 | 偏差是否影响档位；`hard` 超阈值判 FAILURE |
+| `RENDER_ONLY` | false | 只渲染 4 份页面，不跑用例（改样式或并完基线后用，秒级、零费用） |
+| `CONCURRENCY` | 6 | 用例级并发；缓存链 C-097/098/099/104 与工具链 C-073/076/077/078/080 自动绑成串行单元 |
+| `TIMEOUT_SEC` / `PERF_SAMPLES` | 180 / 5 | 单请求超时秒数 / 性能采样次数（仅 heavy） |
+| `RESUME` | false | 断点续跑：沿用已有回执判定，只重跑 BLOCK/ERROR/GATED |
+| `DRY_RUN` | false | 只打印动作不发请求（无需凭据） |
 
 密钥口径与主线一致：**永不进命令行**，只以环境变量注入（`NEWAPI_ADMIN_KEY` / `VENDOR115_KEY` /
 `JX_KEY` / `PINDU_CN_TOKEN`），控制台自动打码。
@@ -131,7 +138,41 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
 - Jenkins 侧对应参数 `BASELINE_REF` / `BASELINE_GATE` / `BASELINE_MAX_DIFF`，判定阶段会把
   「一致 / 偏差 / 不比对」三数打进构建日志。
 
-## 7. 执行器环境（Jenkins agent 无 python）
+### 6.2 断言以官方实测为准（2026-12 起）
+
+两个官方模型各自采一份基线，把"官方到底怎么回"当成断言的唯一依据：
+
+| 基线文件 | 模型 | 采集方式 |
+| :--- | :--- | :--- |
+| `reports/2026-12/166_official_baseline.json` | kimi-k3 | `--via-gateway --channel 166 --record-baseline --include-heavy --allow-wait` |
+| `reports/2026-12/354_official_baseline.json` | kimi-k3.1-pro | `--via-gateway --channel 354 --record-baseline --group P,C,M,R` |
+
+按官方实测改过的断言（原来照报告抄，官方并不这么回）：
+
+- `C-001` 删 `model` 字段：官方返回 **200**（网关补 model），期望从 400 改成 200。
+- `C-004` 不存在的模型：官方返回 **400**（不是报告写的 404），期望改 400 并校验 error 对象。
+- `C-048` partial + 严格 schema：官方可能直接回整段 JSON 而不是续写片段，判分改为"拼接或整段能过 schema"即达标。
+- 所有请求遇 **429** 自动退避重试（`Retry-After` 或 8s/16s，最多 3 次），限流不再污染基线。
+
+两条踩过的坑，别再踩：
+
+1. **网关必须 https**。`http://www.pinducloud.com.cn` 对 `/v1/chat/completions` 一律 404
+   （`{"message": "Invalid URL (GET /v1/chat/completions)"}`），用 http 采出来的基线整轮 404、全部报废 —— 166 首版基线就是这么废的。
+2. `PINDU_GATEWAY` 环境变量优先于默认值；Jenkins agent 上没设就必须靠 runner 默认的 https。
+
+### 6.3 并发与断点续跑
+
+长跑（含 heavy / TTL 等待）中途掉线不再从头再来：
+
+- `--concurrency N`（Jenkins 参数 `CONCURRENCY`，默认 6）：用例级并发。共用 `ctx.memo` 的用例自动绑成同一串行单元
+  —— 缓存链 `C-097/098/099/104`、工具链 `C-073/076/077/078/080`；每个单元独占 `Client` 与 `Ctx`，
+  `requests.Session` 不跨线程共享。实测 354 全量从 543s 降到 387s（网络抖动另计）。
+- `--resume`（Jenkins 参数 `RESUME`）：若 `--out` 已有回执，`PASS/FAIL/REC/SKIP` 一律沿用，只重跑
+  `BLOCK/ERROR/GATED`，跑完按目录顺序合并回同一份回执，`meta.requests` 累加。回执读不回来就整轮重跑。
+- 429 / 连接重置 / 读超时都在 `Client._open()` 里退避重试（6/12/24s，429 优先遵 `Retry-After`），
+  并发打满时单元级还会再等 15s/30s 重测一次，避免把限流写进基线。
+
+
 `vendor119-admission` 的 agent 是 **Debian 13 (trixie) 容器**，`PATH` 只有
 `/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`，
 **里面没有任何 python**（`python3` / `python` / `python3.x` 全部 not found，也没有 docker）。
@@ -151,6 +192,10 @@ Job 类型 **Pipeline script from SCM**（与主线同仓库）：
 凭据 `newapi-admin-key`（值为 `sk-` 开头的模型调用 Key），`PAT_MODE=credential` 要求 `newapi-pat`。
 这两个凭据目前在 Jenkins 上**不存在**（404），所以只能先跑 `DRY_RUN`；要真跑，二选一：
 建这两个凭据，或用 `KEY_MODE=file` + `ENV_FILE_PATH` 指向工作区里的 env 文件。
+
+## 7. 执行器环境（Jenkins agent 无 python）
+
+endor119-admission 的 agent 是 **Debian 13 (trixie) 容器**，PATH 里没有任何 python；流水线 BOOTSTRAP_PY=true 时用 uv 现场装一个到 $HOME/.local，见下方历史记录。
 
 ## 8. 报告命名与产物（金总测试脚本）
 
