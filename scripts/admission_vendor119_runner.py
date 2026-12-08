@@ -1575,7 +1575,7 @@ def fn_c100(ctx: Ctx) -> dict:
     time.sleep(wait)
     r2 = ctx.chat([{"role": "user", "content": prefix + "\n\n问题：这是第几句话？只回答一个数字。"}],
                   timeout=300)
-    if r2.status in (0, None) and r2.err:          # 慢档超时 → 重试一次
+    if r2.status in (0, None) and r2.error:          # 慢档超时 → 重试一次
         r2 = ctx.chat([{"role": "user", "content": prefix + "\n\n问题：这是第几句话？只回答一个数字。"}],
                       timeout=300)
     h2, w2 = _cache_hit(r2), _cache_write(r2)
@@ -1607,7 +1607,7 @@ def fn_c101(ctx: Ctx) -> dict:
     wait = min(ctx.args.max_wait, 375)
     time.sleep(wait)
     r2 = ctx.cli.post("/v1/chat/completions", body2, timeout=300)
-    if r2.status in (0, None) and r2.err:          # 超时/连接失败 → 重试一次
+    if r2.status in (0, None) and r2.error:          # 超时/连接失败 → 重试一次
         r2 = ctx.cli.post("/v1/chat/completions", body2, timeout=300)
     h2 = _cache_hit(r2)
     unsupported = r1.status in (400, 404, 422) or r2.status in (400, 404, 422)

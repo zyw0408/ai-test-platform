@@ -67,15 +67,113 @@
  "cases": [
   {
    "id": "P-001",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "ttft/1k",
+     "expect": "≤ 官方 2115.15 + 2000",
+     "actual": 2715.1,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "ttft/8k",
+     "expect": "≤ 官方 3526.36 + 2000",
+     "actual": 3717.9,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "ttft/32k",
+     "expect": "≤ 官方 6034.82 + 2000",
+     "actual": 3310.3,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "官基线取自报告第 2 页对照表（非本次实测）",
+   "chain": null,
+   "perf": {
+    "1k": {
+     "samples": 5,
+     "valid": 5,
+     "ttft_p50": 2715.0542000017595,
+     "first_text_p50": 4802.661300000182,
+     "tpot_p50": 11.080499999990392
+    },
+    "8k": {
+     "samples": 5,
+     "valid": 5,
+     "ttft_p50": 3717.890799998713,
+     "first_text_p50": 5022.318399998767,
+     "tpot_p50": 10.498609722230025
+    },
+    "32k": {
+     "samples": 5,
+     "valid": 5,
+     "ttft_p50": 3310.296700001345,
+     "first_text_p50": 4452.681599999778,
+     "tpot_p50": 7.401861835746061
+    }
+   },
+   "secs": 154.3,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "P-002",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "tpot/1k",
+     "expect": "≤ 官方 15.76 + 20",
+     "actual": 12.57,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "tpot/8k",
+     "expect": "≤ 官方 12.21 + 20",
+     "actual": 11.12,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "tpot/32k",
+     "expect": "≤ 官方 11.65 + 20",
+     "actual": 9.31,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": {
+    "1k": {
+     "samples": 5,
+     "valid": 5,
+     "ttft_p50": 3504.5178000000305,
+     "first_text_p50": 6528.121100000135,
+     "tpot_p50": 12.565439393945395
+    },
+    "8k": {
+     "samples": 5,
+     "valid": 5,
+     "ttft_p50": 7435.539300000528,
+     "first_text_p50": 9966.782600000442,
+     "tpot_p50": 11.124398994975286
+    },
+    "32k": {
+     "samples": 5,
+     "valid": 5,
+     "ttft_p50": 3124.174900003709,
+     "first_text_p50": 4799.0723000039,
+     "tpot_p50": 9.310899497461435
+    }
+   },
+   "secs": 207.35,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-001",
@@ -5852,45 +5950,469 @@
   },
   {
    "id": "C-089",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "R3Q-162508",
+     "actual": "R3Q-162508",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "约 131072 输入 token，检索编号 R3Q-162508",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 262201,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 1024
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"请阅读下面这段长材料，读完只回答：材料最开头出现的编号是什么？只回答编号本身。\\n\\n材料标识 R3Q-162508\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 122453,
+     "completion_tokens": 81,
+     "total_tokens": 122534,
+     "details.cache_write_tokens": 122368
+    },
+    "content_len": 10,
+    "content_head": "R3Q-162508",
+    "reasoning_len": 280,
+    "reasoning_head": "I should respond only the identifier at the very beginning material. User Chines",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "73545800786704c7b6924e25bde271f3, 8d79188682e08b9535724ea1cb79417e",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 7935,
+    "req_id": "73545800786704c7b6924e25bde271f3, 8d79188682e08b9535724ea1cb79417e",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d7b2295d9c9c4b45a3a1\", \"object\": \"chat.completion\", \"created\": 1796724658, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"R3Q-162508\", \"reasoning_cont",
+    "body": "{\"id\":\"chatcmpl-6b17d7b2295d9c9c4b45a3a1\",\"object\":\"chat.completion\",\"created\":1796724658,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"R3Q-162508\",\"reasoning_content\":\"I should respond only the identifier at the very beginning material. User Chinese: read material, answer number at very beginning only. Material begins \\\"材料标识 R3Q-162508\\\". I'll output R3Q-162508 exactly. Ensure no extra. I have huge repeated text but straightforward. Respond only.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":122453,\"completion_tokens\":81,\"total_tokens\":122534,\"completion_tokens_details\":{\"reasoning_tokens\":62},\"prompt_tokens_details\":{\"cache_write_tokens\":122368}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-090",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "R3Q-162508",
+     "actual": "R3Q-162508",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "约 524288 输入 token，检索编号 R3Q-162508",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 1048633,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 1024
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"请阅读下面这段长材料，读完只回答：材料最开头出现的编号是什么？只回答编号本身。\\n\\n材料标识 R3Q-162508\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 489484,
+     "completion_tokens": 99,
+     "total_tokens": 489583,
+     "cached_tokens": 122368,
+     "details.cached_tokens": 122368,
+     "details.cache_write_tokens": 367104
+    },
+    "content_len": 10,
+    "content_head": "R3Q-162508",
+    "reasoning_len": 277,
+    "reasoning_head": "I need respond only identifier itself. Should carefully read user asks Chinese: ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "b3b1f99369e8ceed2f6c652233fcb5ad, 12f7a3c04e8abd56109814ac85fdcb2e",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 23423,
+    "req_id": "b3b1f99369e8ceed2f6c652233fcb5ad, 12f7a3c04e8abd56109814ac85fdcb2e",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d7bdc90285a99fe3fe55\", \"object\": \"chat.completion\", \"created\": 1796724686, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"R3Q-162508\", \"reasoning_cont",
+    "body": "{\"id\":\"chatcmpl-6b17d7bdc90285a99fe3fe55\",\"object\":\"chat.completion\",\"created\":1796724686,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"R3Q-162508\",\"reasoning_content\":\"I need respond only identifier itself. Should carefully read user asks Chinese: \\\"请阅读下面这段长材料，读完只回答：材料最开头出现的编号是什么？只回答编号本身。\\\" Material begins \\\"材料标识 R3Q-162508\\\". Should output R3Q-162508 exactly. No extra. I have huge context but straightforward. Make sure hyphen standard. Respond.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":489484,\"completion_tokens\":99,\"total_tokens\":489583,\"cached_tokens\":122368,\"completion_tokens_details\":{\"reasoning_tokens\":78},\"prompt_tokens_details\":{\"cached_tokens\":122368,\"cache_write_tokens\":367104}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-091",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "约 1M 输入，近窗口检索（head）",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 2088047,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 64
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"阅读材料后只回答：材料最开头出现的编号是什么？只回答编号。\\n\\n材料标识 J7F-840219\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换"
+    },
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 974584,
+     "completion_tokens": 64,
+     "total_tokens": 974648,
+     "details.cache_write_tokens": 974336
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 214,
+    "reasoning_head": "I need respond only with the identifier. Should inspect user asks Chinese: \"阅读材料",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "020a74d735484806e0261da5deb5514c, 06a903aa6bd30683c7a3d31123ad7634",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 118482,
+    "req_id": "020a74d735484806e0261da5deb5514c, 06a903aa6bd30683c7a3d31123ad7634",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d7d8a344b45360b9bbce\", \"object\": \"chat.completion\", \"created\": 1796724696, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"I n",
+    "body": "{\"id\":\"chatcmpl-6b17d7d8a344b45360b9bbce\",\"object\":\"chat.completion\",\"created\":1796724696,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"I need respond only with the identifier. Should inspect user asks Chinese: \\\"阅读材料后只回答：材料最开头出现的编号是什么？只回答编号。\\\" Material begins \\\"材料标识 J7F-840219\\\". I'll respond with J7F-840219 only. No extra. Ensure exact. I can respond\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":974584,\"completion_tokens\":64,\"total_tokens\":974648,\"completion_tokens_details\":{\"reasoning_tokens\":64},\"prompt_tokens_details\":{\"cache_write_tokens\":974336}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-092",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "约 1M 输入，近窗口检索（mid）",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 2088046,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 64
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"阅读材料后只回答：材料中间出现的编号是什么？只回答编号。\\n\\n材料标识 J7F-840219\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘"
+    },
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 974538,
+     "completion_tokens": 64,
+     "total_tokens": 974602,
+     "details.cache_write_tokens": 974336
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 234,
+    "reasoning_head": "I need respond only with the identifier. Should parse user Chinese: \"阅读材料后只回答：材料",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "9ddd0d5dbf9a631009ca166e778c5375, 7b678803eb413dabfcf2023fdd7a52ce",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 110101,
+    "req_id": "9ddd0d5dbf9a631009ca166e778c5375, 7b678803eb413dabfcf2023fdd7a52ce",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d7efa8886b2e7910292e\", \"object\": \"chat.completion\", \"created\": 1796724719, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"I n",
+    "body": "{\"id\":\"chatcmpl-6b17d7efa8886b2e7910292e\",\"object\":\"chat.completion\",\"created\":1796724719,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"I need respond only with the identifier. Should parse user Chinese: \\\"阅读材料后只回答：材料中间出现的编号是什么？只回答编号。\\\" Material starts \\\"材料标识 J7F-840219\\\" then huge repeated text. User asks what number appears in middle of material. Should identify J7F-840\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":974538,\"completion_tokens\":64,\"total_tokens\":974602,\"completion_tokens_details\":{\"reasoning_tokens\":64},\"prompt_tokens_details\":{\"cache_write_tokens\":974336}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-093",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "约 1M 输入，近窗口检索（tail）",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 2088046,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 64
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"阅读材料后只回答：材料最后出现的编号是什么？只回答编号。\\n\\n材料标识 J7F-840219\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘"
+    },
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 974538,
+     "completion_tokens": 64,
+     "total_tokens": 974602,
+     "details.cache_write_tokens": 974336
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 260,
+    "reasoning_head": "Kimi needs to respond only the number at end of material. Should inspect prompt.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "7d638f26c8233bf1cd2718cf37f58ecd, 69662c6004ae370840cad33f34a96b6b",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 55638,
+    "req_id": "7d638f26c8233bf1cd2718cf37f58ecd, 69662c6004ae370840cad33f34a96b6b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d84ef7297556aae514a7\", \"object\": \"chat.completion\", \"created\": 1796724814, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"Kim",
+    "body": "{\"id\":\"chatcmpl-6b17d84ef7297556aae514a7\",\"object\":\"chat.completion\",\"created\":1796724814,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":\"Kimi needs to respond only the number at end of material. Should inspect prompt. User Chinese: \\\"阅读材料后只回答：材料最后出现的编号是什么？只回答编号。\\\" Material identifier at beginning J7F-840219. Huge repeated text. Should determine last appearing number perhaps hidden code at end? At\"},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":974538,\"completion_tokens\":64,\"total_tokens\":974602,\"completion_tokens_details\":{\"reasoning_tokens\":64},\"prompt_tokens_details\":{\"cache_write_tokens\":974336}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-094",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "window_probe",
+     "expect": "1048576",
+     "actual": "400 拒绝受理（窗口 1048576）",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "真超窗探测：目标 >1,048,576 输入 token；400 拒绝或 200 受理且 prompt_tokens 超窗 均判达标",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 2360016,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 1024
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"材料标识 Z9T-734650\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结"
+    },
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "a4f7f670f1db68f7d0ac8875d5ad2d69",
+    "err": "{\"message\": \"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101486)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 6451,
+    "req_id": "a4f7f670f1db68f7d0ac8875d5ad2d69",
+    "err": "{\"message\": \"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101486)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101486)\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+    "body": "{\"error\":{\"message\":\"Invalid request: Your request exceeded model token limit: 1048576 (requested: 1101486)\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
   },
   {
    "id": "C-095",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "已收到材料 **R3Q-162508**。正文基本是同一段落的大量重复，核心内容为：\n\n> 公共交通系统的演进与城市空间结构变化密切相关；轨道、地面公交与慢行系统在不同阶段承担不同的出行分担率；票价机制、换乘设计与调度算法共同影响出行体验。",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "近窗口 + 高预算：预算按剩余空间调整",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 2094016,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "max_completion_tokens": 4096
+     },
+     "keys": [
+      "max_completion_tokens",
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": \"材料标识 R3Q-162508\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 977343,
+     "completion_tokens": 470,
+     "total_tokens": 977813,
+     "details.cache_write_tokens": 977152
+    },
+    "content_len": 192,
+    "content_head": "已收到材料 **R3Q-162508**。正文基本是同一段落的大量重复，核心内容为：\n\n> 公共交通系统的演进与城市空间结构变化密切相关；轨道、地面公交与慢行系统在不同阶段承担不同的出行分担率；票价机制、换乘设计与调度算法共同影响出行体验。\n\n材料中未包含具体问题或操作指令。请告诉我需要如何处理，例如：**去重整理、内",
+    "reasoning_len": 1454,
+    "reasoning_head": "I need respond to user huge repeated Chinese text. Should infer task? User only ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "3955efcd06024a03e819a839e8872f4d, 232ee50a60a5b8e6486dae5213da8962",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 95583,
+    "req_id": "3955efcd06024a03e819a839e8872f4d, 232ee50a60a5b8e6486dae5213da8962",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a25525c72078faa7aa4cd9\", \"object\": \"chat.completion\", \"created\": 1796724868, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"已收到材料 **R3Q-162508**。正文基本是同一",
+    "body": "{\"id\":\"chatcmpl-01a25525c72078faa7aa4cd9\",\"object\":\"chat.completion\",\"created\":1796724868,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"已收到材料 **R3Q-162508**。正文基本是同一段落的大量重复，核心内容为：\\n\\n\\u003e 公共交通系统的演进与城市空间结构变化密切相关；轨道、地面公交与慢行系统在不同阶段承担不同的出行分担率；票价机制、换乘设计与调度算法共同影响出行体验。\\n\\n材料中未包含具体问题或操作指令。请告诉我需要如何处理，例如：**去重整理、内容摘要、扩写、改写、翻译、提取关键词，或据此生成问答与试题**。\",\"reasoning_content\":\"I need respond to user huge repeated Chinese text. Should infer task? User only gives material ID R3Q-162508 and repeated paragraph. No explicit question. Should probably acknowledge and ask what they want, perhaps summarize? Should be careful perhaps hidden task expected process text? I need parse. User message starts \\\"材料标识 R3Q-162508\\\" then repeated same two sentences thousands times. No instruction. I should respond in Chinese, concise, noting material received and high repetition, core content, ask desired action. Could offer summary: \\\"已收到材料 R3Q-162508。正文为同一段落的大量重复，核心意思是：公共交通系统演进与城市空间结构变化密切相关；轨道、地面公交和慢行系统在不同阶段承担不同分担率；票价机制、换乘设计与调度算法共同影响出行体验。请告诉我需要如何处理，如摘要、去重、改写、翻译、提取关键词或生成问答。\\\" That seems best. Should not count repetitions (impossible). Avoid claiming exact. Could mention \\\"似乎\\\". No …"
+   },
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
   },
   {
    "id": "C-096",
@@ -5962,21 +6484,326 @@
   },
   {
    "id": "C-097",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "cache_write",
+     "expect": "首调写入 > 0",
+     "actual": 5120,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "cache_hit",
+     "expect": "复用命中 > 0（官方实测与首调同值，故不比增量）",
+     "actual": "hit1=None hit2=5120",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "cache_miss",
+     "expect": "改头后仍受理（官方按 token 前缀匹配，实测仍命中旧缓存）",
+     "actual": "hit3=None write3=5376 status=200",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": {
+    "C-097": {
+     "write": 5120,
+     "hit": null,
+     "status": 200
+    },
+    "C-098": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-099": {
+     "write": 5376,
+     "hit": null,
+     "status": 200
+    },
+    "C-104": {
+     "cached_tokens": 5120
+    },
+    "C-105": {
+     "headers": {
+      "msh-context-cache-token-boosted-nvme": "0",
+      "msh-gid": "enterprise-tier-4",
+      "msh-org-id": "org-d6f35f06d654478592127f6342bb9774",
+      "msh-project-id": "proj-00425a5dbf3248609a4f2d651bdc65c4",
+      "msh-request-id": "279bb046-f2f0-11f1-84e3-a20ca3b4ee0e",
+      "msh-trace-mode": "on",
+      "msh-uid": "dajru26k31qj5h53104g",
+      "msh-usage-cache-write-tokens-1h": "0",
+      "msh-usage-cache-write-tokens-5m": "5120",
+      "msh-usage-cached-tokens": "0",
+      "msh-usage-cachegt-tokens": "{\"10m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"12h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"1h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"20m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"24h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"2h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"30m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"5m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"6h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"72h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1}}",
+      "msh-usage-prompt-tokens": "5144"
+     },
+     "write": 5120
+    }
+   },
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2587,
+    "req_id": "7897e0a3cdc9cad25aa8e220a76cb499, 99958bc2bba181864dc6e2523610d4f5",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d8c621a6990d577e35d6\", \"object\": \"chat.completion\", \"created\": 1796724934, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"CACHE-PR",
+    "body": "{\"id\":\"chatcmpl-6b17d8c621a6990d577e35d6\",\"object\":\"chat.completion\",\"created\":1796724934,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CACHE-PREFIX-A\",\"reasoning_content\":\"I need respond only identifier. Should inspect material beginning. User says lots repeated then 材料标识 CACHE-PREFIX-A. Asked 材料开头出现的编号是什么？只回答编号。 So CACHE-PREFIX-A. Should have no extra.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":5534,\"completion_tokens\":64,\"total_tokens\":5598,\"completion_tokens_details\":{\"reasoning_tokens\":47},\"prompt_tokens_details\":{\"cache_write_tokens\":5376}}}"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 11534,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。材料标识 CACHE-PREFIX-A\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5534,
+     "completion_tokens": 64,
+     "total_tokens": 5598,
+     "details.cache_write_tokens": 5376
+    },
+    "content_len": 14,
+    "content_head": "CACHE-PREFIX-A",
+    "reasoning_len": 183,
+    "reasoning_head": "I need respond only identifier. Should inspect material beginning. User says lot",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "7897e0a3cdc9cad25aa8e220a76cb499, 99958bc2bba181864dc6e2523610d4f5",
+    "err": null
+   },
+   "secs": 74.09,
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
   },
   {
    "id": "C-098",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "cache_hit",
+     "expect": "复用命中 > 0（官方实测与首调同值，故不比增量）",
+     "actual": "hit1=5120 hit2=5120",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "与 C-097 同一条缓存链，不重复发请求",
+   "chain": {
+    "C-097": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-098": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-099": {
+     "write": 0,
+     "hit": 5376,
+     "status": 200
+    },
+    "C-104": {
+     "cached_tokens": 5120
+    },
+    "C-105": {
+     "headers": {
+      "msh-context-cache-token-boosted-nvme": "0",
+      "msh-context-cache-token-saved": "5120",
+      "msh-gid": "enterprise-tier-4",
+      "msh-org-id": "org-d6f35f06d654478592127f6342bb9774",
+      "msh-project-id": "proj-00425a5dbf3248609a4f2d651bdc65c4",
+      "msh-request-id": "50d66e33-f2f0-11f1-84e3-a20ca3b4ee0e",
+      "msh-trace-mode": "on",
+      "msh-uid": "dajru26k31qj5h53104g",
+      "msh-usage-cache-write-tokens-1h": "0",
+      "msh-usage-cache-write-tokens-5m": "0",
+      "msh-usage-cached-tokens": "5120",
+      "msh-usage-cachegt-tokens": "{\"10m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"12h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"1h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"20m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"24h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"2h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"30m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"5m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"6h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"72h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1}}",
+      "msh-usage-prompt-tokens": "5144"
+     },
+     "write": 0
+    }
+   },
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 4121,
+    "req_id": "c20929f38ca7b2471331778aa71c1844, 835fbd0487c004f973e57ac6d3f3b7d5",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d92421a6990d577e3679\", \"object\": \"chat.completion\", \"created\": 1796725028, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"CACHE-PR",
+    "body": "{\"id\":\"chatcmpl-6b17d92421a6990d577e3679\",\"object\":\"chat.completion\",\"created\":1796725028,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CACHE-PREFIX-A\",\"reasoning_content\":\"用户给了一段很长的材料，前面是大量重复文本用于破坏前缀匹配。材料开头出现的编号/标识是\\\"材料标识 CACHE-PREFIX-A\\\"。问题问\\\"材料开头出现的编号是什么？只回答编号。\\\" 应该只回答 CACHE-PREFIX-A。需要确认不是\\\"材料标识\\\"本身，编号是 CACHE-PREFIX-A。最终只输出该编号。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":5534,\"completion_tokens\":92,\"total_tokens\":5626,\"cached_tokens\":5376,\"completion_tokens_details\":{\"reasoning_tokens\":75},\"prompt_tokens_details\":{\"cached_tokens\":5376,\"cache_write_tokens\":0}}}"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 11534,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。材料标识 CACHE-PREFIX-A\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5534,
+     "completion_tokens": 92,
+     "total_tokens": 5626,
+     "cached_tokens": 5376,
+     "details.cached_tokens": 5376,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 14,
+    "content_head": "CACHE-PREFIX-A",
+    "reasoning_len": 154,
+    "reasoning_head": "用户给了一段很长的材料，前面是大量重复文本用于破坏前缀匹配。材料开头出现的编号/标识是\"材料标识 CACHE-PREFIX-A\"。问题问\"材料开头出现的编号是什",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c20929f38ca7b2471331778aa71c1844, 835fbd0487c004f973e57ac6d3f3b7d5",
+    "err": null
+   },
+   "secs": 94.68,
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
   },
   {
    "id": "C-099",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "cache_miss",
+     "expect": "改头后仍受理（官方按 token 前缀匹配，实测仍命中旧缓存）",
+     "actual": "hit3=5376 write3=0 status=200",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "与 C-097 同一条缓存链，不重复发请求",
+   "chain": {
+    "C-097": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-098": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-099": {
+     "write": 0,
+     "hit": 5376,
+     "status": 200
+    },
+    "C-104": {
+     "cached_tokens": 5120
+    },
+    "C-105": {
+     "headers": {
+      "msh-context-cache-token-boosted-nvme": "0",
+      "msh-context-cache-token-saved": "5120",
+      "msh-gid": "enterprise-tier-4",
+      "msh-org-id": "org-d6f35f06d654478592127f6342bb9774",
+      "msh-project-id": "proj-00425a5dbf3248609a4f2d651bdc65c4",
+      "msh-request-id": "50d66e33-f2f0-11f1-84e3-a20ca3b4ee0e",
+      "msh-trace-mode": "on",
+      "msh-uid": "dajru26k31qj5h53104g",
+      "msh-usage-cache-write-tokens-1h": "0",
+      "msh-usage-cache-write-tokens-5m": "0",
+      "msh-usage-cached-tokens": "5120",
+      "msh-usage-cachegt-tokens": "{\"10m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"12h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"1h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"20m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"24h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"2h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"30m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"5m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"6h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"72h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1}}",
+      "msh-usage-prompt-tokens": "5144"
+     },
+     "write": 0
+    }
+   },
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 4121,
+    "req_id": "c20929f38ca7b2471331778aa71c1844, 835fbd0487c004f973e57ac6d3f3b7d5",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d92421a6990d577e3679\", \"object\": \"chat.completion\", \"created\": 1796725028, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"CACHE-PR",
+    "body": "{\"id\":\"chatcmpl-6b17d92421a6990d577e3679\",\"object\":\"chat.completion\",\"created\":1796725028,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CACHE-PREFIX-A\",\"reasoning_content\":\"用户给了一段很长的材料，前面是大量重复文本用于破坏前缀匹配。材料开头出现的编号/标识是\\\"材料标识 CACHE-PREFIX-A\\\"。问题问\\\"材料开头出现的编号是什么？只回答编号。\\\" 应该只回答 CACHE-PREFIX-A。需要确认不是\\\"材料标识\\\"本身，编号是 CACHE-PREFIX-A。最终只输出该编号。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":5534,\"completion_tokens\":92,\"total_tokens\":5626,\"cached_tokens\":5376,\"completion_tokens_details\":{\"reasoning_tokens\":75},\"prompt_tokens_details\":{\"cached_tokens\":5376,\"cache_write_tokens\":0}}}"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 11534,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。材料标识 CACHE-PREFIX-A\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5534,
+     "completion_tokens": 92,
+     "total_tokens": 5626,
+     "cached_tokens": 5376,
+     "details.cached_tokens": 5376,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 14,
+    "content_head": "CACHE-PREFIX-A",
+    "reasoning_len": 154,
+    "reasoning_head": "用户给了一段很长的材料，前面是大量重复文本用于破坏前缀匹配。材料开头出现的编号/标识是\"材料标识 CACHE-PREFIX-A\"。问题问\"材料开头出现的编号是什",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c20929f38ca7b2471331778aa71c1844, 835fbd0487c004f973e57ac6d3f3b7d5",
+    "err": null
+   },
+   "secs": 0.0,
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
   },
   {
    "id": "C-100",
@@ -5986,9 +6813,72 @@
   },
   {
    "id": "C-101",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "wait：需 --include-heavy"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "ttl_1h_hit",
+     "expect": "375s 后仍命中（渠道不支持 cache_ttl 时记实际行为）",
+     "actual": "status1=200 status2=200 hit=None write=5120",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "等待 375s；首次 200，二次 200",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 33466,
+    "req_id": "c72138df75b298a9a9d799a84c743623, 6b5c365181665ccdbbad6c8150927c2b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17daa7d6f5270997abd594\", \"object\": \"chat.completion\", \"created\": 1796725415, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"1\", \"rea",
+    "body": "{\"id\":\"chatcmpl-6b17daa7d6f5270997abd594\",\"object\":\"chat.completion\",\"created\":1796725415,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"1\",\"reasoning_content\":\"用户给了一段重复的文字，开头有\\\"材料标识 CACHE-TTL-1H\\\"，然后重复同一句话很多次，最后问\\\"问题：这是第几句话？只回答一个数字。\\\"\\n\\n需要理解\\\"这是第几句话\\\"指的是什么。材料中重复的句子是：\\\"公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。\\\" 这是一个段落，包含两个句子（以句号划分）：第一句\\\"公共交通系统的演进与城市空间结构的变化密切相关。\\\"第二句\\\"轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。\\\"\\n\\n问题\\\"这是第几句话？\\\"很模糊。可能是某种测试，要求回答一个数字。需要推断意图。也许这是\\\"第几句话\\\"指代材料标识? 这种题目常见于长文本重复，问\\\"这是第几句话？\\\"可能是在问\\\"材料标识 CACHE-TTL-1H\\\"是第几句话？或者\\\"这是第几句话\\\"中的\\\"这\\\"指代问题本身？需要仔细分析。\\n\\n用户输入结构：\\n材料标识 CACHE-TTL-1H\\n[重复段落 N 次]\\n问题：这是第几句话？只回答一个数字。\\n\\n这看起来像某种缓存/压力测试，材料标识 CACHE-TTL-1H，无实际意义。问题可能期望输出重复次数？比如\\\"这是第几句话\\\"可能指\\\"问题\\\"这句话是整段文本的第几句？需要数句子？或者是在问某个特定句子在材料中的位置？没有指明哪个句子，只有\\\"这\\\"。\\n\\n也许\\\"这\\\"指的是\\\"材料标识 CACHE-TTL-1H\\\"？它位于段首，不算句子。或者指\\\"公共交通系统的演进...\\\"整段? \\n\\n可能这是一个基准测试，考察模型在重复文本下是否被骗，正确回答应是\\\"1\\\"因为问题本身只有一句？需要思考常见任务。类似用户会发大量重复文本然后问\\\"问题：这是第几句话？只回答一个数字。\\\"这种任务可能来自\\\"数句子\\\"测试：文本由同一句重复多次，问\\\"这是第几句话？\\\"可能原本应有目标句，但丢失，导致无法确定。最稳妥是回答一个数字，可能是 1。\\n\\n我们需要决定输出。先数重复次数也许有用。可以估算：段落重复了约 145 次？如果问题期待\\\"最后一句是第几句话\\\"则需精确计数。用户明确\\\"这是第几句话？\\\"没有\\\"最后\\\"。在中文里，如果给一段文字然…"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 10838,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "prompt_cache_key": "acceptance-115-1h"
+     },
+     "keys": [
+      "cache_ttl",
+      "messages",
+      "model",
+      "prompt_cache_key"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"材料标识 CACHE-TTL-1H\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5145,
+     "completion_tokens": 798,
+     "total_tokens": 5943,
+     "details.cache_write_tokens": 5120
+    },
+    "content_len": 1,
+    "content_head": "1",
+    "reasoning_len": 1385,
+    "reasoning_head": "用户给了一段重复的文字，开头有\"材料标识 CACHE-TTL-1H\"，然后重复同一句话很多次，最后问\"问题：这是第几句话？只回答一个数字。\"\n\n需要理解\"这是第",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c72138df75b298a9a9d799a84c743623, 6b5c365181665ccdbbad6c8150927c2b",
+    "err": null
+   },
+   "secs": 413.73,
+   "assert_verdict": "FAIL",
+   "report_verdict": "未达标"
   },
   {
    "id": "C-102",
@@ -5998,27 +6888,307 @@
   },
   {
    "id": "C-103",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "wait：需 --include-heavy"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "ttl_renew",
+     "expect": "两次命中均 > 0",
+     "actual": "t+4m hit=5120, t+7m hit=None",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "实际等待 240s + 180s",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 0,
+    "ms": 180005,
+    "req_id": "",
+    "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)",
+    "brief": "",
+    "body": ""
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 10837,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"材料标识 CACHE-RENEW\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度"
+    },
+    "status": 0,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "",
+    "err": "ReadTimeout: HTTPSConnectionPool(host='www.pinducloud.com.cn', port=443): Read timed out. (read timeout=180)"
+   },
+   "secs": 629.94,
+   "assert_verdict": "FAIL",
+   "report_verdict": "未达标"
   },
   {
    "id": "C-104",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "cached_tokens",
+     "expect": "热请求 cached_tokens > 0",
+     "actual": 5120,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "与 C-097 同一条缓存链，不重复发请求",
+   "chain": {
+    "C-097": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-098": {
+     "write": 0,
+     "hit": 5120,
+     "status": 200
+    },
+    "C-099": {
+     "write": 0,
+     "hit": 5376,
+     "status": 200
+    },
+    "C-104": {
+     "cached_tokens": 5120
+    },
+    "C-105": {
+     "headers": {
+      "msh-context-cache-token-boosted-nvme": "0",
+      "msh-context-cache-token-saved": "5120",
+      "msh-gid": "enterprise-tier-4",
+      "msh-org-id": "org-d6f35f06d654478592127f6342bb9774",
+      "msh-project-id": "proj-00425a5dbf3248609a4f2d651bdc65c4",
+      "msh-request-id": "50d66e33-f2f0-11f1-84e3-a20ca3b4ee0e",
+      "msh-trace-mode": "on",
+      "msh-uid": "dajru26k31qj5h53104g",
+      "msh-usage-cache-write-tokens-1h": "0",
+      "msh-usage-cache-write-tokens-5m": "0",
+      "msh-usage-cached-tokens": "5120",
+      "msh-usage-cachegt-tokens": "{\"10m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"12h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"1h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"20m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"24h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"2h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"30m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"5m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"6h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"72h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1}}",
+      "msh-usage-prompt-tokens": "5144"
+     },
+     "write": 0
+    }
+   },
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 4121,
+    "req_id": "c20929f38ca7b2471331778aa71c1844, 835fbd0487c004f973e57ac6d3f3b7d5",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17d92421a6990d577e3679\", \"object\": \"chat.completion\", \"created\": 1796725028, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"CACHE-PR",
+    "body": "{\"id\":\"chatcmpl-6b17d92421a6990d577e3679\",\"object\":\"chat.completion\",\"created\":1796725028,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CACHE-PREFIX-A\",\"reasoning_content\":\"用户给了一段很长的材料，前面是大量重复文本用于破坏前缀匹配。材料开头出现的编号/标识是\\\"材料标识 CACHE-PREFIX-A\\\"。问题问\\\"材料开头出现的编号是什么？只回答编号。\\\" 应该只回答 CACHE-PREFIX-A。需要确认不是\\\"材料标识\\\"本身，编号是 CACHE-PREFIX-A。最终只输出该编号。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":5534,\"completion_tokens\":92,\"total_tokens\":5626,\"cached_tokens\":5376,\"completion_tokens_details\":{\"reasoning_tokens\":75},\"prompt_tokens_details\":{\"cached_tokens\":5376,\"cache_write_tokens\":0}}}"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 11534,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。这是一段追加在开头的新内容，用于破坏前缀匹配。材料标识 CACHE-PREFIX-A\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5534,
+     "completion_tokens": 92,
+     "total_tokens": 5626,
+     "cached_tokens": 5376,
+     "details.cached_tokens": 5376,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 14,
+    "content_head": "CACHE-PREFIX-A",
+    "reasoning_len": 154,
+    "reasoning_head": "用户给了一段很长的材料，前面是大量重复文本用于破坏前缀匹配。材料开头出现的编号/标识是\"材料标识 CACHE-PREFIX-A\"。问题问\"材料开头出现的编号是什",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c20929f38ca7b2471331778aa71c1844, 835fbd0487c004f973e57ac6d3f3b7d5",
+    "err": null
+   },
+   "secs": 0.0,
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
   },
   {
    "id": "C-105",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "write_1h",
+     "expect": "1h 档写入用量可核对",
+     "actual": "write=5120 headers={'msh-gid': 'enterprise-tier-4', 'msh-org-id': 'org-d6f35f06d654478592127f6342bb9774', 'msh-project-id': 'proj-00425a5dbf3248609a4f2d651bdc65c4', 'msh-request-id': 'dc885d68-f2f1-11f1-9f81-fe51f51f2b96', 'msh-trace-mode': 'on', 'msh-uid': 'dajru26k31qj5h53104g', 'msh-usage-cache-write-tokens-1h': '0', 'msh-usage-cache-write-tokens-5m': '5120', 'msh-usage-cached-tokens': '0', 'msh-usage-cachegt-tokens': '{\"10m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"12h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"1h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"20m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"24h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"2h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"30m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"5m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"6h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"72h0m0s\":{\"cached_tokens\":0,\"prompt_tokens\":5144,\"user_cached_tokens\":-1}}', 'msh-usage-prompt-tokens': '5144'}",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "报告判未达标（1h 写入计 0）；只记录本次实测",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 4104,
+    "req_id": "7ae9faa1c91ea628f7d6da1bdbc4c491, 364dae8492ed58fb74f0b80c59573321",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17db63ee194de8559a8c15\", \"object\": \"chat.completion\", \"created\": 1796725603, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"CACHE-WR",
+    "body": "{\"id\":\"chatcmpl-6b17db63ee194de8559a8c15\",\"object\":\"chat.completion\",\"created\":1796725603,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CACHE-WRITE-1H\",\"reasoning_content\":\"用户问\\\"开头编号是什么？只回答编号。\\\"\\n\\n材料开头是\\\"材料标识 CACHE-WRITE-1H\\\"。所以开头的编号/标识是 CACHE-WRITE-1H。\\n\\n只回答编号：CACHE-WRITE-1H。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":5144,\"completion_tokens\":68,\"total_tokens\":5212,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens_details\":{\"cache_write_tokens\":5120}}}"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 10839,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "prompt_cache_key": "acceptance-115-1h-write"
+     },
+     "keys": [
+      "cache_ttl",
+      "messages",
+      "model",
+      "prompt_cache_key"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"材料标识 CACHE-WRITE-1H\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5144,
+     "completion_tokens": 68,
+     "total_tokens": 5212,
+     "details.cache_write_tokens": 5120
+    },
+    "content_len": 14,
+    "content_head": "CACHE-WRITE-1H",
+    "reasoning_len": 98,
+    "reasoning_head": "用户问\"开头编号是什么？只回答编号。\"\n\n材料开头是\"材料标识 CACHE-WRITE-1H\"。所以开头的编号/标识是 CACHE-WRITE-1H。\n\n只回答",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "7ae9faa1c91ea628f7d6da1bdbc4c491, 364dae8492ed58fb74f0b80c59573321",
+    "err": null
+   },
+   "secs": 4.1,
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
   },
   {
    "id": "C-106",
-   "verdict": "GATED",
-   "asserts": [],
-   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "write_1h",
+     "expect": "1h 档写入用量可核对",
+     "actual": "write=0 headers={'msh-context-cache-token-saved': '5120', 'msh-gid': 'enterprise-tier-4', 'msh-org-id': 'org-d6f35f06d654478592127f6342bb9774', 'msh-project-id': 'proj-00425a5dbf3248609a4f2d651bdc65c4', 'msh-request-id': 'def53f2c-f2f1-11f1-8b43-9a738776d0c8', 'msh-trace-mode': 'on', 'msh-uid': 'dajru26k31qj5h53104g', 'msh-usage-cache-write-tokens-1h': '0', 'msh-usage-cache-write-tokens-5m': '0', 'msh-usage-cached-tokens': '5120', 'msh-usage-cachegt-tokens': '{\"10m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"12h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"1h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"20m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"24h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"2h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"30m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"5m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"6h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1},\"72h0m0s\":{\"cached_tokens\":5144,\"prompt_tokens\":5144,\"user_cached_tokens\":-1}}', 'msh-usage-prompt-tokens': '5144'}",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "报告判未达标（1h 写入计 0）；只记录本次实测",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 5072,
+    "req_id": "5ecc92817ea40f4e4d50b7cab20fd36b, 6274699440d720ec4fd7860c6d872379",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b17db66b0755b225ddc6fc4\", \"object\": \"chat.completion\", \"created\": 1796725606, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"CACHE-WR",
+    "body": "{\"id\":\"chatcmpl-6b17db66b0755b225ddc6fc4\",\"object\":\"chat.completion\",\"created\":1796725606,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"CACHE-WRITE-1H\",\"reasoning_content\":\"用户问的是“开头编号是什么？只回答编号。” 材料开头写的是“材料标识 CACHE-WRITE-1H”。用户说的“开头编号”应该是指这个标识。需要只回答编号，即 CACHE-WRITE-1H。不要额外解释。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":5144,\"completion_tokens\":73,\"total_tokens\":5217,\"cached_tokens\":5120,\"completion_tokens_details\":{\"reasoning_tokens\":54},\"prompt_tokens_details\":{\"cached_tokens\":5120,\"cache_write_tokens\":0}}}"
+   },
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 10839,
+     "images": 0,
+     "tools": [],
+     "params": {
+      "prompt_cache_key": "acceptance-115-1h-write"
+     },
+     "keys": [
+      "cache_ttl",
+      "messages",
+      "model",
+      "prompt_cache_key"
+     ],
+     "body": "{\"model\": \"kimi-k3.1-pro\", \"messages\": [{\"role\": \"user\", \"content\": \"材料标识 CACHE-WRITE-1H\\n公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计与调度算法共同决定了出行体验。公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统在不同阶段承担了不同的分担率，票价机制、换乘设计"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 5144,
+     "completion_tokens": 73,
+     "total_tokens": 5217,
+     "cached_tokens": 5120,
+     "details.cached_tokens": 5120,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 14,
+    "content_head": "CACHE-WRITE-1H",
+    "reasoning_len": 102,
+    "reasoning_head": "用户问的是“开头编号是什么？只回答编号。” 材料开头写的是“材料标识 CACHE-WRITE-1H”。用户说的“开头编号”应该是指这个标识。需要只回答编号，即 ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "5ecc92817ea40f4e4d50b7cab20fd36b, 6274699440d720ec4fd7860c6d872379",
+    "err": null
+   },
+   "secs": 5.07,
+   "assert_verdict": "REC",
+   "report_verdict": "未达标"
   },
   {
    "id": "M-001",
