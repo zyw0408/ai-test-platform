@@ -1,1310 +1,1260 @@
 {
- "meta": {
-  "total_cases": 124,
-  "models": [
-   "kimi-k3",
-   "kimi-k3.1-pro"
-  ],
-  "source_reports": {
-   "kimi-k3": "115_Kimi_K3_第三方接口测试验收报告.pdf",
-   "kimi-k3.1-pro": "115_Kimi_K31_Pro_第三方接口测试验收报告.pdf"
+  "meta": {
+    "total_cases": 124,
+    "models": [
+      "kimi-k3",
+      "kimi-k3.1-pro"
+    ],
+    "source_reports": {
+      "kimi-k3": "115_Kimi_K3_第三方接口测试验收报告.pdf",
+      "kimi-k3.1-pro": "115_Kimi_K31_Pro_第三方接口测试验收报告.pdf"
+    },
+    "baseline_perf": {
+      "kimi-k3": {
+        "1k": {
+          "ttft_official": 2725.92,
+          "ttft_vendor": 896.16,
+          "first_token_official": 4865.86,
+          "first_token_vendor": 4162.88,
+          "tpot_official": 13.61,
+          "tpot_vendor": 20.42
+        },
+        "8k": {
+          "ttft_official": 5238.71,
+          "ttft_vendor": 1659.59,
+          "first_token_official": 5998.09,
+          "first_token_vendor": 5347.13,
+          "tpot_official": 12.59,
+          "tpot_vendor": 21.18
+        },
+        "32k": {
+          "ttft_official": 7174.35,
+          "ttft_vendor": 2590.85,
+          "first_token_official": 7959.63,
+          "first_token_vendor": 9225.99,
+          "tpot_official": 12.94,
+          "tpot_vendor": 41.98
+        }
+      },
+      "kimi-k3.1-pro": {
+        "1k": {
+          "ttft_official": 2115.15,
+          "ttft_vendor": 1970.66,
+          "first_token_official": 2741.6,
+          "first_token_vendor": 2703.82,
+          "tpot_official": 15.76,
+          "tpot_vendor": 15.58
+        },
+        "8k": {
+          "ttft_official": 3526.36,
+          "ttft_vendor": 1578.94,
+          "first_token_official": 4749.09,
+          "first_token_vendor": 2241.67,
+          "tpot_official": 12.21,
+          "tpot_vendor": 9.78
+        },
+        "32k": {
+          "ttft_official": 6034.82,
+          "ttft_vendor": 2831.23,
+          "first_token_official": 6328.11,
+          "first_token_vendor": 3322.99,
+          "tpot_official": 11.65,
+          "tpot_vendor": 11.61
+        }
+      }
+    },
+    "note": "用例编号/标题/报告判定机械抽取自两份 PDF；row 为原文行。perf 基线取自报告第 2 页同批性能对照表（官方 P50）。"
   },
-  "baseline_perf": {
-   "kimi-k3": {
-    "1k": {
-     "ttft_official": 2725.92,
-     "ttft_vendor": 896.16,
-     "first_token_official": 4865.86,
-     "first_token_vendor": 4162.88,
-     "tpot_official": 13.61,
-     "tpot_vendor": 20.42
+  "cases": [
+    {
+      "id": "P-001",
+      "group": "P",
+      "title": "TTFT 首Token 延迟",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "P-001 TTFT 首Token 延迟 从客户端发起流式请求计时， 到收到第一段有效生成增量。 逐请求计算t − 首 t 起，单位 ms 。流式输出· 延迟指标定义 三档各5 对有效样本，差值均在限 值内。 厂商TTFT ≤ 同模型、同协 议的官方TTFT + 2,000 ms。 达标"
     },
-    "8k": {
-     "ttft_official": 5238.71,
-     "ttft_vendor": 1659.59,
-     "first_token_official": 5998.09,
-     "first_token_vendor": 5347.13,
-     "tpot_official": 12.59,
-     "tpot_vendor": 21.18
+    {
+      "id": "P-002",
+      "group": "P",
+      "title": "TPOT 每输出Token 耗时",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "P-002 TPOT 每输出Token 耗时 记录最后一段有效生成增量的 时间。逐请求计算（t − 末 t 首）÷ （N − 1 ），单位 ms/Token。N 为同一计时口径 下的输出Token 数。流式输出 · 延迟指标定义 32k 档差值超限。其余档位见下表。 厂商TPOT ≤ 同模型、同 协议的官方TPOT + 20 ms/Token。 未达标"
     },
-    "32k": {
-     "ttft_official": 7174.35,
-     "ttft_vendor": 2590.85,
-     "first_token_official": 7959.63,
-     "first_token_vendor": 9225.99,
-     "tpot_official": 12.94,
-     "tpot_vendor": 41.98
+    {
+      "id": "C-001",
+      "group": "C",
+      "title": "缺少model 删除请求中的model 。Chat API · 错误码 HTTP",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-001 缺少model 删除请求中的model 。Chat API · 错误码 HTTP 400 。提示缺model，返回可 解析error。 HTTP 400 ，返回可解析的error 对象。 达标"
+    },
+    {
+      "id": "C-002",
+      "group": "C",
+      "title": "缺少messages 仅删除messages 。Chat API · 错误码 H",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-002 缺少messages 仅删除messages 。Chat API · 错误码 HTTP 400 。提示缺messages，返回 可解析error。 HTTP 400 ，返回可解析的error 对象。 达标"
+    },
+    {
+      "id": "C-003",
+      "group": "C",
+      "title": "非法消息角色 将user 角色改为invalid_role。 Chat API ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-003 非法消息角色 将user 角色改为invalid_role。 Chat API · 错误码 HTTP 400。拒绝非法角色，返回角色白名单。 HTTP 400，错误类型与官方对照一致。 达标"
+    },
+    {
+      "id": "C-004",
+      "group": "C",
+      "title": "不存在的模型 将model 改为未注册的测试ID 。错误码 HTTP 503。报",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-004 不存在的模型 将model 改为未注册的测试ID 。错误码 HTTP 503。报告无可用渠道，未回 退。预期HTTP 404。 HTTP 404，未回退到其它模型。 未达标"
+    },
+    {
+      "id": "C-005",
+      "group": "C",
+      "title": "temperature 合法值 只加temperature = 1.0 。模型参",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-005 temperature 合法值 只加temperature = 1.0 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
+    },
+    {
+      "id": "C-006",
+      "group": "C",
+      "title": "top_p 合法值 只加top_p = 0.95 。模型参数 HTTP 200 ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-006 top_p 合法值 只加top_p = 0.95 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
+    },
+    {
+      "id": "C-007",
+      "group": "C",
+      "title": "n 合法值 只加n = 1 。模型参数 HTTP 200 ，一条choice ，",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-007 n 合法值 只加n = 1 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 返回一个choice。 达标"
+    },
+    {
+      "id": "C-008",
+      "group": "C",
+      "title": "presence_penalty 合法值 只加presence_penalty ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-008 presence_penalty 合法值 只加presence_penalty = 0 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
+    },
+    {
+      "id": "C-009",
+      "group": "C",
+      "title": "frequency_penalty 合法值 只加frequency_penalt",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-009 frequency_penalty 合法值 只加frequency_penalty = 0 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
+    },
+    {
+      "id": "C-010",
+      "group": "C",
+      "title": "temperature 非法值 只加temperature = 0.6 。模型 ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-010 temperature 非法值 只加temperature = 0.6 。模型 参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
+    },
+    {
+      "id": "C-011",
+      "group": "C",
+      "title": "top_p 非法值 只加top_p = 0.8 。模型参数· 错误码 HTTP ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-011 top_p 非法值 只加top_p = 0.8 。模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
+    },
+    {
+      "id": "C-012",
+      "group": "C",
+      "title": "n 非法值 只加n = 2 。模型参数· 错误码 HTTP 400，明确拒绝偏离",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-012 n 非法值 只加n = 2 。模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
+    },
+    {
+      "id": "C-013",
+      "group": "C",
+      "title": "presence_penalty 非法值 只加presence_penalty ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-013 presence_penalty 非法值 只加presence_penalty = 0.5 。 模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
+    },
+    {
+      "id": "C-014",
+      "group": "C",
+      "title": "frequency_penalty 非法值 只加frequency_penalt",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-014 frequency_penalty 非法值 只加frequency_penalty = 0.5 。 模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
+    },
+    {
+      "id": "C-015",
+      "group": "C",
+      "title": "low 档位",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-015 low 档位 向同一套推理题传顶层 reasoning_effort = \"low\" 。模型 参数· 推理强度 两次HTTP 200 ，均返回72、stop。 推理用量56／31。 请求正常结束。用实际生 效配置或同批重复测试支 持low 档判定。 达标"
+    },
+    {
+      "id": "C-016",
+      "group": "C",
+      "title": "high 档位",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-016 high 档位 向同一套推理题传顶层 reasoning_effort = \"high\" 。模 型参数· 推理强度 两次HTTP 200 ，均返回72、stop。 推理用量64／48。 请求正常结束。用实际生 效配置或同批重复测试支 持high 档判定。 达标"
+    },
+    {
+      "id": "C-017",
+      "group": "C",
+      "title": "max 档位",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-017 max 档位 向同一套推理题传顶层 reasoning_effort = \"max\" 。模 型参数· 推理强度 两次HTTP 200 ，均返回72、stop。 推理用量57／63。 请求正常结束。用实际生 效配置或同批重复测试支 持max 档判定。 达标"
+    },
+    {
+      "id": "C-018",
+      "group": "C",
+      "title": "默认推理档位",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-018 默认推理档位 省略reasoning_effort ，与显式 max 同批对照。模型参数· 推 理强度 两次HTTP 200 ，均返回72、stop。 推理用量53／60。 默认按max 处理。记录可 核验配置或重复测试证 据。 达标"
+    },
+    {
+      "id": "C-019",
+      "group": "C",
+      "title": "拒绝medium 档位 传reasoning_effort = \"medium\"",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-019 拒绝medium 档位 传reasoning_effort = \"medium\" 。推理强度· 错误码 HTTP 200 ，正文为72。渠道接受额外档位，按本项目口径计为达标。 与官方对照一致地返回参 数错误。本轮渠道额外档 位按约定记录，官方三档 和默认成功即可达标。 达标"
+    },
+    {
+      "id": "C-020",
+      "group": "C",
+      "title": "拒绝none 档位 传reasoning_effort = \"none\" 。 模",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-020 拒绝none 档位 传reasoning_effort = \"none\" 。 模型参数· 错误码 HTTP 200 ，正文为72。渠道接受额外档位，按本项目口径计为达标。 与官方对照一致地返回参 数错误。本轮渠道额外档 位按约定记录，官方三档 和默认成功即可达标。 达标"
+    },
+    {
+      "id": "C-021",
+      "group": "C",
+      "title": "旧版thinking 的兼容 传thinking = {\"type\":\"disa",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-021 旧版thinking 的兼容 传thinking = {\"type\":\"disabled\"} 。模型参数· 保留式思考 官方和厂商均返回HTTP 200，正文 为72，正常结束。 HTTP 状态与错误语义符合官方实测。 达标"
+    },
+    {
+      "id": "C-022",
+      "group": "C",
+      "title": "小输出预算",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-022 小输出预算 用长输出提示，设 max_completion_tokens = 16 。 Chat API 输出16 tokens。 usage.completion_tokens ≤ 16。 达标"
+    },
+    {
+      "id": "C-023",
+      "group": "C",
+      "title": "预算耗尽的结束原因 沿用C-022，确保样本已耗尽 输出预算。Chat API ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-023 预算耗尽的结束原因 沿用C-022，确保样本已耗尽 输出预算。Chat API 同C-022 ，输出达到16，结束原因 为length。 finish_reason 为length。 达标"
+    },
+    {
+      "id": "C-024",
+      "group": "C",
+      "title": "默认输出预算 不传输出上限，查生效配置或 做等效对照。Chat API 省略上限",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-024 默认输出预算 不传输出上限，查生效配置或 做等效对照。Chat API 省略上限时输出131,072 tokens，length。 默认上限为131,072 tokens。 达标"
+    },
+    {
+      "id": "C-025",
+      "group": "C",
+      "title": "允许的最大设置",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-025 允许的最大设置 短输入搭配 max_completion_tokens = 1048576 。Chat API 设置1,048,576，HTTP 200 ，正文 OK、stop 。窗口内预算调整另见 C-095。 接受该设置并按剩余上下 文调整本次预算。 达标"
+    },
+    {
+      "id": "C-026",
+      "group": "C",
+      "title": "超过可配置上限",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-026 超过可配置上限 短输入搭配 max_completion_tokens = 1048577 。Chat API 传入1,048,577 时双方均返回HTTP 200、OK。仅确认短请求的参数接 收行为。 返回与官方实测一致的边 界校验结果。 达标"
+    },
+    {
+      "id": "C-027",
+      "group": "C",
+      "title": "旧字段",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-027 旧字段 max_tokens 合同 项 若承诺旧SDK 兼容，单传 max_tokens = 16 。Chat API 兼容单独传max_tokens。HTTP 200 ，输出16 tokens，length。 输出截断行为与官方旧字 段对照一致。 达标"
+    },
+    {
+      "id": "C-028",
+      "group": "C",
+      "title": "SSE 事件格式 传stream=true ，解析[DONE] 前的data 事",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-028 SSE 事件格式 传stream=true ，解析[DONE] 前的data 事件。流式输出 24 个JSON 数据事件均可解析。 数据事件正文均为可解析 的JSON。 达标"
+    },
+    {
+      "id": "C-029",
+      "group": "C",
+      "title": "流式推理片段",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-029 流式推理片段 发推理题，拼接 delta.reasoning_content 。Chat API · 流式输出 拼接得到222 字符推理内容。 能够重组非空推理文本。 达标"
+    },
+    {
+      "id": "C-030",
+      "group": "C",
+      "title": "流式正文片段 发已知答案题，只拼接delta.content 。流式输出 拼接正",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-030 流式正文片段 发已知答案题，只拼接delta.content 。流式输出 拼接正文为72。 正文重组后包含已知答案。 达标"
+    },
+    {
+      "id": "C-031",
+      "group": "C",
+      "title": "流式结束原因 让普通文本流正常完成，读finish_reason 。Chat A",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-031 流式结束原因 让普通文本流正常完成，读finish_reason 。Chat API 正常文本流结束原因为stop。 正常文本结束时出现stop。 达标"
+    },
+    {
+      "id": "C-032",
+      "group": "C",
+      "title": "SSE 传输结束 记录一次正常生成的最后一条SSE 事件。流式输出 最后一个事件",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-032 SSE 传输结束 记录一次正常生成的最后一条SSE 事件。流式输出 最后一个事件为data: [DONE]。 最后以data: [DONE] 标记结束。 达标"
+    },
+    {
+      "id": "C-033",
+      "group": "C",
+      "title": "流式用量块",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-033 流式用量块 在stream_options 内设 include_usage=true 。Chat API · 流式输出 用量108 + 70 = 178 。独立 choices=[] 用量帧。 开启用量后能读取输入、 输出和总tokens，加总正 确。帧结构差异记实测。 达标"
+    },
+    {
+      "id": "C-034",
+      "group": "C",
+      "title": "省略用量选项 省略stream_options，记录是否 返回用量。流式输出",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-034 省略用量选项 省略stream_options，记录是否 返回用量。流式输出 省略选项时双方用量可读且加总正 确。官方用量在choices 内，厂商为 独立用量帧。显式false 时仅官方返 回用量。 默认用量行为与官方实测 一致。 达标"
+    },
+    {
+      "id": "C-035",
+      "group": "C",
+      "title": "流被中断 在完成前断开测试客户端连 接，保存事件。流式输出 客户端于第一段输出后",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-035 流被中断 在完成前断开测试客户端连 接，保存事件。流式输出 客户端于第一段输出后主动断开。 保存2 个事件，未收到[DONE] 或最终用量。 该次请求能识别为未完成，允许缺少用量块。 达标"
+    },
+    {
+      "id": "C-036",
+      "group": "C",
+      "title": "输入Token 字段",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-036 输入Token 字段 非流式读取 usage.prompt_tokens 。Chat API prompt_tokens = 108。 为非负整数，计入全部输入。 达标"
+    },
+    {
+      "id": "C-037",
+      "group": "C",
+      "title": "输出Token 字段",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-037 输出Token 字段 非流式读取 usage.completion_tokens 。Chat API · 保留式思考 completion_tokens = 72，含推理和正 文。 为非负整数，含正文与推 理输出消耗。 达标"
+    },
+    {
+      "id": "C-038",
+      "group": "C",
+      "title": "总Token 用量 核对非流式usage 的三个汇总 数字。Chat API 1",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-038 总Token 用量 核对非流式usage 的三个汇总 数字。Chat API 108 + 72 = 180。 total_tokens = prompt_tokens + completion_tokens。 达标"
+    },
+    {
+      "id": "C-039",
+      "group": "C",
+      "title": "推理Token 明细",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-039 推理Token 明细 发推理题，查看 completion_tokens_details 。 Chat API · 保留式思考 推理明细61 ，对应输出总量72。 与官方字段口径一致。若 有reasoning_tokens，其值 不超过 completion_tokens。 达标"
+    },
+    {
+      "id": "C-040",
+      "group": "C",
+      "title": "非流式推理字段",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-040 非流式推理字段 发推理题，读取 message.reasoning_content 。保 留式思考· Chat API C-036 的message.reasoning_content 非空，共89 字符。 在完整响应中可单独读到 非空推理内容。 达标"
+    },
+    {
+      "id": "C-041",
+      "group": "C",
+      "title": "多轮保留思考",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-041 多轮保留思考 首轮用唯一编号。次轮加上原 样assistant 历史，再问编号。 保留式思考 回传原助手消息后，复述 KA-173869。 历史可正常回传，次轮答 出同一编号。 达标"
+    },
+    {
+      "id": "C-042",
+      "group": "C",
+      "title": "非流式JSON Mode 设type=json_object ，要求返回JSON",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-042 非流式JSON Mode 设type=json_object ，要求返回JSON 对象。结构化输出 非流式原正文为{\"count\":3}，按本 地对象或Schema 校验。 正文直接解析为JSON 对象。 达标"
+    },
+    {
+      "id": "C-043",
+      "group": "C",
+      "title": "流式JSON Mode 加stream=true，重组正文后解 析。结构化输出 ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-043 流式JSON Mode 加stream=true，重组正文后解 析。结构化输出 流式原正文为{\"count\":3}，按本地 对象或Schema 校验。 重组正文直接解析为JSON 对象。 达标"
+    },
+    {
+      "id": "C-044",
+      "group": "C",
+      "title": "严格Schema 正向 设type=json_schema 、strict=tr",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-044 严格Schema 正向 设type=json_schema 、strict=true ，应用页首schema。 结构化输出 严格Schema 原正文为{\"count\":3}， 按本地对象或Schema 校验。 正文通过本地schema 校验。 达标"
+    },
+    {
+      "id": "C-045",
+      "group": "C",
+      "title": "严格Schema 负向 仅替换为官方walle 拒绝的schema 。结构化输出",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-045 严格Schema 负向 仅替换为官方walle 拒绝的schema 。结构化输出· Chat API HTTP 400 ，指出属性count 的type 无效。 错误或warning 与官方同一用例一致。 达标"
+    },
+    {
+      "id": "C-046",
+      "group": "C",
+      "title": "指定正文前缀",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-046 指定正文前缀 在末条assistant 消息传 partial=true 和指定前缀。 Partial Mode 前缀ABC ，预期后缀DE。实际返 回ABCDE。 拼接前缀与返回正文后可 连贯续写。 未达标"
+    },
+    {
+      "id": "C-047",
+      "group": "C",
+      "title": "续写截断正文",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-047 续写截断正文 让截断落在正文，带已有推理 和正文作partial 前缀。Partial Mode 正文已被length 截断。续写从101 重新输出，重复了已有前缀。 续写从截断点继续，前缀 无重复。 未达标"
+    },
+    {
+      "id": "C-048",
+      "group": "C",
+      "title": "续写与简单Schema",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-048 续写与简单Schema 已有合法JSON 片段作partial 前缀，同时设简单严格 schema 。Partial Mode · 结构化 输出 已有片段{\"count\": ，实际返回完整 {\"count\":3}。拼接后无法解析。 拼接的完整JSON 通过 schema 校验。 未达标"
+    },
+    {
+      "id": "C-049",
+      "group": "C",
+      "title": "单个停止词 传stop = \"|CUT|\" 。Chat API 对照全文为A|C",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-049 单个停止词 传stop = \"|CUT|\" 。Chat API 对照全文为A|CUT|B，设置停止词 后只回A。 可见输出在匹配前停止，匹配串未输出。 达标"
+    },
+    {
+      "id": "C-050",
+      "group": "C",
+      "title": "停止词数组 传stop = [\"|MISS|\",\"|CUT|\"] 。Chat A",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-050 停止词数组 传stop = [\"|MISS|\",\"|CUT|\"] 。Chat API 对照全文为A|CUT|B，设置停止词 后只回A。 遇到可匹配项时停止。 达标"
+    },
+    {
+      "id": "C-051",
+      "group": "C",
+      "title": "停止词数量上限 传入6 个短停止词。Chat API HTTP 400 ，错误明",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-051 停止词数量上限 传入6 个短停止词。Chat API HTTP 400 ，错误明确报出最大5 项。 与官方对照一致地拒绝超 出5 项的数组。 达标"
+    },
+    {
+      "id": "C-052",
+      "group": "C",
+      "title": "停止词字节上限 传入1 个长度为33 ASCII 字节 的停止词。Chat AP",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-052 停止词字节上限 传入1 个长度为33 ASCII 字节 的停止词。Chat API HTTP 400 ，明确报33 字节超出32。 与官方对照一致地拒绝超 出32 字节的停止词。 达标"
+    },
+    {
+      "id": "C-053",
+      "group": "C",
+      "title": "logprobs 传logprobs=true，记录原始响 应。Chat API",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-053 logprobs 传logprobs=true，记录原始响 应。Chat API HTTP 200 。返回34 个输出Token 的概率。 概率字段或不支持的错误与官方实测一致。 达标"
+    },
+    {
+      "id": "C-054",
+      "group": "C",
+      "title": "top_logprob s 合法值 加top_logprobs=3 ，保留log",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-054 top_logprob s 合法值 加top_logprobs=3 ，保留logprobs=true 。Chat API HTTP 200 。返回43 个输出Token 的概率，第一个输出Token 有3 个候选。 实际返回候选概率的行为与官方实测一致。 达标"
+    },
+    {
+      "id": "C-055",
+      "group": "C",
+      "title": "top_logprob s 越界 将top_logprobs 改为21 。Cha",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-055 top_logprob s 越界 将top_logprobs 改为21 。Chat API HTTP 400 ，明确限定top_logprobs 为0–20。 越界行为与官方实测一致。 达标"
+    },
+    {
+      "id": "C-056",
+      "group": "C",
+      "title": "prediction 传type=content 的prediction 。Ch",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-056 prediction 传type=content 的prediction 。Chat API 双方均返回HTTP 200、OK，均未返回预测命中计量。 接收及返回字段与官方实测一致。 达标"
+    },
+    {
+      "id": "C-057",
+      "group": "C",
+      "title": "safety_ident ifier 传稳定的合成用户ID 。Chat API ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-057 safety_ident ifier 传稳定的合成用户ID 。Chat API 双方均返回HTTP 200、OK，均未回显用户标识。 字段接收方式与官方实测一致。 达标"
+    },
+    {
+      "id": "C-058",
+      "group": "C",
+      "title": "图片Base64 直传 通过image_url 传PNG data URL ，询",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-058 图片Base64 直传 通过image_url 传PNG data URL ，询问图片编号。视觉输入 识别PNG 编号74026。 答出该图中的编号。 达标"
+    },
+    {
+      "id": "C-059",
+      "group": "C",
+      "title": "多图顺序 在content 数组按固定顺序放入 两张图。视觉输入 依次识别740",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-059 多图顺序 在content 数组按固定顺序放入 两张图。视觉输入 依次识别74026、91357。 按图片顺序回答两个编号。 达标"
+    },
+    {
+      "id": "C-060",
+      "group": "C",
+      "title": "图文联合 随图给出文本编号，要求同时 区分两者。视觉输入 图号74026 ，文字",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-060 图文联合 随图给出文本编号，要求同时 区分两者。视觉输入 图号74026 ，文字号28639，正确区分。 正确区分图片与文本中的编号。 达标"
+    },
+    {
+      "id": "C-061",
+      "group": "C",
+      "title": "图像输入计量 对照相同文字、有图和无图的 用量。视觉输入· 计算Token 有图",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-061 图像输入计量 对照相同文字、有图和无图的 用量。视觉输入· 计算Token 有图183 ，无图95 ，相差88 输入tokens。 有图请求计入视觉Token。 达标"
+    },
+    {
+      "id": "C-062",
+      "group": "C",
+      "title": "图像流式回传 对C-058 加stream=true，重组 正文。视觉输入· 流",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-062 图像流式回传 对C-058 加stream=true，重组 正文。视觉输入· 流式输出 重组SSE 正文得到74026。 重组正文仍包含正确图片编号。 达标"
+    },
+    {
+      "id": "C-063",
+      "group": "C",
+      "title": "图片文件ID 引用 purpose=image 上传，通过image_url 引",
+      "report_verdict": {
+        "kimi-k3": "不适用",
+        "kimi-k3.1-pro": "不适用"
+      },
+      "row": "C-063 图片文件ID 引用 purpose=image 上传，通过image_url 引用ms:// ID 。视觉 输入· 文件上传 文件上传及对象存储引用排除于本轮第三方渠道范围。 能识别上传图中的编号。 不适用"
+    },
+    {
+      "id": "C-064",
+      "group": "C",
+      "title": "视频文件ID 引用 purpose=video 上传，通过video_url 引",
+      "report_verdict": {
+        "kimi-k3": "不适用",
+        "kimi-k3.1-pro": "不适用"
+      },
+      "row": "C-064 视频文件ID 引用 purpose=video 上传，通过video_url 引用ms:// ID 。视觉 输入· 文件上传 按非官方渠道验收口径，视频文件ID 引用不适用。 能答出视频中出现的编号。 不适用"
+    },
+    {
+      "id": "C-065",
+      "group": "C",
+      "title": "视频Base64 直传 将MP4 编码为Base64 data URL ，传入v",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-065 视频Base64 直传 将MP4 编码为Base64 data URL ，传入video_url.url，按顺序询问视频中的编号。 HTTP 200 。直接传入MP4，按顺序 返回Q7M4、V2R9、L8X3。 按顺序正确读出视频中的编号。 达标"
+    },
+    {
+      "id": "C-066",
+      "group": "C",
+      "title": "删除测试文件合同项 按文件API 删除此次上传的文 件。文件删除 本轮使用直接媒",
+      "report_verdict": {
+        "kimi-k3": "不适用",
+        "kimi-k3.1-pro": "不适用"
+      },
+      "row": "C-066 删除测试文件合同项 按文件API 删除此次上传的文 件。文件删除 本轮使用直接媒体输入，未创建测试文件。 删除结果与官方契约一致。 不适用"
+    },
+    {
+      "id": "C-067",
+      "group": "C",
+      "title": "公网图片URL 用公网HTTP(S) 图片地址替代 data URL 。视觉输入",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-067 公网图片URL 用公网HTTP(S) 图片地址替代 data URL 。视觉输入 HTTP 400 ，明确仅接受Base64 图片 数据，不支持公网URL。 官方不支持该输入。厂商额外支持时登记接口差异。 达标"
+    },
+    {
+      "id": "C-068",
+      "group": "C",
+      "title": "SVG 图片输入 用SVG data URL 替代PNG 。视觉输入 HTTP ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-068 SVG 图片输入 用SVG data URL 替代PNG 。视觉输入 HTTP 400 ，无法加载SVG 作为图片。 SVG 图片输入被拒绝。 达标"
+    },
+    {
+      "id": "C-069",
+      "group": "C",
+      "title": "损坏的base64",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-069 损坏的base64 在PNG data URL 中传无法解 码的内容。视觉输入· Chat API HTTP 400 ，拒绝损坏PNG 载荷。 按官方同一用例的错误方式处理。 达标"
+    },
+    {
+      "id": "C-070",
+      "group": "C",
+      "title": "错误的视觉消息类型 将图文content 数组序列化成字 符串再发送。视觉输入·",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-070 错误的视觉消息类型 将图文content 数组序列化成字 符串再发送。视觉输入· Chat API HTTP 200 ，按文本处理，回复42738，未识别到正确图号。 与官方对照一致，不把字符串解析为有效视觉输入。 达标"
+    },
+    {
+      "id": "C-071",
+      "group": "C",
+      "title": "auto 工具选择 设tool_choice=auto，提示应查 询状态。工具约",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-071 auto 工具选择 设tool_choice=auto，提示应查 询状态。工具约束 auto 调用get_status，city=Beijing。 行为与官方同批样本一致，允许模型按上下文选择。 达标"
+    },
+    {
+      "id": "C-072",
+      "group": "C",
+      "title": "none 工具选择 声明get_status ，并设tool_choice=no",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-072 none 工具选择 声明get_status ，并设tool_choice=none 。工具约束 HTTP 200，tool_calls 为零。 不产生tool_calls。 达标"
+    },
+    {
+      "id": "C-073",
+      "group": "C",
+      "title": "required 工具选择 声明get_status ，并设tool_choic",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-073 required 工具选择 声明get_status ，并设tool_choice=required 。工具约束 调用已声明的get_status，city=Beijing。 至少调用一次已声明的工具。 达标"
+    },
+    {
+      "id": "C-074",
+      "group": "C",
+      "title": "强制指定函数 tool_choice 传指定get_status 的 函数对象。",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-074 强制指定函数 tool_choice 传指定get_status 的 函数对象。工具约束 HTTP 400，明确不允许思考开启时指定函数。 思考开启时返回HTTP 400。 达标"
+    },
+    {
+      "id": "C-075",
+      "group": "C",
+      "title": "required 缺少工具 保留required，移除本轮所有 工具声明。工具约",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-075 required 缺少工具 保留required，移除本轮所有 工具声明。工具约束· Chat API HTTP 400 ，提示required 至少需要声明一个工具。 报错行为与官方对照一致。 达标"
+    },
+    {
+      "id": "C-076",
+      "group": "C",
+      "title": "工具调用结束原因 非流式触发一次工具调用，检 查finish_reason 。工",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-076 工具调用结束原因 非流式触发一次工具调用，检 查finish_reason 。工具调用· Chat API C-073 的finish_reason 为tool_calls。 finish_reason 为tool_calls。 达标"
+    },
+    {
+      "id": "C-077",
+      "group": "C",
+      "title": "工具调用标识 非流式读取tool_calls 中的ID 。工具调用· Chat ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-077 工具调用标识 非流式读取tool_calls 中的ID 。工具调用· Chat API C-073 返回非空调用ID。 每次工具调用有可用于回 传的非空ID。 达标"
+    },
+    {
+      "id": "C-078",
+      "group": "C",
+      "title": "非流式工具参数",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-078 非流式工具参数 读取function.arguments，用本 地JSON Schema 校验。工具 调用· Schema 预检 C-073 arguments 可解析为 {\"city\":\"Beijing\"}。 arguments 可从JSON 字符 串解析并通过schema。 达标"
+    },
+    {
+      "id": "C-079",
+      "group": "C",
+      "title": "流式工具参数",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-079 流式工具参数 加stream=true ，按index 拼接 arguments 增量。工具调用· 流式输出 按index 重组后可解析出 city=Beijing。 拼接后的参数可解析并通 过同一schema。 达标"
+    },
+    {
+      "id": "C-080",
+      "group": "C",
+      "title": "工具函数名",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-080 工具函数名 非流式读取tool_calls 中的 function.name 。工具调用· Chat API C-073 的function.name 为 get_status。 返回已声明的get_status。 达标"
+    },
+    {
+      "id": "C-081",
+      "group": "C",
+      "title": "工具调用历史回传 原样回传含reasoning_content 和tool_ca",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-081 工具调用历史回传 原样回传含reasoning_content 和tool_calls 的assistant 消息。 工具调用· 保留式思考 回传完整assistant 及匹配工具ID 后，HTTP 200。 配套的工具回传请求可被正常接收。 达标"
+    },
+    {
+      "id": "C-082",
+      "group": "C",
+      "title": "工具结果用于正文 以匹配的tool_call_id 回传ST-257 。工具调用",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-082 工具结果用于正文 以匹配的tool_call_id 回传ST-257 。工具调用 读取工具结果后，正文返回ST-257。 最终正文正确引用ST-257。 达标"
+    },
+    {
+      "id": "C-083",
+      "group": "C",
+      "title": "多工具结果关联 回传两条不同编号的工具结 果，按ID 关联。工具调用 通过两个调",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-083 多工具结果关联 回传两条不同编号的工具结 果，按ID 关联。工具调用 通过两个调用ID 分别回填，正文给 出Beijing→ST-257、Shanghai→SH-418。 最终正文将两个结果归到对应工具调用。 达标"
+    },
+    {
+      "id": "C-084",
+      "group": "C",
+      "title": "system 注入工具 只在一条system 消息的tools 内注入目标工具。",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-084 system 注入工具 只在一条system 消息的tools 内注入目标工具。动态工具 system 在第一条时未触发工具。按官方示例将声明置于用户消息后，复测成功。 后续调用可使用该目标工具。 达标"
+    },
+    {
+      "id": "C-085",
+      "group": "C",
+      "title": "撤销动态声明",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-085 撤销动态声明 在后续请求移除声明，其他位 置也不声明目标工具。动态工 具 移除声明后返回工具不可用，无 tool_calls。 接口不再生成该工具的有 效调用。 达标"
+    },
+    {
+      "id": "C-086",
+      "group": "C",
+      "title": "动态工具与content 冲突 在同一system 消息同时传tools 和co",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-086 动态工具与content 冲突 在同一system 消息同时传tools 和content 。动态工具 HTTP 400 ，明确提示tools 与content 不能同时使用。 HTTP 400，错误指向两个字段不能同时使用。 达标"
+    },
+    {
+      "id": "C-087",
+      "group": "C",
+      "title": "工具缺少函数名",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-087 工具缺少函数名 从工具定义移除 function.name 。工具调用· 拒 绝预检 HTTP 400，明确拒绝缺少函数名 称。 HTTP 400。 达标"
+    },
+    {
+      "id": "C-088",
+      "group": "C",
+      "title": "拒绝非法工具Schema 传一份walle 拒绝的strict 工具schema",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-088 拒绝非法工具Schema 传一份walle 拒绝的strict 工具schema 。Schema 预检 HTTP 400 ，报工具参数Schema 的type 非法。 HTTP 400，报工具定义错误。 达标"
+    },
+    {
+      "id": "C-089",
+      "group": "C",
+      "title": "128K 输入",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-089 128K 输入 发送约131,072 个输入token， 答一个已知编号。计算Token · 官方计费 HTTP 200 ，实测输入131,155 tokens ，检索得R3Q-162508。 请求完成并返回该编号。 达标"
+    },
+    {
+      "id": "C-090",
+      "group": "C",
+      "title": "512K 输入",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-090 512K 输入 发送约524,288 个输入token， 答一个已知编号。计算Token · 官方计费 HTTP 200 ，实测输入524,309 tokens ，检索得R3Q-162508。 请求完成并返回该编号。 达标"
+    },
+    {
+      "id": "C-091",
+      "group": "C",
+      "title": "近窗口检索首部",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-091 近窗口检索首部 发送约1,044,000 个输入 token ，只问首部编号。计算 Token · 官方计费 HTTP 200 ，实测输入1,043,967 tokens ，检索得J7F-840219。 能找回首部编号，输入未 被静默删减。 达标"
+    },
+    {
+      "id": "C-092",
+      "group": "C",
+      "title": "近窗口检索中部 复用近窗口样本，只问中部编 号。计算Token · 官方计费 H",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-092 近窗口检索中部 复用近窗口样本，只问中部编 号。计算Token · 官方计费 HTTP 200 ，实测输入1,043,967 tokens ，检索得R3Q-162508。 能找回中部编号。 达标"
+    },
+    {
+      "id": "C-093",
+      "group": "C",
+      "title": "近窗口检索尾部 复用近窗口样本，只问尾部编 号。计算Token · 官方计费 H",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-093 近窗口检索尾部 复用近窗口样本，只问尾部编 号。计算Token · 官方计费 HTTP 200 ，实测输入1,043,967 tokens ，检索得Z9T-734650。 能找回尾部编号。 达标"
+    },
+    {
+      "id": "C-094",
+      "group": "C",
+      "title": "超窗输入",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-094 超窗输入 发送达到或超过1,048,576 token 的输入。官方计费· 错 误码 HTTP 400 。错误回报窗口 1,048,576 ，输入1,049,853，明确超 窗。 HTTP 400，错误指向输入 长度超限。 达标"
+    },
+    {
+      "id": "C-095",
+      "group": "C",
+      "title": "剩余预算自动调整 窗口内长输入加高输出预算， 使两项之和越窗。Chat API ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-095 剩余预算自动调整 窗口内长输入加高输出预算， 使两项之和越窗。Chat API 请求预算4,096 。输入1,048,523，剩 余53 ，实出50。 请求仍被接受，本次输出Token 不超过剩余空间。 达标"
+    },
+    {
+      "id": "C-096",
+      "group": "C",
+      "title": "剩余预算耗尽 用长输出样本耗尽C-095 调低 的预算。Chat API 结束原",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-096 剩余预算耗尽 用长输出样本耗尽C-095 调低 的预算。Chat API 结束原因为length ，实际输出50 tokens。 finish_reason 为length。 达标"
+    },
+    {
+      "id": "C-097",
+      "group": "C",
+      "title": "首次写入",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-097 首次写入 同组织同模型，使用新的长前 缀进行首调。上下文缓存· Chat API 首调命中缺字段，写入5,376。 满足写入条件时 cache_write_tokens 大于 0。 达标"
+    },
+    {
+      "id": "C-098",
+      "group": "C",
+      "title": "前缀复用命中",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-098 前缀复用命中 TTL 内复用C-097 的前缀，仅 修改末尾问题。上下文缓存· Chat API 12 秒后复用长前缀。命中5,376，写 入0。 cached_tokens 高于首次请 求。 达标"
+    },
+    {
+      "id": "C-099",
+      "group": "C",
+      "title": "改动前缀失配 改动靠近前缀开头的长文本， 再发起请求。上下文缓存 改动前175 ",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-099 改动前缀失配 改动靠近前缀开头的长文本， 再发起请求。上下文缓存 改动前175 个词后，未返命中字 段，重新写入5,376。 改动位置之后的内容不命中旧缓存。 达标"
+    },
+    {
+      "id": "C-100",
+      "group": "C",
+      "title": "默认5m 缓存过期 省略TTL。写入后保持无活 动，超过5 分钟复测。上下文缓存",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-100 默认5m 缓存过期 省略TTL。写入后保持无活 动，超过5 分钟复测。上下文缓存 空闲约6 分钟后未返命中字段，重 新写入5,376。 原前缀已过期，可观察重新写入。 达标"
+    },
+    {
+      "id": "C-101",
+      "group": "C",
+      "title": "1h 档延时命中 给新前缀设ttl=1h ，写入6 分 钟后再调。上下文缓存 1",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-101 1h 档延时命中 给新前缀设ttl=1h ，写入6 分 钟后再调。上下文缓存 1h 首次响应计入5m 写入5,376、1h 写入0。6 分钟后未返命中字段，重 新写入5,376。 原前缀仍可命中。 未达标"
+    },
+    {
+      "id": "C-102",
+      "group": "C",
+      "title": "1h 档过期 1h 前缀写入后无活动，超过1 小时复测。上下文缓存 独立1h 缓",
+      "report_verdict": {
+        "kimi-k3": "受阻",
+        "kimi-k3.1-pro": "受阻"
+      },
+      "row": "C-102 1h 档过期 1h 前缀写入后无活动，超过1 小时复测。上下文缓存 独立1h 缓存未建立。预热计入5m 写入5,376、1h 写入0 ，无法确认1h 过期。 原前缀已过期并重新写入。 受阻"
+    },
+    {
+      "id": "C-103",
+      "group": "C",
+      "title": "命中续期",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-103 命中续期 5m 前缀在第4 分钟命中一 次，第7 分钟再请求。上下文 缓存 第4 分钟命中5,376 ，第7 分钟命中 5,376。 第7 分钟仍能命中。 达标"
+    },
+    {
+      "id": "C-104",
+      "group": "C",
+      "title": "缓存读取用量",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-104 缓存读取用量 用热请求查看 prompt_tokens_details 。上下文 缓存· Chat API 热请求cached_tokens = 5,376。响应 读用量与前缀复用记录吻合。 cached_tokens 与缓存读取 记录相符。 达标"
+    },
+    {
+      "id": "C-105",
+      "group": "C",
+      "title": "5m 缓存写入用量 用新前缀触发5m 写入，核对 该档响应头。上下文缓存· Ch",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "C-105 5m 缓存写入用量 用新前缀触发5m 写入，核对 该档响应头。上下文缓存· Chat API 显式5m ，正文写入5,376 ，响应头5m=5,376、1h=0。 5m 写入Token 数与用量明细相符。 达标"
+    },
+    {
+      "id": "C-106",
+      "group": "C",
+      "title": "1h 缓存写入用量 用新前缀触发1h 写入，核对 该档响应头。上下文缓存· Ch",
+      "report_verdict": {
+        "kimi-k3": "未达标",
+        "kimi-k3.1-pro": "未达标"
+      },
+      "row": "C-106 1h 缓存写入用量 用新前缀触发1h 写入，核对 该档响应头。上下文缓存· Chat API 显式1h ，正文写入5,376 ，响应头5m=5,376、1h=0。 1h 写入Token 数与用量明细相符。 未达标"
+    },
+    {
+      "id": "M-001",
+      "group": "M",
+      "title": "文本内容块",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "M-001 文本内容块 按本节示例发送非流式算术 题，读取content 。Messages API 官方同路径返回HTML。改用渠道 /v1/messages，HTTP 200， text=323。 HTTP 200，text 内容块含 323。 达标"
+    },
+    {
+      "id": "M-002",
+      "group": "M",
+      "title": "图片内容块",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "M-002 图片内容块 按Messages 格式发送带唯一编 号的PNG 内容块。Messages API PNG 内容块返回74026。 答出图中可见编号。 达标"
+    },
+    {
+      "id": "M-003",
+      "group": "M",
+      "title": "工具结果回传",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "M-003 工具结果回传 声明模拟工具，回传与 tool_use_id 匹配的tool_result。 Messages API 首测仅回257。明确要求保留字母及 连字符并结构化回填后，复测返回 ST-257。 后续正文引用正确工具结 果。 达标"
+    },
+    {
+      "id": "M-004",
+      "group": "M",
+      "title": "流式结束事件",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "M-004 流式结束事件 在同一算术题中传 stream=true ，留存原始SSE 。 Messages API · 流式输出 SSE 末事件为message_stop。 正常SSE 以message_stop 收尾。 达标"
+    },
+    {
+      "id": "M-005",
+      "group": "M",
+      "title": "推理档位 发送output_config.effort=high 的推理题。Me",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "M-005 推理档位 发送output_config.effort=high 的推理题。Messages API 双方high 均返回HTTP 200 、正文323 ，均含thinking 块。 接收该档位，行为与官方同一模型的对照一致。 达标"
+    },
+    {
+      "id": "M-006",
+      "group": "M",
+      "title": "输入用量",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "M-006 输入用量 记录usage.input_tokens 及缓存 读取、写入用量。Messages API 普通输入95 ，缓存读0 、写0。总输 入95。 总输入按普通输入、缓存 读取和缓存写入加总。 达标"
+    },
+    {
+      "id": "R-001",
+      "group": "R",
+      "title": "文本输出项",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "R-001 文本输出项 按本节示例用input 发送算术 题，从output 中定位正文。 Responses API HTTP 200， output.message.output_text=323。 HTTP 200，message 内的 output_text 含323。 达标"
+    },
+    {
+      "id": "R-002",
+      "group": "R",
+      "title": "推理档位 发送reasoning.effort=high 的推 理题。Respo",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "R-002 推理档位 发送reasoning.effort=high 的推 理题。Responses API 双方high 均返回HTTP 200 、正文323 ，并包含reasoning 与message。 接收该档位，行为与官方同一模型的对照一致。 达标"
+    },
+    {
+      "id": "R-003",
+      "group": "R",
+      "title": "结构化输出 用text.format 传简单JSON schema 。Respo",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "R-003 结构化输出 用text.format 传简单JSON schema 。Responses API 输出{\"count\":3} ，通过本地严格Schema 校验。 完整输出通过指定schema 校验。 达标"
+    },
+    {
+      "id": "R-004",
+      "group": "R",
+      "title": "流式结束事件",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "R-004 流式结束事件 在同一算术题中传 stream=true ，留存原始SSE 。 Responses API 原始SSE 收到response.completed。 正常流出现response.completed 事件。 达标"
+    },
+    {
+      "id": "R-005",
+      "group": "R",
+      "title": "响应Token 用量 读取完成响应的usage 对象。Responses API",
+      "report_verdict": {
+        "kimi-k3": "达标",
+        "kimi-k3.1-pro": "达标"
+      },
+      "row": "R-005 响应Token 用量 读取完成响应的usage 对象。Responses API 输入95 ，输出44 ，合计139，加总一致。 input_tokens、 output_tokens 、 total_tokens 可读取，计数 口径与官方一致。 达标"
     }
-   },
-   "kimi-k3.1-pro": {
-    "1k": {
-     "ttft_official": 2115.15,
-     "ttft_vendor": 1970.66,
-     "first_token_official": 2741.6,
-     "first_token_vendor": 2703.82,
-     "tpot_official": 15.76,
-     "tpot_vendor": 15.58
-    },
-    "8k": {
-     "ttft_official": 3526.36,
-     "ttft_vendor": 1578.94,
-     "first_token_official": 4749.09,
-     "first_token_vendor": 2241.67,
-     "tpot_official": 12.21,
-     "tpot_vendor": 9.78
-    },
-    "32k": {
-     "ttft_official": 6034.82,
-     "ttft_vendor": 2831.23,
-     "first_token_official": 6328.11,
-     "first_token_vendor": 3322.99,
-     "tpot_official": 11.65,
-     "tpot_vendor": 11.61
-    }
-   }
-  },
-  "note": "用例编号/标题/报告判定机械抽取自两份 PDF；row 为原文行。perf 基线取自报告第 2 页同批性能对照表（官方 P50）。"
- },
- "cases": [
-  {
-   "id": "P-001",
-   "group": "P",
-   "title": "TTFT 首Token 延迟",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "P-001 TTFT 首Token 延迟 从客户端发起流式请求计时， 到收到第一段有效生成增量。 逐请求计算t − 首 t 起，单位 ms 。流式输出· 延迟指标定义 三档各5 对有效样本，差值均在限 值内。 厂商TTFT ≤ 同模型、同协 议的官方TTFT + 2,000 ms。 达标"
-  },
-  {
-   "id": "P-002",
-   "group": "P",
-   "title": "TPOT 每输出Token 耗时",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "P-002 TPOT 每输出Token 耗时 记录最后一段有效生成增量的 时间。逐请求计算（t − 末 t 首）÷ （N − 1 ），单位 ms/Token。N 为同一计时口径 下的输出Token 数。流式输出 · 延迟指标定义 32k 档差值超限。其余档位见下表。 厂商TPOT ≤ 同模型、同 协议的官方TPOT + 20 ms/Token。 未达标"
-  },
-  {
-   "id": "C-001",
-   "group": "C",
-   "title": "缺少model 删除请求中的model 。Chat API · 错误码 HTTP",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-001 缺少model 删除请求中的model 。Chat API · 错误码 HTTP 400 。提示缺model，返回可 解析error。 HTTP 400 ，返回可解析的error 对象。 达标"
-  },
-  {
-   "id": "C-002",
-   "group": "C",
-   "title": "缺少messages 仅删除messages 。Chat API · 错误码 H",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-002 缺少messages 仅删除messages 。Chat API · 错误码 HTTP 400 。提示缺messages，返回 可解析error。 HTTP 400 ，返回可解析的error 对象。 达标"
-  },
-  {
-   "id": "C-003",
-   "group": "C",
-   "title": "非法消息角色 将user 角色改为invalid_role。 Chat API ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-003 非法消息角色 将user 角色改为invalid_role。 Chat API · 错误码 HTTP 400。拒绝非法角色，返回角色白名单。 HTTP 400，错误类型与官方对照一致。 达标"
-  },
-  {
-   "id": "C-004",
-   "group": "C",
-   "title": "不存在的模型 将model 改为未注册的测试ID 。错误码 HTTP 503。报",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-004 不存在的模型 将model 改为未注册的测试ID 。错误码 HTTP 503。报告无可用渠道，未回 退。预期HTTP 404。 HTTP 404，未回退到其它模型。 未达标"
-  },
-  {
-   "id": "C-005",
-   "group": "C",
-   "title": "temperature 合法值 只加temperature = 1.0 。模型参",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-005 temperature 合法值 只加temperature = 1.0 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
-  },
-  {
-   "id": "C-006",
-   "group": "C",
-   "title": "top_p 合法值 只加top_p = 0.95 。模型参数 HTTP 200 ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-006 top_p 合法值 只加top_p = 0.95 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
-  },
-  {
-   "id": "C-007",
-   "group": "C",
-   "title": "n 合法值 只加n = 1 。模型参数 HTTP 200 ，一条choice ，",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-007 n 合法值 只加n = 1 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 返回一个choice。 达标"
-  },
-  {
-   "id": "C-008",
-   "group": "C",
-   "title": "presence_penalty 合法值 只加presence_penalty ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-008 presence_penalty 合法值 只加presence_penalty = 0 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
-  },
-  {
-   "id": "C-009",
-   "group": "C",
-   "title": "frequency_penalty 合法值 只加frequency_penalt",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-009 frequency_penalty 合法值 只加frequency_penalty = 0 。模型参数 HTTP 200 ，一条choice ，正文OK，stop。 HTTP 200，生成正常结束。 达标"
-  },
-  {
-   "id": "C-010",
-   "group": "C",
-   "title": "temperature 非法值 只加temperature = 0.6 。模型 ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-010 temperature 非法值 只加temperature = 0.6 。模型 参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
-  },
-  {
-   "id": "C-011",
-   "group": "C",
-   "title": "top_p 非法值 只加top_p = 0.8 。模型参数· 错误码 HTTP ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-011 top_p 非法值 只加top_p = 0.8 。模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
-  },
-  {
-   "id": "C-012",
-   "group": "C",
-   "title": "n 非法值 只加n = 2 。模型参数· 错误码 HTTP 400，明确拒绝偏离",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-012 n 非法值 只加n = 2 。模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
-  },
-  {
-   "id": "C-013",
-   "group": "C",
-   "title": "presence_penalty 非法值 只加presence_penalty ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-013 presence_penalty 非法值 只加presence_penalty = 0.5 。 模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
-  },
-  {
-   "id": "C-014",
-   "group": "C",
-   "title": "frequency_penalty 非法值 只加frequency_penalt",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-014 frequency_penalty 非法值 只加frequency_penalty = 0.5 。 模型参数· 错误码 HTTP 400，明确拒绝偏离固定值。 HTTP 400，报参数错误。 达标"
-  },
-  {
-   "id": "C-015",
-   "group": "C",
-   "title": "low 档位",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-015 low 档位 向同一套推理题传顶层 reasoning_effort = \"low\" 。模型 参数· 推理强度 两次HTTP 200 ，均返回72、stop。 推理用量56／31。 请求正常结束。用实际生 效配置或同批重复测试支 持low 档判定。 达标"
-  },
-  {
-   "id": "C-016",
-   "group": "C",
-   "title": "high 档位",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-016 high 档位 向同一套推理题传顶层 reasoning_effort = \"high\" 。模 型参数· 推理强度 两次HTTP 200 ，均返回72、stop。 推理用量64／48。 请求正常结束。用实际生 效配置或同批重复测试支 持high 档判定。 达标"
-  },
-  {
-   "id": "C-017",
-   "group": "C",
-   "title": "max 档位",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-017 max 档位 向同一套推理题传顶层 reasoning_effort = \"max\" 。模 型参数· 推理强度 两次HTTP 200 ，均返回72、stop。 推理用量57／63。 请求正常结束。用实际生 效配置或同批重复测试支 持max 档判定。 达标"
-  },
-  {
-   "id": "C-018",
-   "group": "C",
-   "title": "默认推理档位",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-018 默认推理档位 省略reasoning_effort ，与显式 max 同批对照。模型参数· 推 理强度 两次HTTP 200 ，均返回72、stop。 推理用量53／60。 默认按max 处理。记录可 核验配置或重复测试证 据。 达标"
-  },
-  {
-   "id": "C-019",
-   "group": "C",
-   "title": "拒绝medium 档位 传reasoning_effort = \"medium\"",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-019 拒绝medium 档位 传reasoning_effort = \"medium\" 。推理强度· 错误码 HTTP 200 ，正文为72。渠道接受额外档位，按本项目口径计为达标。 与官方对照一致地返回参 数错误。本轮渠道额外档 位按约定记录，官方三档 和默认成功即可达标。 达标"
-  },
-  {
-   "id": "C-020",
-   "group": "C",
-   "title": "拒绝none 档位 传reasoning_effort = \"none\" 。 模",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-020 拒绝none 档位 传reasoning_effort = \"none\" 。 模型参数· 错误码 HTTP 200 ，正文为72。渠道接受额外档位，按本项目口径计为达标。 与官方对照一致地返回参 数错误。本轮渠道额外档 位按约定记录，官方三档 和默认成功即可达标。 达标"
-  },
-  {
-   "id": "C-021",
-   "group": "C",
-   "title": "旧版thinking 的兼容 传thinking = {\"type\":\"disa",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-021 旧版thinking 的兼容 传thinking = {\"type\":\"disabled\"} 。模型参数· 保留式思考 官方和厂商均返回HTTP 200，正文 为72，正常结束。 HTTP 状态与错误语义符合官方实测。 达标"
-  },
-  {
-   "id": "C-022",
-   "group": "C",
-   "title": "小输出预算",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-022 小输出预算 用长输出提示，设 max_completion_tokens = 16 。 Chat API 输出16 tokens。 usage.completion_tokens ≤ 16。 达标"
-  },
-  {
-   "id": "C-023",
-   "group": "C",
-   "title": "预算耗尽的结束原因 沿用C-022，确保样本已耗尽 输出预算。Chat API ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-023 预算耗尽的结束原因 沿用C-022，确保样本已耗尽 输出预算。Chat API 同C-022 ，输出达到16，结束原因 为length。 finish_reason 为length。 达标"
-  },
-  {
-   "id": "C-024",
-   "group": "C",
-   "title": "默认输出预算 不传输出上限，查生效配置或 做等效对照。Chat API 省略上限",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-024 默认输出预算 不传输出上限，查生效配置或 做等效对照。Chat API 省略上限时输出131,072 tokens，length。 默认上限为131,072 tokens。 达标"
-  },
-  {
-   "id": "C-025",
-   "group": "C",
-   "title": "允许的最大设置",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-025 允许的最大设置 短输入搭配 max_completion_tokens = 1048576 。Chat API 设置1,048,576，HTTP 200 ，正文 OK、stop 。窗口内预算调整另见 C-095。 接受该设置并按剩余上下 文调整本次预算。 达标"
-  },
-  {
-   "id": "C-026",
-   "group": "C",
-   "title": "超过可配置上限",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-026 超过可配置上限 短输入搭配 max_completion_tokens = 1048577 。Chat API 传入1,048,577 时双方均返回HTTP 200、OK。仅确认短请求的参数接 收行为。 返回与官方实测一致的边 界校验结果。 达标"
-  },
-  {
-   "id": "C-027",
-   "group": "C",
-   "title": "旧字段",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-027 旧字段 max_tokens 合同 项 若承诺旧SDK 兼容，单传 max_tokens = 16 。Chat API 兼容单独传max_tokens。HTTP 200 ，输出16 tokens，length。 输出截断行为与官方旧字 段对照一致。 达标"
-  },
-  {
-   "id": "C-028",
-   "group": "C",
-   "title": "SSE 事件格式 传stream=true ，解析[DONE] 前的data 事",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-028 SSE 事件格式 传stream=true ，解析[DONE] 前的data 事件。流式输出 24 个JSON 数据事件均可解析。 数据事件正文均为可解析 的JSON。 达标"
-  },
-  {
-   "id": "C-029",
-   "group": "C",
-   "title": "流式推理片段",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-029 流式推理片段 发推理题，拼接 delta.reasoning_content 。Chat API · 流式输出 拼接得到222 字符推理内容。 能够重组非空推理文本。 达标"
-  },
-  {
-   "id": "C-030",
-   "group": "C",
-   "title": "流式正文片段 发已知答案题，只拼接delta.content 。流式输出 拼接正",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-030 流式正文片段 发已知答案题，只拼接delta.content 。流式输出 拼接正文为72。 正文重组后包含已知答案。 达标"
-  },
-  {
-   "id": "C-031",
-   "group": "C",
-   "title": "流式结束原因 让普通文本流正常完成，读finish_reason 。Chat A",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-031 流式结束原因 让普通文本流正常完成，读finish_reason 。Chat API 正常文本流结束原因为stop。 正常文本结束时出现stop。 达标"
-  },
-  {
-   "id": "C-032",
-   "group": "C",
-   "title": "SSE 传输结束 记录一次正常生成的最后一条SSE 事件。流式输出 最后一个事件",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-032 SSE 传输结束 记录一次正常生成的最后一条SSE 事件。流式输出 最后一个事件为data: [DONE]。 最后以data: [DONE] 标记结束。 达标"
-  },
-  {
-   "id": "C-033",
-   "group": "C",
-   "title": "流式用量块",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-033 流式用量块 在stream_options 内设 include_usage=true 。Chat API · 流式输出 用量108 + 70 = 178 。独立 choices=[] 用量帧。 开启用量后能读取输入、 输出和总tokens，加总正 确。帧结构差异记实测。 达标"
-  },
-  {
-   "id": "C-034",
-   "group": "C",
-   "title": "省略用量选项 省略stream_options，记录是否 返回用量。流式输出",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-034 省略用量选项 省略stream_options，记录是否 返回用量。流式输出 省略选项时双方用量可读且加总正 确。官方用量在choices 内，厂商为 独立用量帧。显式false 时仅官方返 回用量。 默认用量行为与官方实测 一致。 达标"
-  },
-  {
-   "id": "C-035",
-   "group": "C",
-   "title": "流被中断 在完成前断开测试客户端连 接，保存事件。流式输出 客户端于第一段输出后",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-035 流被中断 在完成前断开测试客户端连 接，保存事件。流式输出 客户端于第一段输出后主动断开。 保存2 个事件，未收到[DONE] 或最终用量。 该次请求能识别为未完成，允许缺少用量块。 达标"
-  },
-  {
-   "id": "C-036",
-   "group": "C",
-   "title": "输入Token 字段",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-036 输入Token 字段 非流式读取 usage.prompt_tokens 。Chat API prompt_tokens = 108。 为非负整数，计入全部输入。 达标"
-  },
-  {
-   "id": "C-037",
-   "group": "C",
-   "title": "输出Token 字段",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-037 输出Token 字段 非流式读取 usage.completion_tokens 。Chat API · 保留式思考 completion_tokens = 72，含推理和正 文。 为非负整数，含正文与推 理输出消耗。 达标"
-  },
-  {
-   "id": "C-038",
-   "group": "C",
-   "title": "总Token 用量 核对非流式usage 的三个汇总 数字。Chat API 1",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-038 总Token 用量 核对非流式usage 的三个汇总 数字。Chat API 108 + 72 = 180。 total_tokens = prompt_tokens + completion_tokens。 达标"
-  },
-  {
-   "id": "C-039",
-   "group": "C",
-   "title": "推理Token 明细",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-039 推理Token 明细 发推理题，查看 completion_tokens_details 。 Chat API · 保留式思考 推理明细61 ，对应输出总量72。 与官方字段口径一致。若 有reasoning_tokens，其值 不超过 completion_tokens。 达标"
-  },
-  {
-   "id": "C-040",
-   "group": "C",
-   "title": "非流式推理字段",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-040 非流式推理字段 发推理题，读取 message.reasoning_content 。保 留式思考· Chat API C-036 的message.reasoning_content 非空，共89 字符。 在完整响应中可单独读到 非空推理内容。 达标"
-  },
-  {
-   "id": "C-041",
-   "group": "C",
-   "title": "多轮保留思考",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-041 多轮保留思考 首轮用唯一编号。次轮加上原 样assistant 历史，再问编号。 保留式思考 回传原助手消息后，复述 KA-173869。 历史可正常回传，次轮答 出同一编号。 达标"
-  },
-  {
-   "id": "C-042",
-   "group": "C",
-   "title": "非流式JSON Mode 设type=json_object ，要求返回JSON",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-042 非流式JSON Mode 设type=json_object ，要求返回JSON 对象。结构化输出 非流式原正文为{\"count\":3}，按本 地对象或Schema 校验。 正文直接解析为JSON 对象。 达标"
-  },
-  {
-   "id": "C-043",
-   "group": "C",
-   "title": "流式JSON Mode 加stream=true，重组正文后解 析。结构化输出 ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-043 流式JSON Mode 加stream=true，重组正文后解 析。结构化输出 流式原正文为{\"count\":3}，按本地 对象或Schema 校验。 重组正文直接解析为JSON 对象。 达标"
-  },
-  {
-   "id": "C-044",
-   "group": "C",
-   "title": "严格Schema 正向 设type=json_schema 、strict=tr",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-044 严格Schema 正向 设type=json_schema 、strict=true ，应用页首schema。 结构化输出 严格Schema 原正文为{\"count\":3}， 按本地对象或Schema 校验。 正文通过本地schema 校验。 达标"
-  },
-  {
-   "id": "C-045",
-   "group": "C",
-   "title": "严格Schema 负向 仅替换为官方walle 拒绝的schema 。结构化输出",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-045 严格Schema 负向 仅替换为官方walle 拒绝的schema 。结构化输出· Chat API HTTP 400 ，指出属性count 的type 无效。 错误或warning 与官方同一用例一致。 达标"
-  },
-  {
-   "id": "C-046",
-   "group": "C",
-   "title": "指定正文前缀",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-046 指定正文前缀 在末条assistant 消息传 partial=true 和指定前缀。 Partial Mode 前缀ABC ，预期后缀DE。实际返 回ABCDE。 拼接前缀与返回正文后可 连贯续写。 未达标"
-  },
-  {
-   "id": "C-047",
-   "group": "C",
-   "title": "续写截断正文",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-047 续写截断正文 让截断落在正文，带已有推理 和正文作partial 前缀。Partial Mode 正文已被length 截断。续写从101 重新输出，重复了已有前缀。 续写从截断点继续，前缀 无重复。 未达标"
-  },
-  {
-   "id": "C-048",
-   "group": "C",
-   "title": "续写与简单Schema",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-048 续写与简单Schema 已有合法JSON 片段作partial 前缀，同时设简单严格 schema 。Partial Mode · 结构化 输出 已有片段{\"count\": ，实际返回完整 {\"count\":3}。拼接后无法解析。 拼接的完整JSON 通过 schema 校验。 未达标"
-  },
-  {
-   "id": "C-049",
-   "group": "C",
-   "title": "单个停止词 传stop = \"|CUT|\" 。Chat API 对照全文为A|C",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-049 单个停止词 传stop = \"|CUT|\" 。Chat API 对照全文为A|CUT|B，设置停止词 后只回A。 可见输出在匹配前停止，匹配串未输出。 达标"
-  },
-  {
-   "id": "C-050",
-   "group": "C",
-   "title": "停止词数组 传stop = [\"|MISS|\",\"|CUT|\"] 。Chat A",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-050 停止词数组 传stop = [\"|MISS|\",\"|CUT|\"] 。Chat API 对照全文为A|CUT|B，设置停止词 后只回A。 遇到可匹配项时停止。 达标"
-  },
-  {
-   "id": "C-051",
-   "group": "C",
-   "title": "停止词数量上限 传入6 个短停止词。Chat API HTTP 400 ，错误明",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-051 停止词数量上限 传入6 个短停止词。Chat API HTTP 400 ，错误明确报出最大5 项。 与官方对照一致地拒绝超 出5 项的数组。 达标"
-  },
-  {
-   "id": "C-052",
-   "group": "C",
-   "title": "停止词字节上限 传入1 个长度为33 ASCII 字节 的停止词。Chat AP",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-052 停止词字节上限 传入1 个长度为33 ASCII 字节 的停止词。Chat API HTTP 400 ，明确报33 字节超出32。 与官方对照一致地拒绝超 出32 字节的停止词。 达标"
-  },
-  {
-   "id": "C-053",
-   "group": "C",
-   "title": "logprobs 传logprobs=true，记录原始响 应。Chat API",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-053 logprobs 传logprobs=true，记录原始响 应。Chat API HTTP 200 。返回34 个输出Token 的概率。 概率字段或不支持的错误与官方实测一致。 达标"
-  },
-  {
-   "id": "C-054",
-   "group": "C",
-   "title": "top_logprob s 合法值 加top_logprobs=3 ，保留log",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-054 top_logprob s 合法值 加top_logprobs=3 ，保留logprobs=true 。Chat API HTTP 200 。返回43 个输出Token 的概率，第一个输出Token 有3 个候选。 实际返回候选概率的行为与官方实测一致。 达标"
-  },
-  {
-   "id": "C-055",
-   "group": "C",
-   "title": "top_logprob s 越界 将top_logprobs 改为21 。Cha",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-055 top_logprob s 越界 将top_logprobs 改为21 。Chat API HTTP 400 ，明确限定top_logprobs 为0–20。 越界行为与官方实测一致。 达标"
-  },
-  {
-   "id": "C-056",
-   "group": "C",
-   "title": "prediction 传type=content 的prediction 。Ch",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-056 prediction 传type=content 的prediction 。Chat API 双方均返回HTTP 200、OK，均未返回预测命中计量。 接收及返回字段与官方实测一致。 达标"
-  },
-  {
-   "id": "C-057",
-   "group": "C",
-   "title": "safety_ident ifier 传稳定的合成用户ID 。Chat API ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-057 safety_ident ifier 传稳定的合成用户ID 。Chat API 双方均返回HTTP 200、OK，均未回显用户标识。 字段接收方式与官方实测一致。 达标"
-  },
-  {
-   "id": "C-058",
-   "group": "C",
-   "title": "图片Base64 直传 通过image_url 传PNG data URL ，询",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-058 图片Base64 直传 通过image_url 传PNG data URL ，询问图片编号。视觉输入 识别PNG 编号74026。 答出该图中的编号。 达标"
-  },
-  {
-   "id": "C-059",
-   "group": "C",
-   "title": "多图顺序 在content 数组按固定顺序放入 两张图。视觉输入 依次识别740",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-059 多图顺序 在content 数组按固定顺序放入 两张图。视觉输入 依次识别74026、91357。 按图片顺序回答两个编号。 达标"
-  },
-  {
-   "id": "C-060",
-   "group": "C",
-   "title": "图文联合 随图给出文本编号，要求同时 区分两者。视觉输入 图号74026 ，文字",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-060 图文联合 随图给出文本编号，要求同时 区分两者。视觉输入 图号74026 ，文字号28639，正确区分。 正确区分图片与文本中的编号。 达标"
-  },
-  {
-   "id": "C-061",
-   "group": "C",
-   "title": "图像输入计量 对照相同文字、有图和无图的 用量。视觉输入· 计算Token 有图",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-061 图像输入计量 对照相同文字、有图和无图的 用量。视觉输入· 计算Token 有图183 ，无图95 ，相差88 输入tokens。 有图请求计入视觉Token。 达标"
-  },
-  {
-   "id": "C-062",
-   "group": "C",
-   "title": "图像流式回传 对C-058 加stream=true，重组 正文。视觉输入· 流",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-062 图像流式回传 对C-058 加stream=true，重组 正文。视觉输入· 流式输出 重组SSE 正文得到74026。 重组正文仍包含正确图片编号。 达标"
-  },
-  {
-   "id": "C-063",
-   "group": "C",
-   "title": "图片文件ID 引用 purpose=image 上传，通过image_url 引",
-   "report_verdict": {
-    "kimi-k3": "不适用",
-    "kimi-k3.1-pro": "不适用"
-   },
-   "row": "C-063 图片文件ID 引用 purpose=image 上传，通过image_url 引用ms:// ID 。视觉 输入· 文件上传 文件上传及对象存储引用排除于本轮第三方渠道范围。 能识别上传图中的编号。 不适用"
-  },
-  {
-   "id": "C-064",
-   "group": "C",
-   "title": "视频文件ID 引用 purpose=video 上传，通过video_url 引",
-   "report_verdict": {
-    "kimi-k3": "不适用",
-    "kimi-k3.1-pro": "不适用"
-   },
-   "row": "C-064 视频文件ID 引用 purpose=video 上传，通过video_url 引用ms:// ID 。视觉 输入· 文件上传 按非官方渠道验收口径，视频文件ID 引用不适用。 能答出视频中出现的编号。 不适用"
-  },
-  {
-   "id": "C-065",
-   "group": "C",
-   "title": "视频Base64 直传 将MP4 编码为Base64 data URL ，传入v",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-065 视频Base64 直传 将MP4 编码为Base64 data URL ，传入video_url.url，按顺序询问视频中的编号。 HTTP 200 。直接传入MP4，按顺序 返回Q7M4、V2R9、L8X3。 按顺序正确读出视频中的编号。 达标"
-  },
-  {
-   "id": "C-066",
-   "group": "C",
-   "title": "删除测试文件合同项 按文件API 删除此次上传的文 件。文件删除 本轮使用直接媒",
-   "report_verdict": {
-    "kimi-k3": "不适用",
-    "kimi-k3.1-pro": "不适用"
-   },
-   "row": "C-066 删除测试文件合同项 按文件API 删除此次上传的文 件。文件删除 本轮使用直接媒体输入，未创建测试文件。 删除结果与官方契约一致。 不适用"
-  },
-  {
-   "id": "C-067",
-   "group": "C",
-   "title": "公网图片URL 用公网HTTP(S) 图片地址替代 data URL 。视觉输入",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-067 公网图片URL 用公网HTTP(S) 图片地址替代 data URL 。视觉输入 HTTP 400 ，明确仅接受Base64 图片 数据，不支持公网URL。 官方不支持该输入。厂商额外支持时登记接口差异。 达标"
-  },
-  {
-   "id": "C-068",
-   "group": "C",
-   "title": "SVG 图片输入 用SVG data URL 替代PNG 。视觉输入 HTTP ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-068 SVG 图片输入 用SVG data URL 替代PNG 。视觉输入 HTTP 400 ，无法加载SVG 作为图片。 SVG 图片输入被拒绝。 达标"
-  },
-  {
-   "id": "C-069",
-   "group": "C",
-   "title": "损坏的base64",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-069 损坏的base64 在PNG data URL 中传无法解 码的内容。视觉输入· Chat API HTTP 400 ，拒绝损坏PNG 载荷。 按官方同一用例的错误方式处理。 达标"
-  },
-  {
-   "id": "C-070",
-   "group": "C",
-   "title": "错误的视觉消息类型 将图文content 数组序列化成字 符串再发送。视觉输入·",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-070 错误的视觉消息类型 将图文content 数组序列化成字 符串再发送。视觉输入· Chat API HTTP 200 ，按文本处理，回复42738，未识别到正确图号。 与官方对照一致，不把字符串解析为有效视觉输入。 达标"
-  },
-  {
-   "id": "C-071",
-   "group": "C",
-   "title": "auto 工具选择 设tool_choice=auto，提示应查 询状态。工具约",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-071 auto 工具选择 设tool_choice=auto，提示应查 询状态。工具约束 auto 调用get_status，city=Beijing。 行为与官方同批样本一致，允许模型按上下文选择。 达标"
-  },
-  {
-   "id": "C-072",
-   "group": "C",
-   "title": "none 工具选择 声明get_status ，并设tool_choice=no",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-072 none 工具选择 声明get_status ，并设tool_choice=none 。工具约束 HTTP 200，tool_calls 为零。 不产生tool_calls。 达标"
-  },
-  {
-   "id": "C-073",
-   "group": "C",
-   "title": "required 工具选择 声明get_status ，并设tool_choic",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-073 required 工具选择 声明get_status ，并设tool_choice=required 。工具约束 调用已声明的get_status，city=Beijing。 至少调用一次已声明的工具。 达标"
-  },
-  {
-   "id": "C-074",
-   "group": "C",
-   "title": "强制指定函数 tool_choice 传指定get_status 的 函数对象。",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-074 强制指定函数 tool_choice 传指定get_status 的 函数对象。工具约束 HTTP 400，明确不允许思考开启时指定函数。 思考开启时返回HTTP 400。 达标"
-  },
-  {
-   "id": "C-075",
-   "group": "C",
-   "title": "required 缺少工具 保留required，移除本轮所有 工具声明。工具约",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-075 required 缺少工具 保留required，移除本轮所有 工具声明。工具约束· Chat API HTTP 400 ，提示required 至少需要声明一个工具。 报错行为与官方对照一致。 达标"
-  },
-  {
-   "id": "C-076",
-   "group": "C",
-   "title": "工具调用结束原因 非流式触发一次工具调用，检 查finish_reason 。工",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-076 工具调用结束原因 非流式触发一次工具调用，检 查finish_reason 。工具调用· Chat API C-073 的finish_reason 为tool_calls。 finish_reason 为tool_calls。 达标"
-  },
-  {
-   "id": "C-077",
-   "group": "C",
-   "title": "工具调用标识 非流式读取tool_calls 中的ID 。工具调用· Chat ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-077 工具调用标识 非流式读取tool_calls 中的ID 。工具调用· Chat API C-073 返回非空调用ID。 每次工具调用有可用于回 传的非空ID。 达标"
-  },
-  {
-   "id": "C-078",
-   "group": "C",
-   "title": "非流式工具参数",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-078 非流式工具参数 读取function.arguments，用本 地JSON Schema 校验。工具 调用· Schema 预检 C-073 arguments 可解析为 {\"city\":\"Beijing\"}。 arguments 可从JSON 字符 串解析并通过schema。 达标"
-  },
-  {
-   "id": "C-079",
-   "group": "C",
-   "title": "流式工具参数",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-079 流式工具参数 加stream=true ，按index 拼接 arguments 增量。工具调用· 流式输出 按index 重组后可解析出 city=Beijing。 拼接后的参数可解析并通 过同一schema。 达标"
-  },
-  {
-   "id": "C-080",
-   "group": "C",
-   "title": "工具函数名",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-080 工具函数名 非流式读取tool_calls 中的 function.name 。工具调用· Chat API C-073 的function.name 为 get_status。 返回已声明的get_status。 达标"
-  },
-  {
-   "id": "C-081",
-   "group": "C",
-   "title": "工具调用历史回传 原样回传含reasoning_content 和tool_ca",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-081 工具调用历史回传 原样回传含reasoning_content 和tool_calls 的assistant 消息。 工具调用· 保留式思考 回传完整assistant 及匹配工具ID 后，HTTP 200。 配套的工具回传请求可被正常接收。 达标"
-  },
-  {
-   "id": "C-082",
-   "group": "C",
-   "title": "工具结果用于正文 以匹配的tool_call_id 回传ST-257 。工具调用",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-082 工具结果用于正文 以匹配的tool_call_id 回传ST-257 。工具调用 读取工具结果后，正文返回ST-257。 最终正文正确引用ST-257。 达标"
-  },
-  {
-   "id": "C-083",
-   "group": "C",
-   "title": "多工具结果关联 回传两条不同编号的工具结 果，按ID 关联。工具调用 通过两个调",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-083 多工具结果关联 回传两条不同编号的工具结 果，按ID 关联。工具调用 通过两个调用ID 分别回填，正文给 出Beijing→ST-257、Shanghai→SH-418。 最终正文将两个结果归到对应工具调用。 达标"
-  },
-  {
-   "id": "C-084",
-   "group": "C",
-   "title": "system 注入工具 只在一条system 消息的tools 内注入目标工具。",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-084 system 注入工具 只在一条system 消息的tools 内注入目标工具。动态工具 system 在第一条时未触发工具。按官方示例将声明置于用户消息后，复测成功。 后续调用可使用该目标工具。 达标"
-  },
-  {
-   "id": "C-085",
-   "group": "C",
-   "title": "撤销动态声明",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-085 撤销动态声明 在后续请求移除声明，其他位 置也不声明目标工具。动态工 具 移除声明后返回工具不可用，无 tool_calls。 接口不再生成该工具的有 效调用。 达标"
-  },
-  {
-   "id": "C-086",
-   "group": "C",
-   "title": "动态工具与content 冲突 在同一system 消息同时传tools 和co",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-086 动态工具与content 冲突 在同一system 消息同时传tools 和content 。动态工具 HTTP 400 ，明确提示tools 与content 不能同时使用。 HTTP 400，错误指向两个字段不能同时使用。 达标"
-  },
-  {
-   "id": "C-087",
-   "group": "C",
-   "title": "工具缺少函数名",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-087 工具缺少函数名 从工具定义移除 function.name 。工具调用· 拒 绝预检 HTTP 400，明确拒绝缺少函数名 称。 HTTP 400。 达标"
-  },
-  {
-   "id": "C-088",
-   "group": "C",
-   "title": "拒绝非法工具Schema 传一份walle 拒绝的strict 工具schema",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-088 拒绝非法工具Schema 传一份walle 拒绝的strict 工具schema 。Schema 预检 HTTP 400 ，报工具参数Schema 的type 非法。 HTTP 400，报工具定义错误。 达标"
-  },
-  {
-   "id": "C-089",
-   "group": "C",
-   "title": "128K 输入",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-089 128K 输入 发送约131,072 个输入token， 答一个已知编号。计算Token · 官方计费 HTTP 200 ，实测输入131,155 tokens ，检索得R3Q-162508。 请求完成并返回该编号。 达标"
-  },
-  {
-   "id": "C-090",
-   "group": "C",
-   "title": "512K 输入",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-090 512K 输入 发送约524,288 个输入token， 答一个已知编号。计算Token · 官方计费 HTTP 200 ，实测输入524,309 tokens ，检索得R3Q-162508。 请求完成并返回该编号。 达标"
-  },
-  {
-   "id": "C-091",
-   "group": "C",
-   "title": "近窗口检索首部",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-091 近窗口检索首部 发送约1,044,000 个输入 token ，只问首部编号。计算 Token · 官方计费 HTTP 200 ，实测输入1,043,967 tokens ，检索得J7F-840219。 能找回首部编号，输入未 被静默删减。 达标"
-  },
-  {
-   "id": "C-092",
-   "group": "C",
-   "title": "近窗口检索中部 复用近窗口样本，只问中部编 号。计算Token · 官方计费 H",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-092 近窗口检索中部 复用近窗口样本，只问中部编 号。计算Token · 官方计费 HTTP 200 ，实测输入1,043,967 tokens ，检索得R3Q-162508。 能找回中部编号。 达标"
-  },
-  {
-   "id": "C-093",
-   "group": "C",
-   "title": "近窗口检索尾部 复用近窗口样本，只问尾部编 号。计算Token · 官方计费 H",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-093 近窗口检索尾部 复用近窗口样本，只问尾部编 号。计算Token · 官方计费 HTTP 200 ，实测输入1,043,967 tokens ，检索得Z9T-734650。 能找回尾部编号。 达标"
-  },
-  {
-   "id": "C-094",
-   "group": "C",
-   "title": "超窗输入",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-094 超窗输入 发送达到或超过1,048,576 token 的输入。官方计费· 错 误码 HTTP 400 。错误回报窗口 1,048,576 ，输入1,049,853，明确超 窗。 HTTP 400，错误指向输入 长度超限。 达标"
-  },
-  {
-   "id": "C-095",
-   "group": "C",
-   "title": "剩余预算自动调整 窗口内长输入加高输出预算， 使两项之和越窗。Chat API ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-095 剩余预算自动调整 窗口内长输入加高输出预算， 使两项之和越窗。Chat API 请求预算4,096 。输入1,048,523，剩 余53 ，实出50。 请求仍被接受，本次输出Token 不超过剩余空间。 达标"
-  },
-  {
-   "id": "C-096",
-   "group": "C",
-   "title": "剩余预算耗尽 用长输出样本耗尽C-095 调低 的预算。Chat API 结束原",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-096 剩余预算耗尽 用长输出样本耗尽C-095 调低 的预算。Chat API 结束原因为length ，实际输出50 tokens。 finish_reason 为length。 达标"
-  },
-  {
-   "id": "C-097",
-   "group": "C",
-   "title": "首次写入",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-097 首次写入 同组织同模型，使用新的长前 缀进行首调。上下文缓存· Chat API 首调命中缺字段，写入5,376。 满足写入条件时 cache_write_tokens 大于 0。 达标"
-  },
-  {
-   "id": "C-098",
-   "group": "C",
-   "title": "前缀复用命中",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-098 前缀复用命中 TTL 内复用C-097 的前缀，仅 修改末尾问题。上下文缓存· Chat API 12 秒后复用长前缀。命中5,376，写 入0。 cached_tokens 高于首次请 求。 达标"
-  },
-  {
-   "id": "C-099",
-   "group": "C",
-   "title": "改动前缀失配 改动靠近前缀开头的长文本， 再发起请求。上下文缓存 改动前175 ",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-099 改动前缀失配 改动靠近前缀开头的长文本， 再发起请求。上下文缓存 改动前175 个词后，未返命中字 段，重新写入5,376。 改动位置之后的内容不命中旧缓存。 达标"
-  },
-  {
-   "id": "C-100",
-   "group": "C",
-   "title": "默认5m 缓存过期 省略TTL。写入后保持无活 动，超过5 分钟复测。上下文缓存",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-100 默认5m 缓存过期 省略TTL。写入后保持无活 动，超过5 分钟复测。上下文缓存 空闲约6 分钟后未返命中字段，重 新写入5,376。 原前缀已过期，可观察重新写入。 达标"
-  },
-  {
-   "id": "C-101",
-   "group": "C",
-   "title": "1h 档延时命中 给新前缀设ttl=1h ，写入6 分 钟后再调。上下文缓存 1",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-101 1h 档延时命中 给新前缀设ttl=1h ，写入6 分 钟后再调。上下文缓存 1h 首次响应计入5m 写入5,376、1h 写入0。6 分钟后未返命中字段，重 新写入5,376。 原前缀仍可命中。 未达标"
-  },
-  {
-   "id": "C-102",
-   "group": "C",
-   "title": "1h 档过期 1h 前缀写入后无活动，超过1 小时复测。上下文缓存 独立1h 缓",
-   "report_verdict": {
-    "kimi-k3": "受阻",
-    "kimi-k3.1-pro": "受阻"
-   },
-   "row": "C-102 1h 档过期 1h 前缀写入后无活动，超过1 小时复测。上下文缓存 独立1h 缓存未建立。预热计入5m 写入5,376、1h 写入0 ，无法确认1h 过期。 原前缀已过期并重新写入。 受阻"
-  },
-  {
-   "id": "C-103",
-   "group": "C",
-   "title": "命中续期",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-103 命中续期 5m 前缀在第4 分钟命中一 次，第7 分钟再请求。上下文 缓存 第4 分钟命中5,376 ，第7 分钟命中 5,376。 第7 分钟仍能命中。 达标"
-  },
-  {
-   "id": "C-104",
-   "group": "C",
-   "title": "缓存读取用量",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-104 缓存读取用量 用热请求查看 prompt_tokens_details 。上下文 缓存· Chat API 热请求cached_tokens = 5,376。响应 读用量与前缀复用记录吻合。 cached_tokens 与缓存读取 记录相符。 达标"
-  },
-  {
-   "id": "C-105",
-   "group": "C",
-   "title": "5m 缓存写入用量 用新前缀触发5m 写入，核对 该档响应头。上下文缓存· Ch",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "C-105 5m 缓存写入用量 用新前缀触发5m 写入，核对 该档响应头。上下文缓存· Chat API 显式5m ，正文写入5,376 ，响应头5m=5,376、1h=0。 5m 写入Token 数与用量明细相符。 达标"
-  },
-  {
-   "id": "C-106",
-   "group": "C",
-   "title": "1h 缓存写入用量 用新前缀触发1h 写入，核对 该档响应头。上下文缓存· Ch",
-   "report_verdict": {
-    "kimi-k3": "未达标",
-    "kimi-k3.1-pro": "未达标"
-   },
-   "row": "C-106 1h 缓存写入用量 用新前缀触发1h 写入，核对 该档响应头。上下文缓存· Chat API 显式1h ，正文写入5,376 ，响应头5m=5,376、1h=0。 1h 写入Token 数与用量明细相符。 未达标"
-  },
-  {
-   "id": "M-001",
-   "group": "M",
-   "title": "文本内容块",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "M-001 文本内容块 按本节示例发送非流式算术 题，读取content 。Messages API 官方同路径返回HTML。改用渠道 /v1/messages，HTTP 200， text=323。 HTTP 200，text 内容块含 323。 达标"
-  },
-  {
-   "id": "M-002",
-   "group": "M",
-   "title": "图片内容块",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "M-002 图片内容块 按Messages 格式发送带唯一编 号的PNG 内容块。Messages API PNG 内容块返回74026。 答出图中可见编号。 达标"
-  },
-  {
-   "id": "M-003",
-   "group": "M",
-   "title": "工具结果回传",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "M-003 工具结果回传 声明模拟工具，回传与 tool_use_id 匹配的tool_result。 Messages API 首测仅回257。明确要求保留字母及 连字符并结构化回填后，复测返回 ST-257。 后续正文引用正确工具结 果。 达标"
-  },
-  {
-   "id": "M-004",
-   "group": "M",
-   "title": "流式结束事件",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "M-004 流式结束事件 在同一算术题中传 stream=true ，留存原始SSE 。 Messages API · 流式输出 SSE 末事件为message_stop。 正常SSE 以message_stop 收尾。 达标"
-  },
-  {
-   "id": "M-005",
-   "group": "M",
-   "title": "推理档位 发送output_config.effort=high 的推理题。Me",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "M-005 推理档位 发送output_config.effort=high 的推理题。Messages API 双方high 均返回HTTP 200 、正文323 ，均含thinking 块。 接收该档位，行为与官方同一模型的对照一致。 达标"
-  },
-  {
-   "id": "M-006",
-   "group": "M",
-   "title": "输入用量",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "M-006 输入用量 记录usage.input_tokens 及缓存 读取、写入用量。Messages API 普通输入95 ，缓存读0 、写0。总输 入95。 总输入按普通输入、缓存 读取和缓存写入加总。 达标"
-  },
-  {
-   "id": "R-001",
-   "group": "R",
-   "title": "文本输出项",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "R-001 文本输出项 按本节示例用input 发送算术 题，从output 中定位正文。 Responses API HTTP 200， output.message.output_text=323。 HTTP 200，message 内的 output_text 含323。 达标"
-  },
-  {
-   "id": "R-002",
-   "group": "R",
-   "title": "推理档位 发送reasoning.effort=high 的推 理题。Respo",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "R-002 推理档位 发送reasoning.effort=high 的推 理题。Responses API 双方high 均返回HTTP 200 、正文323 ，并包含reasoning 与message。 接收该档位，行为与官方同一模型的对照一致。 达标"
-  },
-  {
-   "id": "R-003",
-   "group": "R",
-   "title": "结构化输出 用text.format 传简单JSON schema 。Respo",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "R-003 结构化输出 用text.format 传简单JSON schema 。Responses API 输出{\"count\":3} ，通过本地严格Schema 校验。 完整输出通过指定schema 校验。 达标"
-  },
-  {
-   "id": "R-004",
-   "group": "R",
-   "title": "流式结束事件",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "R-004 流式结束事件 在同一算术题中传 stream=true ，留存原始SSE 。 Responses API 原始SSE 收到response.completed。 正常流出现response.completed 事件。 达标"
-  },
-  {
-   "id": "R-005",
-   "group": "R",
-   "title": "响应Token 用量 读取完成响应的usage 对象。Responses API",
-   "report_verdict": {
-    "kimi-k3": "达标",
-    "kimi-k3.1-pro": "达标"
-   },
-   "row": "R-005 响应Token 用量 读取完成响应的usage 对象。Responses API 输入95 ，输出44 ，合计139，加总一致。 input_tokens、 output_tokens 、 total_tokens 可读取，计数 口径与官方一致。 达标"
-  },
-  {
-   "id": "J-001",
-   "group": "J",
-   "title": "视频Base64 直传",
-   "report_verdict": {
-    "kimi-k3": null,
-    "kimi-k3.1-pro": null
-   },
-   "row": "J-001 视频Base64 直传 通过 video_url 传 mp4 data URL，询问视频里出现了什么动物。视觉输入 视频解析 答出兔子等动物。"
-  },
-  {
-   "id": "J-002",
-   "group": "J",
-   "title": "视频公网 URL",
-   "report_verdict": {
-    "kimi-k3": null,
-    "kimi-k3.1-pro": null
-   },
-   "row": "J-002 视频公网 URL video_url 传公网 mp4 地址，官方取不到视频源。视觉输入 视频解析 返回 400 InvalidParameter。"
-  },
-  {
-   "id": "J-003",
-   "group": "J",
-   "title": "图片冒充视频",
-   "report_verdict": {
-    "kimi-k3": null,
-    "kimi-k3.1-pro": null
-   },
-   "row": "J-003 图片冒充视频 把 PNG 的 data URL 声明成 video/mp4。视觉输入 视频解析 官方按单帧视频解析返回 200。"
-  },
-  {
-   "id": "J-004",
-   "group": "J",
-   "title": "视频细粒度追问",
-   "report_verdict": {
-    "kimi-k3": null,
-    "kimi-k3.1-pro": null
-   },
-   "row": "J-004 视频细粒度追问 同一条 mp4，追问画面里的昆虫颜色。视觉输入 视频解析 答出粉色蝴蝶等细节。"
-  },
-  {
-   "id": "J-005",
-   "group": "J",
-   "title": "损坏视频 Base64",
-   "report_verdict": {
-    "kimi-k3": null,
-    "kimi-k3.1-pro": null
-   },
-   "row": "J-005 损坏视频 Base64 video_url 传截断的 mp4 Base64。视觉输入 视频解析 返回 400 InvalidParameter。"
-  }
- ]
+  ]
 }
