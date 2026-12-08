@@ -154,6 +154,28 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
         }
 
         // ====================================================================
+        // 回执 → HTML：跑完立刻出可点开的报告，不用再回本地渲染
+        stage('2b-Report HTML') {
+            steps {
+                script {
+                    if (isTrue(params.DRY_RUN)) {
+                        echo 'DRY_RUN：跳过报告渲染。'
+                    } else {
+                        def receipt = receiptPath()
+                        if (!fileExists(receipt)) {
+                            echo "没有回执 ${receipt}，跳过渲染。"
+                        } else {
+                            def html = "${outDir()}/vendor119_ch${val(params.CHANNEL)}_" +
+                                       val(params.MODEL).replaceAll(/[^A-Za-z0-9._-]/, '_') + ".html"
+                            def rc = runPython("ci/render_vendor119_html.py \"${receipt}\" -o \"${html}\"")
+                            if (rc != 0) { echo "⚠️ 报告渲染失败（exit=${rc}），不影响判定。" }
+                        }
+                    }
+                }
+            }
+        }
+
+        // ====================================================================
         stage('3-Gate 判定') {
             steps {
                 script {
@@ -192,7 +214,10 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
 
     post {
         always {
-            archiveArtifacts artifacts: "${outDir()}/**", allowEmptyArchive: true, fingerprint: true
+            // 回执 JSON 和渲染出的 HTML 都归档；reports/ 里的历史基线报告一并带上，
+            // 这样 Job 构建页里蓝色"构建产物"能直接点开 HTML 看
+            archiveArtifacts artifacts: "${outDir()}/**,reports/**/*.html",
+                    allowEmptyArchive: true, fingerprint: true
         }
     }
 }

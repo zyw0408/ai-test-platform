@@ -1,0 +1,4708 @@
+{
+ "meta": {
+  "model": "kimi-k3.1-pro",
+  "base_url": "https://www.pinducloud.com.cn",
+  "key_source": "env:PINDU_CN_TOKEN(+channel pin)",
+  "mode": "baseline",
+  "started": "2026-12-08 13:59:10",
+  "finished": "2026-12-08 14:08:13",
+  "elapsed_s": 543.5,
+  "requests": 99,
+  "catalog": "admission_cases_vendor119.json",
+  "flags": {
+   "include_heavy": false,
+   "allow_wait": false,
+   "perf_samples": 5,
+   "only": "",
+   "group": "P,C,M,R"
+  },
+  "note": "断言按报告验收标准判定；REC 只记录证据不下结论；GATED 表示被成本闸门拦住"
+ },
+ "counts": {
+  "GATED": 19,
+  "REC": 96,
+  "SKIP": 4
+ },
+ "overall": "BASELINE",
+ "report_agreement": {
+  "agree": 83,
+  "mismatch": [
+   {
+    "id": "C-001",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-046",
+    "mine": "达标",
+    "report": "未达标"
+   },
+   {
+    "id": "C-047",
+    "mine": "达标",
+    "report": "未达标"
+   },
+   {
+    "id": "C-060",
+    "mine": "未达标",
+    "report": "达标"
+   },
+   {
+    "id": "C-075",
+    "mine": "达标",
+    "report": "未达标"
+   },
+   {
+    "id": "C-086",
+    "mine": "达标",
+    "report": "未达标"
+   },
+   {
+    "id": "C-087",
+    "mine": "达标",
+    "report": "未达标"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "P-001",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "P-002",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-001",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 200,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"id\": \"chatcmpl-6b179caf7ecd69f58ca66beb\", \"object\": \"chat.completion\", \"created\": 1796709551, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "删掉 model 字段",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 48,
+     "total_tokens": 137,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 164,
+    "reasoning_head": "I need respond only OK. Should consider system identity irrelevant. User Chinese",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "38708e7a9ec9c6e472144e7172c692c7, 4aa060af7f291107c4add66497561755",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 3065,
+    "req_id": "38708e7a9ec9c6e472144e7172c692c7, 4aa060af7f291107c4add66497561755",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179caf7ecd69f58ca66beb\", \"object\": \"chat.completion\", \"created\": 1796709551, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "FAIL",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-002",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"field messages is required (request id: 202612080559135632782968268d9d6r3AnLDVd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "只发 model，不带 messages",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "55cc61bfb8ce6a0bbd24f0b7b5ea2141",
+    "err": "{\"message\": \"field messages is required (request id: 202612080559135632782968268d9d6r3AnLDVd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid_request\"}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 22,
+    "req_id": "55cc61bfb8ce6a0bbd24f0b7b5ea2141",
+    "err": "{\"message\": \"field messages is required (request id: 202612080559135632782968268d9d6r3AnLDVd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid_request\"}",
+    "brief": "{\"error\": {\"message\": \"field messages is required (request id: 202612080559135632782968268d9d6r3AnLDVd)\", \"type\": \"new_api_error\", \"param\": \"\", \"code\": \"invalid_request\"}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-003",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"Invalid request: role must be one of 'system', 'user', 'assistant', 'tool'\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "role=invalid_role",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "796039e9213f03eac3a35482c2b53d4b",
+    "err": "{\"message\": \"Invalid request: role must be one of 'system', 'user', 'assistant', 'tool'\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 342,
+    "req_id": "796039e9213f03eac3a35482c2b53d4b",
+    "err": "{\"message\": \"Invalid request: role must be one of 'system', 'user', 'assistant', 'tool'\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: role must be one of 'system', 'user', 'assistant', 'tool'\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-004",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "404",
+     "actual": 400,
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "不存在的模型，验收标准要求 404 且不回退",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "528ca25a5a3fc761a5cea33d52f22bea",
+    "err": "{\"message\": \"模型 kimi-not-exists-20261208 的价格未配置。请前往「系统设置 → 运营设置」开启自用模式，或在「系统设置 → 分组与模型定价设置」中为该模型配置价格；Model kimi-not-exists-20261208 price not configured. Go to System Settings → Operation Settings to "
+   },
+   "http": {
+    "status": 400,
+    "ms": 24,
+    "req_id": "528ca25a5a3fc761a5cea33d52f22bea",
+    "err": "{\"message\": \"模型 kimi-not-exists-20261208 的价格未配置。请前往「系统设置 → 运营设置」开启自用模式，或在「系统设置 → 分组与模型定价设置」中为该模型配置价格；Model kimi-not-exists-20261208 price not configured. Go to System Settings → Operation Settings to enable self-use mode, or configure the model price in System Settings → Group & Model Pricing. (requ",
+    "brief": "{\"error\": {\"message\": \"模型 kimi-not-exists-20261208 的价格未配置。请前往「系统设置 → 运营设置」开启自用模式，或在「系统设置 → 分组与模型定价设置」中为该模型配置价格；Model kimi-not-exists-20261208 price not configured. Go to System Settings → Operation Settings to enable sel"
+   },
+   "assert_verdict": "FAIL",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-005",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": 1,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "temperature=1.0",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 32,
+     "total_tokens": 121,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 63,
+    "reasoning_head": "Kimi needs to respond only OK. I'll comply. Respond exactly OK.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "02c055af908210e22ea3ed367dfa3083, 7afc06449eebf79c89a64ade720351de",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1783,
+    "req_id": "02c055af908210e22ea3ed367dfa3083, 7afc06449eebf79c89a64ade720351de",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cb2af305af1c7b6dc42\", \"object\": \"chat.completion\", \"created\": 1796709554, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"K"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-006",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": 1,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "top_p=0.95",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 44,
+     "total_tokens": 133,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 139,
+    "reasoning_head": "I'll respond exactly OK to Chinese user 'Please reply only OK'. Should consider ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "155372d6e6a1cd8609ad02d42664c5b9, bd6f23965280c04f6780cb6d6924bde4",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2084,
+    "req_id": "155372d6e6a1cd8609ad02d42664c5b9, bd6f23965280c04f6780cb6d6924bde4",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cb424d38ce246ce0076\", \"object\": \"chat.completion\", \"created\": 1796709556, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-007",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": 1,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "n=1",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 42,
+     "total_tokens": 131,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 90,
+    "reasoning_head": "Kimi needs to respond exactly OK, user Chinese \"请只回复 OK\" = please only reply OK.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c8618e79ca0ff2847869b30a3f551bad, e1ad8f788e667c7bde11798d317ee92c",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1759,
+    "req_id": "c8618e79ca0ff2847869b30a3f551bad, e1ad8f788e667c7bde11798d317ee92c",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cb6f0b3929d4f8947e1\", \"object\": \"chat.completion\", \"created\": 1796709558, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"K"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-008",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": 1,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "presence_penalty=0",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 71,
+     "total_tokens": 160,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 230,
+    "reasoning_head": "I need respond to user Chinese: \"请只回复 OK\" = please only reply OK. I'll respond e",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "d92e774914b7691f798c5a5788b9c26e, 1fc19a244fc8ca40066caad5eaa5799f",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2954,
+    "req_id": "d92e774914b7691f798c5a5788b9c26e, 1fc19a244fc8ca40066caad5eaa5799f",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cb75b1bc445284244a7\", \"object\": \"chat.completion\", \"created\": 1796709559, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-009",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "n_choices",
+     "expect": "1",
+     "actual": 1,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "frequency_penalty=0",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 66,
+     "total_tokens": 155,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 218,
+    "reasoning_head": "I need respond to user \"请只回复 OK\" meaning please only reply OK. Should respond ex",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e60978c8d1e3e78bf486c1b4ca5f3249, fb61a13329a35e6f0061b40a520bec40",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2520,
+    "req_id": "e60978c8d1e3e78bf486c1b4ca5f3249, fb61a13329a35e6f0061b40a520bec40",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cba802fce38cff30d6a\", \"object\": \"chat.completion\", \"created\": 1796709562, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-010",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"invalid temperature: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "temperature 偏离固定值",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e70b7403269b2392d53c57c2522f69d1",
+    "err": "{\"message\": \"invalid temperature: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 180,
+    "req_id": "e70b7403269b2392d53c57c2522f69d1",
+    "err": "{\"message\": \"invalid temperature: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"invalid temperature: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-011",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"invalid top_p: only 0.95 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "top_p 偏离固定值",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "b1080d993c803517542b10cb73945126",
+    "err": "{\"message\": \"invalid top_p: only 0.95 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 240,
+    "req_id": "b1080d993c803517542b10cb73945126",
+    "err": "{\"message\": \"invalid top_p: only 0.95 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"invalid top_p: only 0.95 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-012",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"invalid n: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "n=2",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "51e6b2fcb0e2611defdddd0de91527ef",
+    "err": "{\"message\": \"invalid n: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 140,
+    "req_id": "51e6b2fcb0e2611defdddd0de91527ef",
+    "err": "{\"message\": \"invalid n: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"invalid n: only 1 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-013",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"invalid presence_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "presence_penalty=0.5",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "274850f90be4c7b135b66ecf3138f8b5",
+    "err": "{\"message\": \"invalid presence_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 149,
+    "req_id": "274850f90be4c7b135b66ecf3138f8b5",
+    "err": "{\"message\": \"invalid presence_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"invalid presence_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-014",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "err_object",
+     "expect": "",
+     "actual": "{\"error\": {\"message\": \"invalid frequency_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "frequency_penalty=0.5",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "fab99011df2e4f033895b49e1ac5fb18",
+    "err": "{\"message\": \"invalid frequency_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 171,
+    "req_id": "fab99011df2e4f033895b49e1ac5fb18",
+    "err": "{\"message\": \"invalid frequency_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"invalid frequency_penalty: only 0 is allowed for this model\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-015",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=112",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "reasoning_effort=\"low\"",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 132,
+     "total_tokens": 233,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 52,
+    "content_head": "9 的阶乘表示从 9 连乘到 1：9×8×7×6×5×4×3×2×1，计算结果为 **362880**。",
+    "reasoning_len": 112,
+    "reasoning_head": "用户问9的阶乘，要求先简短推理，再给出数字。9! = 9×8×7×6×5×4×3×2×1 = 362880。需要中文回答，简短推理，然后数字。可以写：9! = ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "af4d6f6066cffff33c7439649849d6c9, dcf2867cfdd9731b5fa3ed96e65be458",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 5069,
+    "req_id": "af4d6f6066cffff33c7439649849d6c9, dcf2867cfdd9731b5fa3ed96e65be458",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cbe95e49bc1ad10fc08\", \"object\": \"chat.completion\", \"created\": 1796709566, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9 的阶乘表示从 9 连乘到 1：9×8×7×6×5×4"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-016",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=399",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "reasoning_effort=\"high\"",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 334,
+     "total_tokens": 435,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 106,
+    "content_head": "9! 表示从 9 连乘到 1。逐步计算：9×8=72，×7=504，×6=3024，×5=15120，×4=60480，×3=181440，×2=362880，最后 ×1 不变。\n\n**9! = 362880**",
+    "reasoning_len": 399,
+    "reasoning_head": "用户问 9 的阶乘是多少，要求先简短推理，再给出数字。\n\n9! = 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1\n\n计算：\n9 × 8 =",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "f38914d99c938d592d5b10b3051f7dc1, d379ac61fb8ba3155faa79e7d8516db0",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 9258,
+    "req_id": "f38914d99c938d592d5b10b3051f7dc1, d379ac61fb8ba3155faa79e7d8516db0",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cc37f20d505f80426d9\", \"object\": \"chat.completion\", \"created\": 1796709571, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9! 表示从 9 连乘到 1。逐步计算：9×8=72，×"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-017",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=237",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "reasoning_effort=\"max\"",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 227,
+     "total_tokens": 327,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 76,
+    "content_head": "9 的阶乘是 \\(9! = 1×2×3×…×9\\)。已知 \\(8! = 40320\\)，再乘以 9，即 \\(40320×9\\)。\n\n**362880**",
+    "reasoning_len": 237,
+    "reasoning_head": "用户问 9 的阶乘，要求先简短推理再给出数字。需要计算 9! = 362880。简短推理：9! = 9×8×7×6×5×4×3×2×1。可逐步：10! = 36",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "1450a802fa898e9c742f8883208c245d, 404e57d2483fdcb795a83241ee275827",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 5062,
+    "req_id": "1450a802fa898e9c742f8883208c245d, 404e57d2483fdcb795a83241ee275827",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179ccc7f20d505f80426e7\", \"object\": \"chat.completion\", \"created\": 1796709580, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9 的阶乘是 \\\\(9! = 1×2×3×…×9\\\\)。"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-018",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=279",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "省略 reasoning_effort，默认档行为",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 264,
+     "total_tokens": 364,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 111,
+    "content_head": "**简短推理：** 9! = 9×8×7×6×5×4×3×2×1。可递推计算：5! = 120，6! = 720，7! = 5040，8! = 40320，再乘 9 即可。\n\n**答案：** 9! = **362880**",
+    "reasoning_len": 279,
+    "reasoning_head": "用户问9的阶乘，要求先简短推理，再给出数字。\n\n9! = 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1\n\n计算：\n- 9 × 8 = 72",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "096f6a8f0859a5818e6dac5e5c69e554, cd4ffb644853c476696cede855422715",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 9722,
+    "req_id": "096f6a8f0859a5818e6dac5e5c69e554, cd4ffb644853c476696cede855422715",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cd37f20d505f80426f4\", \"object\": \"chat.completion\", \"created\": 1796709587, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"**简短推理：** 9! = 9×8×7×6×5×4×3"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-019",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "9! 表示从 1 到 9 连乘。可递推计算：5! = 120，6! = 720，7! = 5040，8! = 40320，再乘 9，即 40320 × 9。\n\n**9! = 362880**",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "reasoning_effort=\"medium\"：项目口径按约定只记录渠道额外档位",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 350,
+     "total_tokens": 451,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 95,
+    "content_head": "9! 表示从 1 到 9 连乘。可递推计算：5! = 120，6! = 720，7! = 5040，8! = 40320，再乘 9，即 40320 × 9。\n\n**9! = 362880**",
+    "reasoning_len": 417,
+    "reasoning_head": "用户问 9 的阶乘是多少，要求先简短推理，再给出数字。\n\n9! = 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1\n\n计算：\n- 9 × 8",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "5080a441f6754190615291f6c5acc165, 7269964bcfa3c26af06b41f55d188b07",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 8172,
+    "req_id": "5080a441f6754190615291f6c5acc165, 7269964bcfa3c26af06b41f55d188b07",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cdb7f20d505f8042705\", \"object\": \"chat.completion\", \"created\": 1796709595, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9! 表示从 1 到 9 连乘。可递推计算：5! = 1"
+   },
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-020",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "reasoning_effort=\"none\"：项目口径按约定只记录渠道额外档位",
+   "obs": {
+    "status": 429,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "a3db7ecb460aca367d8d744f1d6bb2ed",
+    "err": "{\"message\": \"The engine is currently overloaded, please try again later\", \"type\": \"engine_overloaded_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 429,
+    "ms": 16076,
+    "req_id": "a3db7ecb460aca367d8d744f1d6bb2ed",
+    "err": "{\"message\": \"The engine is currently overloaded, please try again later\", \"type\": \"engine_overloaded_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"The engine is currently overloaded, please try again later\", \"type\": \"engine_overloaded_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-021",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "thinking={\"type\":\"disabled\"}",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 22,
+     "completion_tokens": 11,
+     "total_tokens": 33,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c7d681bb6342eb67b0d4d1a6e0d4830e, ae627646ba09583d848d574eb5e2bee1",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1019,
+    "req_id": "c7d681bb6342eb67b0d4d1a6e0d4830e, ae627646ba09583d848d574eb5e2bee1",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179cf324d38ce246ce012a\", \"object\": \"chat.completion\", \"created\": 1796709619, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\"}, \"finish_reason\": \"stop"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-022",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "path",
+     "expect": "$.usage.completion_tokens le 16",
+     "actual": 16,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "预算 16",
+   "obs": {
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 16,
+     "total_tokens": 127,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 32,
+    "reasoning_head": "用户要求写一篇约600字的中文说明文，主题是\"城市公共交通的演进",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "00bd8ed24e227c2e76775501abefcb25, d6e79b4421a9767751408f6c56a8d171",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 10690,
+    "req_id": "00bd8ed24e227c2e76775501abefcb25, d6e79b4421a9767751408f6c56a8d171",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2543d1bb77e73a4062f4f\", \"object\": \"chat.completion\", \"created\": 1796709620, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"用户要"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-023",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "length",
+     "actual": "length",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "预算耗尽 → length",
+   "obs": {
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 16,
+     "total_tokens": 127,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 32,
+    "reasoning_head": "用户要求写一篇约600字的中文说明文，主题是城市公共交通的演进。",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "afb4cdb01ea1a42351972e486950f48d, cd48a46db18c99491d9ab665741f4086",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 5167,
+    "req_id": "afb4cdb01ea1a42351972e486950f48d, cd48a46db18c99491d9ab665741f4086",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2543d45a47754b3b5991b\", \"object\": \"chat.completion\", \"created\": 1796709631, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"用户要"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-024",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "城市公共交通的诞生，与工业化和城市扩张密不可分。十九世纪以前，城市居民出行多靠步行、轿子与私人马车，公共出行服务仅限于零星的出租马车和渡船。随着工厂聚集、人口激增，城市尺度不断扩大，十九世纪二三十年代，巴黎、伦敦相继出现沿固定线路运行的公共",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "默认上限 131072：需耗尽预算才能验证，只记录一次省略上限的调用",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 2415,
+     "total_tokens": 2526,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 697,
+    "content_head": "城市公共交通的诞生，与工业化和城市扩张密不可分。十九世纪以前，城市居民出行多靠步行、轿子与私人马车，公共出行服务仅限于零星的出租马车和渡船。随着工厂聚集、人口激增，城市尺度不断扩大，十九世纪二三十年代，巴黎、伦敦相继出现沿固定线路运行的公共马车，现代公共交通由此萌芽。此后轨道被引入街道，马拉轨道车提高了运载效率；十九世",
+    "reasoning_len": 3632,
+    "reasoning_head": "用户要求写一篇约600字的中文说明文，主题是城市公共交通的演进。要求：\n1. 约600字\n2. 中文说明文\n3. 分三段\n4. 不要使用列表符号\n\n我需要构思这",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "564b5a35f15a95b857130c22ee190e5a, 9ebe54a79021215e0c2b9675d950de97",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 50976,
+    "req_id": "564b5a35f15a95b857130c22ee190e5a, 9ebe54a79021215e0c2b9675d950de97",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2543d59ed700ca0452eb8\", \"object\": \"chat.completion\", \"created\": 1796709636, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"城市公共交通的诞生，与工业化和城市扩张密不可分。十九世纪"
+   },
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-025",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "上限 1048576",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 53,
+     "total_tokens": 142,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 163,
+    "reasoning_head": "Kimi needs to respond only OK to user Chinese \"请只回复 OK\" means please only reply ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "1232ec4e7e448733197f90821d7bba48, 2f9bea5afaf5429d958ef68fa1634f87",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2053,
+    "req_id": "1232ec4e7e448733197f90821d7bba48, 2f9bea5afaf5429d958ef68fa1634f87",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d37d4ce52d92bd263fe\", \"object\": \"chat.completion\", \"created\": 1796709687, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"K"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-026",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "OK",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "超上限 1：报告双方均 200，只记录边界行为",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 49,
+     "total_tokens": 138,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 145,
+    "reasoning_head": "I need respond only OK per user Chinese \"请只回复 OK\". I'll respond exactly OK. I ha",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "56e8e3df89516ef66859a2aa2394017c, 014d56408aa6500b531b42f462db9841",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2005,
+    "req_id": "56e8e3df89516ef66859a2aa2394017c, 014d56408aa6500b531b42f462db9841",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d399bd30fa8b8c095c7\", \"object\": \"chat.completion\", \"created\": 1796709689, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-027",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "path",
+     "expect": "$.usage.completion_tokens le 16",
+     "actual": 16,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "length",
+     "actual": "length",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "旧字段 max_tokens=16",
+   "obs": {
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 16,
+     "total_tokens": 127,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 32,
+    "reasoning_head": "用户要求写一篇约600字的中文说明文，主题是\"城市公共交通的演进",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "5aa58cac9cac0a1db51f3d679498ab4d, 2c11bade14447d760501c2643ac8c873",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2984,
+    "req_id": "5aa58cac9cac0a1db51f3d679498ab4d, 2c11bade14447d760501c2643ac8c873",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2543e30887b0b9b56a030\", \"object\": \"chat.completion\", \"created\": 1796709691, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reasoning_content\": \"用户要"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-028",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sse_all_json",
+     "expect": "",
+     "actual": "json_events=28 bad=0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 33,
+     "total_tokens": 46,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 107,
+    "reasoning_head": "I need respond exactly OK user Chinese asks please only reply OK. I'll respond j",
+    "tools": [],
+    "events": 29,
+    "done": true,
+    "req_id": "b557def7dd5e129350c39294c39c7418",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1772,
+    "req_id": "b557def7dd5e129350c39294c39c7418",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 13, \"completion_tokens\": 33, \"total_tokens\": 46, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_toke"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-029",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "reasoning_nonempty",
+     "expect": "",
+     "actual": "len=392",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 26,
+     "completion_tokens": 208,
+     "total_tokens": 234,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 73,
+    "content_head": "9! = 9 Ã 8!ï¼è 8! = 40320ï¼æä»¥ 40320 Ã 9 = 362880ã\n\n**362880**",
+    "reasoning_len": 392,
+    "reasoning_head": "ç¨æ·é®9çç®ç­æ¨çåç»åºæ°å­ãéè¦è®¡ç®9! = 9Ã8Ã7Ã6Ã5Ã4Ã3Ã",
+    "tools": [],
+    "events": 57,
+    "done": true,
+    "req_id": "ec4d7cca1096a8d3076715ea8c9e5c74",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 11139,
+    "req_id": "ec4d7cca1096a8d3076715ea8c9e5c74",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 26, \"completion_tokens\": 208, \"total_tokens\": 234, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_to"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-030",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "323",
+     "actual": "323",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 22,
+     "completion_tokens": 53,
+     "total_tokens": 75,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 3,
+    "content_head": "323",
+    "reasoning_len": 134,
+    "reasoning_head": "User asks in Chinese: 17 times 19 equals what? Only answer the number. 17*19 = 3",
+    "tools": [],
+    "events": 52,
+    "done": true,
+    "req_id": "ba80a832a8a0ef8228b871b58d386ece",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1990,
+    "req_id": "ba80a832a8a0ef8228b871b58d386ece",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 22, \"completion_tokens\": 53, \"total_tokens\": 75, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_toke"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-031",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "finish",
+     "expect": "stop",
+     "actual": "stop",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 43,
+     "completion_tokens": 2106,
+     "total_tokens": 2149,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 858,
+    "content_head": "ççäº§ç©ãæ©æåå¸å°ºåº¦æéï¼åºè¡å¤é æ­¥è¡ãè½¿é©¬è½¦ä¸äººåè½¦ï¼å½éå¤è·ç¦»æé¿ãå®¢æµæ²¿ä¸»è¦è¡ééä¸­ï¼æå¨æ¬§æ´²åå¸å",
+    "reasoning_len": 3014,
+    "reasoning_head": "ç¨æ·è¦æ±åä¸ç¯çº¦600å­çä¸­æè¯´ææï¼ä¸»é¢æ¯\"è¦æ±ï¼1. åä¸æ",
+    "tools": [],
+    "events": 155,
+    "done": true,
+    "req_id": "bc3ccd9e634620696970c80a3143d9e2",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 51268,
+    "req_id": "bc3ccd9e634620696970c80a3143d9e2",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 43, \"completion_tokens\": 2106, \"total_tokens\": 2149, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-032",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sse_done",
+     "expect": "",
+     "actual": "[DONE]",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 27,
+     "total_tokens": 40,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 96,
+    "reasoning_head": "I'll respond only OK. User Chinese says please only reply OK. Should comply exac",
+    "tools": [],
+    "events": 26,
+    "done": true,
+    "req_id": "72ed3554897db3db386906f880550950",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1865,
+    "req_id": "72ed3554897db3db386906f880550950",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 13, \"completion_tokens\": 27, \"total_tokens\": 40, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_toke"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-033",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "min_usage",
+     "expect": "prompt_tokens 1",
+     "actual": 89.0,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sum_usage",
+     "expect": "prompt_tokens completion_tokens total_tokens",
+     "actual": "89.0+61.0 vs 150.0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "include_usage=true",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 61,
+     "total_tokens": 150,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 211,
+    "reasoning_head": "I need respond only OK to user Chinese \"è¯·åªåå¤ OK\" = please only reply OK.",
+    "tools": [],
+    "events": 50,
+    "done": true,
+    "req_id": "cd16e810b8bf78c7f2b6081261e8de64",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2525,
+    "req_id": "cd16e810b8bf78c7f2b6081261e8de64",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 89, \"completion_tokens\": 61, \"total_tokens\": 150, \"completion_tokens_details\": {\"reasoning_tokens\": 45}, \"prompt_tokens_details\": {\"cache_write_tokens\": 0}}, \"choices\": [{\"index\": 0, \"finish_r"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-034",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "record",
+     "expect": "",
+     "actual": "OK",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "省略/关闭用量：默认行为需官方对照，只记录",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {},
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 157,
+    "reasoning_head": "I need respond to user in Chinese: \"è¯·åªåå¤ OK\" means please only reply OK.",
+    "tools": [],
+    "events": 41,
+    "done": true,
+    "req_id": "574f8c500177459cbbc7b266777f8b54",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2087,
+    "req_id": "574f8c500177459cbbc7b266777f8b54",
+    "err": null,
+    "brief": "{\"usage\": {}, \"choices\": [{\"index\": 0, \"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I need respond to user in Chinese: \\\"è¯·åªåå¤ OK\\\" means please only reply OK. I"
+   },
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-035",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "abort",
+     "expect": "首段后断开且无 [DONE]",
+     "actual": "events=2 done=False",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "客户端主动断开，允许缺用量块",
+   "chain": null,
+   "perf": null,
+   "secs": 2.94,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-036",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "min_usage",
+     "expect": "prompt_tokens 1",
+     "actual": 89.0,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 45,
+     "total_tokens": 134,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 109,
+    "reasoning_head": "I'll respond only OK. User Chinese: 请只回复 OK = please only reply OK. I'll respond",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e24f53d79bc434c2a2776d235d4ad221, 1a672e691880c095130e83662c963c01",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 3072,
+    "req_id": "e24f53d79bc434c2a2776d235d4ad221, 1a672e691880c095130e83662c963c01",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d8a020df6ba61fa7209\", \"object\": \"chat.completion\", \"created\": 1796709770, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-037",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "reasoning<=completion",
+     "expect": "rt ≤ ct",
+     "actual": "ct=262.0 rt=170.0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "completion_tokens 含推理；若给 reasoning_tokens 应不超过 ct",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 7046,
+    "req_id": "dfa0bbd09bc81158c2164372e2b40c8b, 6be7195d31b474022da1a765957ef0de",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d8d7f20d505f8042843\", \"object\": \"chat.completion\", \"created\": 1796709773, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9! = 9×8"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 262,
+     "total_tokens": 362,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 110,
+    "content_head": "9! = 9×8×7×6×5×4×3×2×1。逐步算：9×8=72，×7=504，×6=3024，×5=15120，×4=60480，×3=181440，×2=362880，×1 不变。\n\n**9! = 362880**",
+    "reasoning_len": 287,
+    "reasoning_head": "用户问9的阶乘，要求先简短推理再给数字。\n\n9! = 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1\n\n计算：\n9 × 8 = 72\n72 ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "dfa0bbd09bc81158c2164372e2b40c8b, 6be7195d31b474022da1a765957ef0de",
+    "err": null
+   },
+   "secs": 7.05,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-038",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sum_usage",
+     "expect": "prompt_tokens completion_tokens total_tokens",
+     "actual": "89.0+44.0 vs 133.0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 44,
+     "total_tokens": 133,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 109,
+    "reasoning_head": "I'll respond to user Chinese \"请只回复 OK\" = please only reply OK. I'll respond exac",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "f6d76ea4274f8f2df57f7968eca512c0, 916fb81745b508441ff2fa483f938ff9",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1895,
+    "req_id": "f6d76ea4274f8f2df57f7968eca512c0, 916fb81745b508441ff2fa483f938ff9",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d94732a7d9648cb8b02\", \"object\": \"chat.completion\", \"created\": 1796709780, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-039",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "details.reasoning_tokens",
+     "expect": "存在且 ≤ ct",
+     "actual": "det={\"reasoning_tokens\": 140} ct=188.0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 7528,
+    "req_id": "1cb94b3e7650428ad5ac462598054521, 13e8acef3dcf9d02ce0cb44d327c59e3",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d967f20d505f8042851\", \"object\": \"chat.completion\", \"created\": 1796709782, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9! = 9 ×"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 188,
+     "total_tokens": 288,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 55,
+    "content_head": "9! = 9 × 8!，而 8! = 40320，所以 9! = 40320 × 9。\n\n**362880**",
+    "reasoning_len": 221,
+    "reasoning_head": "用户问9的阶乘，要求先简短推理再给出数字。需要准确计算。9! = 9×8×7×6×5×4×3×2×1。已知10! 3628800，9! = 362880。也可以",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "1cb94b3e7650428ad5ac462598054521, 13e8acef3dcf9d02ce0cb44d327c59e3",
+    "err": null
+   },
+   "secs": 7.53,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-040",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "path",
+     "expect": "$.choices[0].message.reasoning_content len_ge 1",
+     "actual": "len=236",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 100,
+     "completion_tokens": 208,
+     "total_tokens": 308,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 63,
+    "content_head": "9! = 9 × 8 × … × 1；因为 8! = 40320，所以 9! = 40320 × 9。\n\n**362880**",
+    "reasoning_len": 236,
+    "reasoning_head": "用户问9的阶乘是多少。需要先简短推理，再给出数字。计算9! = 9×8×7×6×5×4×3×2×1。已知8!=40320，9! = 40320×9 = 3628",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "ec9df5f40bec8dd717df8245b6173466, 14b01de7244e0385d18374222a787d0d",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 5216,
+    "req_id": "ec9df5f40bec8dd717df8245b6173466, 14b01de7244e0385d18374222a787d0d",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179d9d7f20d505f804285f\", \"object\": \"chat.completion\", \"created\": 1796709789, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"9! = 9 × 8 × … × 1；因为 8! = 4"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-041",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "multi_turn_recall",
+     "expect": "次轮答出 KA-173869",
+     "actual": "KA-173869",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "assistant 历史带 reasoning_content 回传",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 7868,
+    "req_id": "e30f3575a04fdaea3ebef8734e93595e, a381cab62b400dd53c1ec042aa1f8574",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2543fd59d7739b12b74a6\", \"object\": \"chat.completion\", \"created\": 1796709799, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"KA-17386"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 189,
+     "completion_tokens": 43,
+     "total_tokens": 232,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 9,
+    "content_head": "KA-173869",
+    "reasoning_len": 43,
+    "reasoning_head": "用户问刚才让记住的编号，只回答编号。上下文中有 KA-173869。需要仅输出该编号。",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e30f3575a04fdaea3ebef8734e93595e, a381cab62b400dd53c1ec042aa1f8574",
+    "err": null
+   },
+   "secs": 12.4,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-042",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_json",
+     "expect": "",
+     "actual": "{\"count\": 3}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 148,
+     "completion_tokens": 82,
+     "total_tokens": 230,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 11,
+    "content_head": "{\"count\":3}",
+    "reasoning_len": 238,
+    "reasoning_head": "I need respond JSON only with integer key count value 3. Should follow. {\"count\"",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "2e2c51ad664a720086a745bccb7f3715, b68cde98921ef4170f3c51eb91556410",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 4112,
+    "req_id": "2e2c51ad664a720086a745bccb7f3715, b68cde98921ef4170f3c51eb91556410",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2543ff4847b23a289e337\", \"object\": \"chat.completion\", \"created\": 1796709807, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"count\\\":3}\", \"reasoning_c"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-043",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_json",
+     "expect": "",
+     "actual": "{\"count\": 3}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 28,
+     "completion_tokens": 89,
+     "total_tokens": 117,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 12,
+    "content_head": "{\"count\": 3}",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 7,
+    "done": true,
+    "req_id": "efbaefe3855fa54de7ce64f5ccacd040",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 4789,
+    "req_id": "efbaefe3855fa54de7ce64f5ccacd040",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 28, \"completion_tokens\": 89, \"total_tokens\": 117, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_tok"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-044",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_schema",
+     "expect": "{'type': 'object', 'properties': {'count': {'type': 'integer'}}, 'required': ['count'], 'additionalProperties': False}",
+     "actual": "schema OK",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 176,
+     "completion_tokens": 45,
+     "total_tokens": 221,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 11,
+    "content_head": "{\"count\":3}",
+    "reasoning_len": 130,
+    "reasoning_head": "I need respond with raw JSON count=3. Should think about instructions straightfo",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "11c272a48cb364c69d69b4126b3c099c, b6d802d48556c5ae42e61f63f47fdb69",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1692,
+    "req_id": "11c272a48cb364c69d69b4126b3c099c, b6d802d48556c5ae42e61f63f47fdb69",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179db862e9c166666e2376\", \"object\": \"chat.completion\", \"created\": 1796709816, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"count\\\":3}\", \"reasoning_c"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-045",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "非法 schema：官方拒绝，本脚本要求 400",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "80665013d21914ddaaed0a673ffdfa56",
+    "err": "{\"message\": \"Invalid request: response_format.json_schema is not a valid moonshot flavored json schema, details: <At path '***.count': invalid type>\", \"type\": \"invalid_request_error\", \"param\": \"\", \"co"
+   },
+   "http": {
+    "status": 400,
+    "ms": 200,
+    "req_id": "80665013d21914ddaaed0a673ffdfa56",
+    "err": "{\"message\": \"Invalid request: response_format.json_schema is not a valid moonshot flavored json schema, details: <At path '***.count': invalid type>\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: response_format.json_schema is not a valid moonshot flavored json schema, details: <At path '***.count': invalid type>\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-046",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "partial_prefix",
+     "expect": "续写 DE 且不重复 ABC",
+     "actual": "DE",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 5320,
+    "req_id": "700ccf9e1150ee01154f1466e3215821, 31dcd8fcb1e08b3024d2b03c8cfb67e1",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179db9b7eda80959bd120d\", \"object\": \"chat.completion\", \"created\": 1796709817, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"DE\", \"re"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 123,
+     "completion_tokens": 223,
+     "total_tokens": 346,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "DE",
+    "reasoning_len": 384,
+    "reasoning_head": "用户要求我在已经写好的内容\"ABC\"后面紧接着写\"DE\"，不要重复ABC。所以我应该只输出\"DE\"。\n\n等一下，让我仔细理解。用户说\"请紧接着已经写好的内容再写",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "700ccf9e1150ee01154f1466e3215821, 31dcd8fcb1e08b3024d2b03c8cfb67e1",
+    "err": null
+   },
+   "secs": 5.32,
+   "assert_verdict": "PASS",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-047",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "partial_continue",
+     "expect": "从 6 续写、不重复前缀",
+     "actual": "6, 7, 8, 9, 10",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 5588,
+    "req_id": "b4da87c5f86f8d0a5aa7cf59806eed55, 62aa598c020aed302cb325dc568e434b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dbfc8c1bf9ab2a0698b\", \"object\": \"chat.completion\", \"created\": 1796709823, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"6, 7, 8,"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 136,
+     "completion_tokens": 154,
+     "total_tokens": 290,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 14,
+    "content_head": "6, 7, 8, 9, 10",
+    "reasoning_len": 403,
+    "reasoning_head": "I need respond in Chinese user: \"接着上面的数字继续数到 10，只写后续数字。\" Previous assistant wrot",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "b4da87c5f86f8d0a5aa7cf59806eed55, 62aa598c020aed302cb325dc568e434b",
+    "err": null
+   },
+   "secs": 5.59,
+   "assert_verdict": "PASS",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-048",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "partial_schema",
+     "expect": "拼接后通过严格 schema",
+     "actual": "{\"count\":{\"count\":3} / [\"拼接后无法解析: Expecting ',' delimiter: line 1 column 21 (char 20)\"]",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 5614,
+    "req_id": "3a3bc5980a8d073055a4e6313f9bedd3, 769f21583e706b3d5f8491ba91bb6a36",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a25440493e7f10802b0009\", \"object\": \"chat.completion\", \"created\": 1796709828, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"count"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 205,
+     "completion_tokens": 124,
+     "total_tokens": 329,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 11,
+    "content_head": "{\"count\":3}",
+    "reasoning_len": 523,
+    "reasoning_head": "I need respond to current user. Should inspect conversation. System: generic AI ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "3a3bc5980a8d073055a4e6313f9bedd3, 769f21583e706b3d5f8491ba91bb6a36",
+    "err": null
+   },
+   "secs": 5.62,
+   "assert_verdict": "FAIL",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-049",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "A",
+     "actual": "A",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_not_has",
+     "expect": "|CUT|",
+     "actual": "A",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 58,
+     "total_tokens": 161,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 1,
+    "content_head": "A",
+    "reasoning_len": 197,
+    "reasoning_head": "Kimi needs to respond exactly line A|CUT|B no additional. Should obey Chinese us",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "440e5100f8ac2de9126c43222a5f6569, e167c12f0e4acbd7c2fe985a3054868e",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2347,
+    "req_id": "440e5100f8ac2de9126c43222a5f6569, e167c12f0e4acbd7c2fe985a3054868e",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dcaff3e3255cec160f9\", \"object\": \"chat.completion\", \"created\": 1796709834, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"A\", \"reasoning_content\": \"Ki"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-050",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_not_has",
+     "expect": "|CUT|",
+     "actual": "A",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 49,
+     "total_tokens": 152,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 1,
+    "content_head": "A",
+    "reasoning_len": 181,
+    "reasoning_head": "I'll respond exact line no additions. Make sure A|CUT|B. I have system identity ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "07f098d7ae5f6bdbe9bd62c88ee2e03a, 84ee5d61c8e32c2a15da922556247eab",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1673,
+    "req_id": "07f098d7ae5f6bdbe9bd62c88ee2e03a, 84ee5d61c8e32c2a15da922556247eab",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dcc85028099fe77572b\", \"object\": \"chat.completion\", \"created\": 1796709836, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"A\", \"reasoning_content\": \"I'"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-051",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "6 个停止词，上限 5",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e23947ffdd6964af1f2cb169b0b5dc4a",
+    "err": "{\"message\": \"Invalid request: stop array too long. Expected an array with maximum length 5, but got an array with length 6 instead\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 377,
+    "req_id": "e23947ffdd6964af1f2cb169b0b5dc4a",
+    "err": "{\"message\": \"Invalid request: stop array too long. Expected an array with maximum length 5, but got an array with length 6 instead\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: stop array too long. Expected an array with maximum length 5, but got an array with length 6 instead\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-052",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "33 字节停止词，上限 32",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "ba86315096a869a31718b0a7ee8b8ed6",
+    "err": "{\"message\": \"Invalid request: stop sequence must not be longer than 32, but got 33 instead\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 160,
+    "req_id": "ba86315096a869a31718b0a7ee8b8ed6",
+    "err": "{\"message\": \"Invalid request: stop sequence must not be longer than 32, but got 33 instead\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: stop sequence must not be longer than 32, but got 33 instead\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-053",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "logprobs",
+     "expect": "",
+     "actual": "present",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 65,
+     "total_tokens": 154,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 218,
+    "reasoning_head": "I need respond to user in Chinese: \"请只回复 OK\" means please only reply OK. I'll re",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e3daeabbe02b4d837cf822efceea3a37, cdc50e91d38a077f1cffe9ff9e60a9fd",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2771,
+    "req_id": "e3daeabbe02b4d837cf822efceea3a37, cdc50e91d38a077f1cffe9ff9e60a9fd",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dcf732a7d9648cb8b8d\", \"object\": \"chat.completion\", \"created\": 1796709839, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-054",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "logprobs",
+     "expect": "",
+     "actual": "present",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 48,
+     "total_tokens": 137,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 129,
+    "reasoning_head": "I'll respond to Chinese user \"请只回复 OK\" = Please only reply OK. I'll output exact",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "b024451aaf682d98d32f8acc7b07ad76, c532b25034b1c370bc3e44cb1fd57e3c",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2138,
+    "req_id": "b024451aaf682d98d32f8acc7b07ad76, c532b25034b1c370bc3e44cb1fd57e3c",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dd261c85aa69b6adff6\", \"object\": \"chat.completion\", \"created\": 1796709842, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-055",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "top_logprobs 上限 20",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "f3919f9dcf4fe60c005441ebad6dbbea",
+    "err": "{\"message\": \"Invalid request: top_logprobs must be between 0 and 20\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 181,
+    "req_id": "f3919f9dcf4fe60c005441ebad6dbbea",
+    "err": "{\"message\": \"Invalid request: top_logprobs must be between 0 and 20\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: top_logprobs must be between 0 and 20\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-056",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 52,
+     "total_tokens": 141,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 135,
+    "reasoning_head": "I need respond to user Chinese: \"请只回复 OK\" = please only reply OK. I'll output ex",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "69709f6cc08f06d2f4814321f2bec3f6, acdf55266b9b6d204501b986de46123f",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2450,
+    "req_id": "69709f6cc08f06d2f4814321f2bec3f6, acdf55266b9b6d204501b986de46123f",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dd4453a912d1e2acdd3\", \"object\": \"chat.completion\", \"created\": 1796709844, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-057",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 58,
+     "total_tokens": 147,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 175,
+    "reasoning_head": "I need respond only OK. Should obey user. I have background identity but no need",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "3982254b46e76f984104e1600470c9f6, fe3635c8c2defcc9ba0e239de23ea92b",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2181,
+    "req_id": "3982254b46e76f984104e1600470c9f6, fe3635c8c2defcc9ba0e239de23ea92b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dd64ae355c5acacfb8b\", \"object\": \"chat.completion\", \"created\": 1796709846, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"OK\", \"reasoning_content\": \"I"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-058",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "74026",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "PNG Base64 直传",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 207,
+     "completion_tokens": 68,
+     "total_tokens": 275,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 5,
+    "content_head": "74026",
+    "reasoning_len": 199,
+    "reasoning_head": "Kimi needs to answer the image number only. Image shows 74026 clearly. Make sure",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c25085bc5b9c11d02de80d8cf72f599e, 2702b029a53289dc6809d9ca43c4ac5b",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 3037,
+    "req_id": "c25085bc5b9c11d02de80d8cf72f599e, 2702b029a53289dc6809d9ca43c4ac5b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dd99e7d64495ad5fb27\", \"object\": \"chat.completion\", \"created\": 1796709849, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"74026\", \"reasoning_content\":"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-059",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "74026,91357",
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "91357",
+     "actual": "74026,91357",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "多图顺序",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 323,
+     "completion_tokens": 76,
+     "total_tokens": 399,
+     "details.cache_write_tokens": 256
+    },
+    "content_len": 11,
+    "content_head": "74026,91357",
+    "reasoning_len": 106,
+    "reasoning_head": "用户给了两张图，第一张显示数字74026，第二张显示91357。用户要求按顺序回答两张图中的编号，用逗号分隔。所以回答：74026,91357。需要确认数字。第",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e604ad27686a7a6bb64bd93d5e01d4e1, e2e4553a3296518559dd0b09f0e03b42",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2499,
+    "req_id": "e604ad27686a7a6bb64bd93d5e01d4e1, e2e4553a3296518559dd0b09f0e03b42",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179ddc8474f658cb4c65ca\", \"object\": \"chat.completion\", \"created\": 1796709852, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"74026,91357\", \"reasoning_con"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-060",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 429,
+     "ok": false,
+     "ok_text": "NG"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "",
+     "ok": false,
+     "ok_text": "NG"
+    }
+   ],
+   "note": "图文联合",
+   "obs": {
+    "status": 429,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "de0356d9be4c83cdc5efce13076b2a65",
+    "err": "{\"message\": \"The engine is currently overloaded, please try again later\", \"type\": \"engine_overloaded_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 429,
+    "ms": 24279,
+    "req_id": "de0356d9be4c83cdc5efce13076b2a65",
+    "err": "{\"message\": \"The engine is currently overloaded, please try again later\", \"type\": \"engine_overloaded_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"The engine is currently overloaded, please try again later\", \"type\": \"engine_overloaded_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "FAIL",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-061",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "vision_tokens",
+     "expect": "有图 prompt_tokens > 无图",
+     "actual": "无图=94.0 有图=207.0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2869,
+    "req_id": "c21227501520562c089bb08b290141a3, 53714f5054c124f1d36ffc75bf5b7d64",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179dfd9e7d64495ad5fb76\", \"object\": \"chat.completion\", \"created\": 1796709885, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"74026\", "
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 207,
+     "completion_tokens": 68,
+     "total_tokens": 275,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 5,
+    "content_head": "74026",
+    "reasoning_len": 193,
+    "reasoning_head": "I need respond only number image. Should inspect image: shows 74026. Make sure d",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c21227501520562c089bb08b290141a3, 53714f5054c124f1d36ffc75bf5b7d64",
+    "err": null
+   },
+   "secs": 8.79,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-062",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "74026",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "图像流式回传",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 542,
+     "completion_tokens": 44,
+     "total_tokens": 586,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 5,
+    "content_head": "74026",
+    "reasoning_len": 150,
+    "reasoning_head": "I'll respond only number. Should inspect image: 74026. User Chinese asks number ",
+    "tools": [],
+    "events": 25,
+    "done": true,
+    "req_id": "f7f7fb52ca17d874c528692f580224b5",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 4754,
+    "req_id": "f7f7fb52ca17d874c528692f580224b5",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 542, \"completion_tokens\": 44, \"total_tokens\": 586, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_to"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-063",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "文件 ID 引用（purpose=image 上传后 ms:// 引用）被报告口径排除在本轮范围外",
+   "report_verdict": "不适用"
+  },
+  {
+   "id": "C-064",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "视频文件 ID 引用（purpose=video）同样被报告口径排除",
+   "report_verdict": "不适用"
+  },
+  {
+   "id": "C-065",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "需真实 MP4 素材（含三个编号的视频），脚本不内建视频编码器",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-066",
+   "verdict": "SKIP",
+   "asserts": [],
+   "note": "文件 API 删除：本轮未创建测试文件，无对象可删",
+   "report_verdict": "不适用"
+  },
+  {
+   "id": "C-067",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "公网 URL：官方不支持，要求 400",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "ba8c9bc160d58d897598610010bc2046",
+    "err": "{\"message\": \"Invalid request: unsupported image url: https://***.com/***\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 216,
+    "req_id": "ba8c9bc160d58d897598610010bc2046",
+    "err": "{\"message\": \"Invalid request: unsupported image url: https://***.com/***\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: unsupported image url: https://***.com/***\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-068",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "SVG 输入应被拒绝",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "0ff6f5017d6405eccd28c860a5eca9a6",
+    "err": "{\"message\": \"Invalid request: unsupported image format: text/plain; charset=utf-8\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 212,
+    "req_id": "0ff6f5017d6405eccd28c860a5eca9a6",
+    "err": "{\"message\": \"Invalid request: unsupported image format: text/plain; charset=utf-8\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: unsupported image format: text/plain; charset=utf-8\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-069",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "损坏的 base64",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "1a1677c4222cd037112312ce6999eeea",
+    "err": "{\"message\": \"Invalid request: error, status code: 400, message: invalid base64 data: illegal base64 data at input byte 0\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 185,
+    "req_id": "1a1677c4222cd037112312ce6999eeea",
+    "err": "{\"message\": \"Invalid request: error, status code: 400, message: invalid base64 data: illegal base64 data at input byte 0\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: error, status code: 400, message: invalid base64 data: illegal base64 data at input byte 0\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-070",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_not_has",
+     "expect": "74026",
+     "actual": "这张图片中的编号我无法可靠辨认，为避免误报，暂时不能确定具体数字。请上传更清晰的图片，或单独裁剪编号所在区域（如图题、标签或右上角），我再帮你确认。",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "content 数组被序列化成字符串：不应识别为有效视觉输入",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 7103,
+     "completion_tokens": 3629,
+     "total_tokens": 10732,
+     "details.cache_write_tokens": 6912
+    },
+    "content_len": 74,
+    "content_head": "这张图片中的编号我无法可靠辨认，为避免误报，暂时不能确定具体数字。请上传更清晰的图片，或单独裁剪编号所在区域（如图题、标签或右上角），我再帮你确认。",
+    "reasoning_len": 6596,
+    "reasoning_head": "用户问\"图中编号是多少？\"并提供了一张图片。图片是一篇关于\"光热治疗\"等内容的文献截图，我需要仔细分析图片内容来找到编号。\n\n看图片的文字内容：\"Scheme ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "957234642ffd0920f4feba57535e2c1b, d81c642fed7aba052dae62a49d1e8413",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 89723,
+    "req_id": "957234642ffd0920f4feba57535e2c1b, d81c642fed7aba052dae62a49d1e8413",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e0451f406194b5c91fc\", \"object\": \"chat.completion\", \"created\": 1796709892, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"这张图片中的编号我无法可靠辨认，为避免误报，暂时不能确定"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-071",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "tool_called",
+     "expect": "get_status",
+     "actual": [
+      "get_status"
+     ],
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 198,
+     "completion_tokens": 91,
+     "total_tokens": 289,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 94,
+    "reasoning_head": "用户明确要求查询北京（Beijing）的服务状态，并且必须调用 get_status 工具，不要直接回答。\n\n我应该调用 get_status 工具，city ",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "939b5d97c77d58fa23ae4c233d07df14, de3887d9e694977bee8fc06908e0e2c3",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 3357,
+    "req_id": "939b5d97c77d58fa23ae4c233d07df14, de3887d9e694977bee8fc06908e0e2c3",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e5e270e7ecafa886b05\", \"object\": \"chat.completion\", \"created\": 1796709982, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"index\": "
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-072",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "no_tool_calls",
+     "expect": "",
+     "actual": 0,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 236,
+     "completion_tokens": 247,
+     "total_tokens": 483,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 67,
+    "content_head": "当前会话已禁止调用工具，因此我无法按要求调用 `get_status` 查询北京（Beijing）的服务状态。请在允许工具调用后重试。",
+    "reasoning_len": 919,
+    "reasoning_head": "I need respond to user in Chinese. Should parse instructions carefully. I have s",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "b3db66268d15d6d830df377de0bc4f2c, bca006fb2269ee8e0855d3e60ca1a84a",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 7074,
+    "req_id": "b3db66268d15d6d830df377de0bc4f2c, bca006fb2269ee8e0855d3e60ca1a84a",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e62a2fa7e7be505f705\", \"object\": \"chat.completion\", \"created\": 1796709986, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"当前会话已禁止调用工具，因此我无法按要求调用 `get_"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-073",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "tool_called",
+     "expect": "get_status",
+     "actual": [
+      "get_status"
+     ],
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 115,
+     "total_tokens": 349,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 137,
+    "reasoning_head": "用户明确要求查询北京（Beijing）的服务状态，必须调用 get_status 工具，不要直接回答。系统也要求必须调用工具。调用 get_status cit",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "025d37cab00905e9b1eca82afb879aa7, 4cb7cb59ee3f032253f964975a2e50cd",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 4897,
+    "req_id": "025d37cab00905e9b1eca82afb879aa7, 4cb7cb59ee3f032253f964975a2e50cd",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e6a6684ed36d5b2ae62\", \"object\": \"chat.completion\", \"created\": 1796709994, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"index\": "
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-074",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "思考开启时强制指定函数应 400",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "2d09a28f90d65ddf4c91ecb6ed45eeda",
+    "err": "{\"message\": \"tool_choice 'specified' is incompatible with thinking enabled\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 161,
+    "req_id": "2d09a28f90d65ddf4c91ecb6ed45eeda",
+    "err": "{\"message\": \"tool_choice 'specified' is incompatible with thinking enabled\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"tool_choice 'specified' is incompatible with thinking enabled\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-075",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "required 但未声明工具",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "5dcf1db321835a18055300be5c865b2c",
+    "err": "{\"message\": \"Invalid request: tool_choice 'required' requires at least one tool\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 306,
+    "req_id": "5dcf1db321835a18055300be5c865b2c",
+    "err": "{\"message\": \"Invalid request: tool_choice 'required' requires at least one tool\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: tool_choice 'required' requires at least one tool\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-076",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "finish",
+     "expect": "tool_calls",
+     "actual": "tool_calls",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2693,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e6e47a4240b24c60b12\", \"object\": \"chat.completion\", \"created\": 1796709998, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 66,
+     "total_tokens": 300,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 57,
+    "reasoning_head": "I'll call get_status Beijing. Perhaps no text? Must call.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null
+   },
+   "secs": 2.69,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-077",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "tool_call_id",
+     "expect": "非空 ID",
+     "actual": [
+      "get_status_0_c1e93358"
+     ],
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2693,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e6e47a4240b24c60b12\", \"object\": \"chat.completion\", \"created\": 1796709998, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 66,
+     "total_tokens": 300,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 57,
+    "reasoning_head": "I'll call get_status Beijing. Perhaps no text? Must call.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null
+   },
+   "secs": 0.0,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-078",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "tool_args",
+     "expect": "arguments 可解析且过 schema",
+     "actual": [
+      "{\"city\":\"Beijing\"}"
+     ],
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2693,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e6e47a4240b24c60b12\", \"object\": \"chat.completion\", \"created\": 1796709998, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 66,
+     "total_tokens": 300,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 57,
+    "reasoning_head": "I'll call get_status Beijing. Perhaps no text? Must call.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null
+   },
+   "secs": 0.0,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-079",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "tool_called",
+     "expect": "get_status",
+     "actual": [
+      "get_status"
+     ],
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "tool_args_schema",
+     "expect": "{'type': 'object', 'required': ['city'], 'properties': {'city': {'type': 'string'}}}",
+     "actual": "schema OK",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "流式工具参数按 index 拼接",
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 90,
+     "completion_tokens": 91,
+     "total_tokens": 174,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "details.cached_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 271,
+    "reasoning_head": "I need respond to user Chinese: æ¥è¯¢åäº¬ï¼Beijingï¼çæå¡ç¶æï¼è°ç",
+    "tools": [],
+    "events": 70,
+    "done": true,
+    "req_id": "2debfd0c0f7e19cc4f15e59d57826f7c",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 3607,
+    "req_id": "2debfd0c0f7e19cc4f15e59d57826f7c",
+    "err": null,
+    "brief": "{\"usage\": {\"prompt_tokens\": 90, \"completion_tokens\": 91, \"total_tokens\": 174, \"prompt_tokens_details\": {\"cached_tokens\": 0, \"text_tokens\": 0, \"audio_tokens\": 0, \"image_tokens\": 0}, \"completion_tokens_details\": {\"text_tok"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-080",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "tool_name",
+     "expect": "get_status",
+     "actual": [
+      "get_status"
+     ],
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2693,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e6e47a4240b24c60b12\", \"object\": \"chat.completion\", \"created\": 1796709998, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"tool"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "tool_calls",
+    "usage": {
+     "prompt_tokens": 234,
+     "completion_tokens": 66,
+     "total_tokens": 300,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 57,
+    "reasoning_head": "I'll call get_status Beijing. Perhaps no text? Must call.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "4563945bef809d2dc88aa70a23c213ad, 114937f4b52b25e330194beb9f162c1b",
+    "err": null
+   },
+   "secs": 0.0,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-081",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "tool_history",
+     "expect": "回传后被正常接收(200)",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 3149,
+    "req_id": "f051a6f133ed1f17767ac07e644727ae, fa6e82514a662ebb9f09e3157e828767",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e78f10d964470ed7e77\", \"object\": \"chat.completion\", \"created\": 1796710008, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"北京（Beiji"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 330,
+     "completion_tokens": 54,
+     "total_tokens": 384,
+     "details.cache_write_tokens": 256
+    },
+    "content_len": 31,
+    "content_head": "北京（Beijing）的服务状态编号为：**ST-257**。",
+    "reasoning_len": 89,
+    "reasoning_head": "I'll respond Chinese concise: 北京（Beijing）的服务状态编号为 ST-257. Ensure no extra interp",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "f051a6f133ed1f17767ac07e644727ae, fa6e82514a662ebb9f09e3157e828767",
+    "err": null
+   },
+   "secs": 6.46,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-082",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "tool_result_content",
+     "expect": "正文含 ST-257",
+     "actual": "ST-257",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 2875,
+    "req_id": "9a7625255e3331c31c646c77de6eaf6a, d438a5bb31f3bf246f427513cb501eb6",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e7e8535608331c1c239\", \"object\": \"chat.completion\", \"created\": 1796710014, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"ST-257\","
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 357,
+     "completion_tokens": 49,
+     "total_tokens": 406,
+     "details.cache_write_tokens": 256
+    },
+    "content_len": 6,
+    "content_head": "ST-257",
+    "reasoning_len": 121,
+    "reasoning_head": "I need respond exact ST-257. User says what status code returned tool, answer as",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "9a7625255e3331c31c646c77de6eaf6a, d438a5bb31f3bf246f427513cb501eb6",
+    "err": null
+   },
+   "secs": 6.31,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-083",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "multi_tool_map",
+     "expect": "正文含 ST-257 与 SH-418",
+     "actual": "- 北京（Beijing）的服务状态编号：**ST-257**\n- 上海（Shanghai）的服务状态编号：**SH-418**",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 6267,
+    "req_id": "be980d6ab8a4445fa0e664f7fc2755a2, 683eeb8386d0d97fd1b59479d4c01806",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a2544349bd7992b68b4cb7\", \"object\": \"chat.completion\", \"created\": 1796710025, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"- 北京（Bei"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 421,
+     "completion_tokens": 105,
+     "total_tokens": 526,
+     "details.cache_write_tokens": 256
+    },
+    "content_len": 64,
+    "content_head": "- 北京（Beijing）的服务状态编号：**ST-257**\n- 上海（Shanghai）的服务状态编号：**SH-418**",
+    "reasoning_len": 139,
+    "reasoning_head": "用户要求分别说明两个城市的状态编号。之前工具返回：\nBeijing status ST-257\nShanghai status SH-418\n需要简洁中文回答，",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "be980d6ab8a4445fa0e664f7fc2755a2, 683eeb8386d0d97fd1b59479d4c01806",
+    "err": null
+   },
+   "secs": 14.27,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-084",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "dyn_tool",
+     "expect": "记录 system.tools 是否生效",
+     "actual": "status=400 calls=[]",
+     "ok": null,
+     "ok_text": "—"
+    }
+   ],
+   "note": "报告称需按官方示例调整声明位置；本条只记录行为，不下结论",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 400,
+    "ms": 187,
+    "req_id": "b44abe06fe083ade216ea98af848fb48",
+    "err": "{\"message\": \"Invalid request: message tools at position 1 cannot be used with content\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: message tools at position 1 cannot be used with content\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "b44abe06fe083ade216ea98af848fb48",
+    "err": "{\"message\": \"Invalid request: message tools at position 1 cannot be used with content\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "secs": 0.19,
+   "assert_verdict": "REC",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-085",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "dyn_tool_revoked",
+     "expect": "不再产生 tool_calls",
+     "actual": [],
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 7037,
+    "req_id": "5f8d840f2aab9becd208dbcf20476301, 4bd6883a976f6809961fb87ef4a3116a",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179e90f2cd5a98e3b40389\", \"object\": \"chat.completion\", \"created\": 1796710032, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"抱歉，当前会话未"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 308,
+     "total_tokens": 455,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 82,
+    "content_head": "抱歉，当前会话未提供可调用的 `get_status` 工具，因此我无法实际查询北京（Beijing）的服务状态，也不会编造结果。请启用该工具或提供查询接口后再试。",
+    "reasoning_len": 1124,
+    "reasoning_head": "I need respond to Chinese user: \"再查一次北京的服务状态。\" Context previous user requested q",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "5f8d840f2aab9becd208dbcf20476301, 4bd6883a976f6809961fb87ef4a3116a",
+    "err": null
+   },
+   "secs": 7.23,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-086",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "system 内同时带 tools 与 content",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "9ef8d5ceda154d6b4361b3573e2471a9",
+    "err": "{\"message\": \"Invalid request: message tools at position 0 cannot be used with content\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 215,
+    "req_id": "9ef8d5ceda154d6b4361b3573e2471a9",
+    "err": "{\"message\": \"Invalid request: message tools at position 0 cannot be used with content\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: message tools at position 0 cannot be used with content\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-087",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "工具缺 function.name",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "807878bf9723b2bed8596c1e92354395",
+    "err": "{\"message\": \"Invalid request: function name is invalid, must start with a letter and can contain letters, numbers, underscores, and dashes\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 171,
+    "req_id": "807878bf9723b2bed8596c1e92354395",
+    "err": "{\"message\": \"Invalid request: function name is invalid, must start with a letter and can contain letters, numbers, underscores, and dashes\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: function name is invalid, must start with a letter and can contain letters, numbers, underscores, and dashes\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "未达标"
+  },
+  {
+   "id": "C-088",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "非法工具 schema",
+   "obs": {
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "d63b7d430db4bdea2442c052876ea0d5",
+    "err": "{\"message\": \"Invalid request: ***.***.parameters is not a valid moonshot flavored json schema, details: <At path 'properties.x': invalid type>\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": n"
+   },
+   "http": {
+    "status": 400,
+    "ms": 148,
+    "req_id": "d63b7d430db4bdea2442c052876ea0d5",
+    "err": "{\"message\": \"Invalid request: ***.***.parameters is not a valid moonshot flavored json schema, details: <At path 'properties.x': invalid type>\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: ***.***.parameters is not a valid moonshot flavored json schema, details: <At path 'properties.x': invalid type>\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-089",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-090",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-091",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-092",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-093",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-094",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-095",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-096",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "finish",
+     "expect": "length",
+     "actual": "length",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "预算压到 8，验证预算耗尽即 length",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 9618,
+    "req_id": "37a47674fbe6586edc3e2424c73741cb, ca1d9a7ba959ad2683342ae40674f506",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-01a254438183715f9a68b94f\", \"object\": \"chat.completion\", \"created\": 1796710039, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"\", \"reas"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "length",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 8,
+     "total_tokens": 119,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 17,
+    "reasoning_head": "用户要求写一篇约600字的中文说明",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "37a47674fbe6586edc3e2424c73741cb, ca1d9a7ba959ad2683342ae40674f506",
+    "err": null
+   },
+   "secs": 9.62,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "C-097",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-098",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-099",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-100",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-101",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-102",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-103",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "wait：需 --include-heavy"
+  },
+  {
+   "id": "C-104",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-105",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "C-106",
+   "verdict": "GATED",
+   "asserts": [],
+   "note": "heavy：需 --include-heavy（长上下文/缓存/性能的真实费用）"
+  },
+  {
+   "id": "M-001",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "323",
+     "actual": "323",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "end_turn",
+    "usage": {
+     "prompt_tokens": 98,
+     "completion_tokens": 57,
+     "total_tokens": 155,
+     "input_tokens": 98,
+     "output_tokens": 57,
+     "cached_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0
+    },
+    "content_len": 3,
+    "content_head": "323",
+    "reasoning_len": 106,
+    "reasoning_head": "User asks: 17 times 19 equals what? Only answer with the number.\n\n17 × 19 = 17 ×",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "c9271fd06387ca2c7e26b8424bf50daf, 050d1bf4f5ae6ea21d85629192353d9f",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2062,
+    "req_id": "c9271fd06387ca2c7e26b8424bf50daf, 050d1bf4f5ae6ea21d85629192353d9f",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179ea17d73dec17661e4b9\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"User asks: 17 times 19 equals what? Only answer with the number.\\n\\n17 × 19 = 17 × 20 - 17"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-002",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "74026",
+     "actual": "74026",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "end_turn",
+    "usage": {
+     "prompt_tokens": 207,
+     "completion_tokens": 52,
+     "total_tokens": 259,
+     "input_tokens": 207,
+     "output_tokens": 52,
+     "cached_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0
+    },
+    "content_len": 5,
+    "content_head": "74026",
+    "reasoning_len": 116,
+    "reasoning_head": "I'll respond only the number. Image shows 74026. Make sure digits. Looking image",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "d46fb17779fa88cee79a27c0ef4a4f1a, 2c55928046308ae627463ffaff0493da",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2368,
+    "req_id": "d46fb17779fa88cee79a27c0ef4a4f1a, 2c55928046308ae627463ffaff0493da",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179ea39e7d64495ad5fcdc\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"I'll respond only the number. Image shows 74026. Make sure digits. Looking image: 7 4 0 2 "
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-003",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "messages_tool_result",
+     "expect": "正文含 ST-257",
+     "actual": "ST-257",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "chain": null,
+   "perf": null,
+   "http": {
+    "status": 200,
+    "ms": 3672,
+    "req_id": "4250614dd224f4f920810f1e09d5ce43, 1c074831152ceee31cc7019774a0caf9",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179eaa35afa190cdb533cd\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"I need respond to user asks in Chinese: 工具返回的状态编号是多少？原样回答。 Tool return"
+   },
+   "obs": {
+    "status": 200,
+    "finish": "end_turn",
+    "usage": {
+     "prompt_tokens": 328,
+     "completion_tokens": 76,
+     "total_tokens": 404,
+     "input_tokens": 72,
+     "output_tokens": 76,
+     "cached_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 256
+    },
+    "content_len": 6,
+    "content_head": "ST-257",
+    "reasoning_len": 224,
+    "reasoning_head": "I need respond to user asks in Chinese: 工具返回的状态编号是多少？原样回答。 Tool returned ST-257.",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "4250614dd224f4f920810f1e09d5ce43, 1c074831152ceee31cc7019774a0caf9",
+    "err": null
+   },
+   "secs": 7.9,
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-004",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sse_done",
+     "expect": "",
+     "actual": "{'type': 'message_stop'}",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "end_turn",
+    "usage": {
+     "prompt_tokens": 98,
+     "completion_tokens": 50,
+     "total_tokens": 148,
+     "input_tokens": 98,
+     "output_tokens": 50,
+     "cached_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0
+    },
+    "content_len": 3,
+    "content_head": "323",
+    "reasoning_len": 89,
+    "reasoning_head": "ç¨æ·é®17ä¹19ç­äºå¤å°ï¼åªåç­æ°å­ã17Ã19 = 17Ã20 - 17 = 340 - 17",
+    "tools": [],
+    "events": 82,
+    "done": true,
+    "req_id": "c859e6098a548f7608b6b045d87f9479",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 1928,
+    "req_id": "c859e6098a548f7608b6b045d87f9479",
+    "err": null,
+    "brief": "{\"usage\": {\"input_tokens\": 98, \"cache_creation_input_tokens\": 0, \"cache_read_input_tokens\": 0, \"output_tokens\": 50, \"cache_creation\": {\"ephemeral_5m_input_tokens\": 0, \"ephemeral_1h_input_tokens\": 0}, \"output_tokens_detai"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-005",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "362880",
+     "actual": "9 的阶乘是从 9 连乘到 1：9×8×7×6×5×4×3×2×1。\n\n答案是 **362880**。",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "effort=high；9! = 362880",
+   "obs": {
+    "status": 200,
+    "finish": "end_turn",
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 168,
+     "total_tokens": 269,
+     "input_tokens": 101,
+     "output_tokens": 168,
+     "cached_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0
+    },
+    "content_len": 51,
+    "content_head": "9 的阶乘是从 9 连乘到 1：9×8×7×6×5×4×3×2×1。\n\n答案是 **362880**。",
+    "reasoning_len": 167,
+    "reasoning_head": "用户问 9 的阶乘，要求先简短推理，再给出数字。需要用中文回答。计算 9! = 9×8×7×6×5×4×3×2×1 = 362880。简短推理可以写“9! 表示",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "516823f1ef681d16d9c5e0caddd8aa2f, ae7ce4f0df34b024222db2cec57eca84",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 7099,
+    "req_id": "516823f1ef681d16d9c5e0caddd8aa2f, ae7ce4f0df34b024222db2cec57eca84",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179eaf7f20d505f8042a27\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"用户问 9 的阶乘，要求先简短推理，再给出数字。需要用中文回答。计算 9! = 9×8×7×6×5×4×3×2×1 = 362880。简短推理可以写“9! 表示从 9 连乘到 1”"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "M-006",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "path",
+     "expect": "$.usage.input_tokens ge 1",
+     "actual": 89,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "usage.input_tokens + 缓存读写",
+   "obs": {
+    "status": 200,
+    "finish": "max_tokens",
+    "usage": {
+     "prompt_tokens": 89,
+     "completion_tokens": 32,
+     "total_tokens": 121,
+     "input_tokens": 89,
+     "output_tokens": 32,
+     "cached_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0
+    },
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 125,
+    "reasoning_head": "I need respond to user in Chinese \"请只回复 OK\" = please only reply OK. I'll respond",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "dc50f0998594c49e7783ad1fd7066bca, cbc45f3d107518e6baff39a331c596c1",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2399,
+    "req_id": "dc50f0998594c49e7783ad1fd7066bca, cbc45f3d107518e6baff39a331c596c1",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b179eb7f6bde86ce3deb964\", \"type\": \"message\", \"role\": \"assistant\", \"content\": [{\"type\": \"thinking\", \"thinking\": \"I need respond to user in Chinese \\\"请只回复 OK\\\" = please only reply OK. I'll respond exactly"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-001",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "323",
+     "actual": "323",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "completed",
+    "usage": {
+     "total_tokens": 161,
+     "input_tokens": 98,
+     "output_tokens": 63,
+     "details.cached_tokens": 0,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 3,
+    "content_head": "323",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "ae7cc64cc5e3d47d0df232c9a3d0fc66, 413e3cf93a58baa44caab9cfed512c8b",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2343,
+    "req_id": "ae7cc64cc5e3d47d0df232c9a3d0fc66, 413e3cf93a58baa44caab9cfed512c8b",
+    "err": null,
+    "brief": "{\"id\": \"resp_6b179eb9ebb7cddd0e9e13c0\", \"object\": \"response\", \"created_at\": 1796710073, \"completed_at\": 1796710075, \"status\": \"completed\", \"error\": null, \"incomplete_details\": null, \"output\": [{\"type\": \"reasoning\", \"id\":"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-002",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "362880",
+     "actual": "9! 是从 1 连乘到 9；已知 8! = 40320，所以 9! = 40320 × 9。\n\n**362880**",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "completed",
+    "usage": {
+     "total_tokens": 300,
+     "input_tokens": 101,
+     "output_tokens": 199,
+     "details.cached_tokens": 0,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 58,
+    "content_head": "9! 是从 1 连乘到 9；已知 8! = 40320，所以 9! = 40320 × 9。\n\n**362880**",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "2bd50e2c5a198c0e0d2724196544045b, 3549a7b2bf44864073f28710265d265a",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 7761,
+    "req_id": "2bd50e2c5a198c0e0d2724196544045b, 3549a7b2bf44864073f28710265d265a",
+    "err": null,
+    "brief": "{\"id\": \"resp_6b179ebb7f20d505f8042a37\", \"object\": \"response\", \"created_at\": 1796710075, \"completed_at\": 1796710082, \"status\": \"completed\", \"error\": null, \"incomplete_details\": null, \"output\": [{\"type\": \"reasoning\", \"id\":"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-003",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_schema",
+     "expect": "{'type': 'object', 'properties': {'count': {'type': 'integer'}}, 'required': ['count'], 'additionalProperties': False}",
+     "actual": "schema OK",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "completed",
+    "usage": {
+     "total_tokens": 240,
+     "input_tokens": 176,
+     "output_tokens": 64,
+     "details.cached_tokens": 0,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 11,
+    "content_head": "{\"count\":3}",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "524f3252e0e88bad716659b51239e759, 84c10616371302d1e99e6b14262c940f",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 3747,
+    "req_id": "524f3252e0e88bad716659b51239e759, 84c10616371302d1e99e6b14262c940f",
+    "err": null,
+    "brief": "{\"id\": \"resp_6b179ec362e9c166666e2605\", \"object\": \"response\", \"created_at\": 1796710083, \"completed_at\": 1796710086, \"status\": \"completed\", \"error\": null, \"incomplete_details\": null, \"output\": [{\"type\": \"reasoning\", \"id\":"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-004",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sse_done",
+     "expect": "",
+     "actual": "{'type': 'response.completed', 'sequence_number': 50, 'respo",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "completed",
+    "usage": {
+     "total_tokens": 152,
+     "input_tokens": 98,
+     "output_tokens": 54,
+     "details.cached_tokens": 0,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 3,
+    "content_head": "323",
+    "reasoning_len": 102,
+    "reasoning_head": "ç¨æ·é®17ä¹19ç­äºå¤å°ï¼åªåç­æ°å­ã17*19 = 17*20 - 17 = 340 - 17 =",
+    "tools": [],
+    "events": 102,
+    "done": true,
+    "req_id": "c25e37dcd40996d4b432a3dd4809089a",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 2194,
+    "req_id": "c25e37dcd40996d4b432a3dd4809089a",
+    "err": null,
+    "brief": "{\"usage\": {\"input_tokens\": 98, \"input_tokens_details\": {\"cache_write_tokens\": 0, \"cached_tokens\": 0}, \"output_tokens\": 54, \"output_tokens_details\": {\"reasoning_tokens\": 38}, \"total_tokens\": 152}, \"choices\": [{\"index\": 0,"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  },
+  {
+   "id": "R-005",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "sum_usage",
+     "expect": "input_tokens output_tokens total_tokens",
+     "actual": "89.0+108.0 vs 197.0",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "",
+   "obs": {
+    "status": 200,
+    "finish": "completed",
+    "usage": {
+     "total_tokens": 197,
+     "input_tokens": 89,
+     "output_tokens": 108,
+     "details.cached_tokens": 0,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 2,
+    "content_head": "OK",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "35f6f47ba4cf0a6f51d9d4fd2237522b, 4b918b38a684df2aecfe300fa0495bf8",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 4998,
+    "req_id": "35f6f47ba4cf0a6f51d9d4fd2237522b, 4b918b38a684df2aecfe300fa0495bf8",
+    "err": null,
+    "brief": "{\"id\": \"resp_6b179ec9732a7d9648cb8e03\", \"object\": \"response\", \"created_at\": 1796710089, \"completed_at\": 1796710093, \"status\": \"completed\", \"error\": null, \"incomplete_details\": null, \"output\": [{\"type\": \"reasoning\", \"id\":"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": "达标"
+  }
+ ]
+}
