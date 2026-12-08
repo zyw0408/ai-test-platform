@@ -252,7 +252,8 @@ def resolvePy() {
     if (found != 'python3') { return found }
     if (!isTrue(params.BOOTSTRAP_PY)) { return found }
     bootstrapPy()
-    return "\$HOME/.local/bin/uv run --python 3.11 python"
+    // 执行器唯一的第三方依赖是 requests；用 --with 让 uv 现场装进独立环境（有缓存，第二次起不重复下载）
+    return "\$HOME/.local/bin/uv run --python 3.11 --with requests python"
 }
 
 // uv 是静态单文件二进制，不需要 root、不碰系统包管理器；python 装进 $HOME/.local。
