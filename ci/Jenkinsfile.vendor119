@@ -42,8 +42,8 @@ pipeline {
                 description: '基线模式：只录观测快照、不下达标结论（拿官方 166/354 基线时用）')
         booleanParam(name: 'RENDER_ONLY', defaultValue: false,
                 description: '只出报告：跳过执行与判定，直接用仓库里已有的回执渲染 4 份页面（改完报告样式或并完基线数据后用）')
-        string(name: 'BASELINE_REF', defaultValue: 'reports/2026-12/354_official_baseline.json',
-                description: '官方基线回执：逐项标出实测与基线是否一致；留空=不做比对')
+        string(name: 'BASELINE_REF', defaultValue: '',
+                description: '官方基线回执；留空=按 MODEL 自动选（kimi-k3→166_official_baseline.json，kimi-k3.1-pro→354_official_baseline.json）；写 none 显式关掉比对')
         choice(name: 'BASELINE_GATE', choices: ['off', 'soft', 'hard'],
                 description: '基线偏差是否影响构建档位：off=只记录（默认）/ soft=超阈值记 UNSTABLE / hard=超阈值判 FAILURE')
         string(name: 'BASELINE_MAX_DIFF', defaultValue: '0',
@@ -453,8 +453,15 @@ def cmdArgs() {
     if (isTrue(params.INCLUDE_HEAVY)) { a += ['--include-heavy'] }
     if (isTrue(params.ALLOW_WAIT)) { a += ['--allow-wait'] }
     if (isTrue(params.BASELINE)) { a += ['--record-baseline'] }
-    if (val(params.BASELINE_REF)) {
-        a += ['--baseline-ref', val(params.BASELINE_REF),
+    // 基线要和被测型号配对：留空时按 MODEL 自动选，免得 kimi-k3 拿 k3.1-pro 的基线全判偏差
+    String baseRef = val(params.BASELINE_REF)
+    if (!baseRef) {
+        baseRef = (val(params.MODEL) == 'kimi-k3.1-pro')
+                ? 'reports/2026-12/354_official_baseline.json'
+                : 'reports/2026-12/166_official_baseline.json'
+    }
+    if (baseRef && baseRef.toLowerCase() != 'none') {
+        a += ['--baseline-ref', baseRef,
               '--baseline-gate', val(params.BASELINE_GATE) ?: 'off',
               '--baseline-max-diff', val(params.BASELINE_MAX_DIFF) ?: '0']
     }
