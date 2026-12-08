@@ -192,7 +192,8 @@ def kv_rows(pairs) -> str:
 def render_request(case: dict) -> str:
     req = (case.get("obs") or {}).get("req") or {}
     if not req:
-        return "<div class='extra-text'>本次没有发出请求（被成本闸门拦住或人工跳过）。</div>"
+        why = case.get("note") or "本次没有发出请求（被成本闸门拦住或人工跳过）。"
+        return f"<div class='extra-text'>{esc(why)}</div>"
     pairs = [
         ("方法 / 路径", f"{req.get('method', 'POST')} {req.get('path', '')}"),
         ("流式", "是" if req.get("stream") else "否"),
@@ -250,7 +251,8 @@ def render_asserts(case: dict) -> str:
         mark = {"True": "✓", "False": "✗", "None": "·"}.get(str(a.get("ok")), "·")
         op = a.get("op")
         if a.get("ok") is None:
-            lines.append(f"{mark} {op:<20s} {a.get('actual')}")
+            tag = f"（{a.get('ok_text')}）" if a.get("ok_text") else ""
+            lines.append(f"{mark} {op:<20s} {a.get('actual')}{tag}")
         else:
             lines.append(f"{mark} {op:<20s} 期望 {a.get('expect')}  实得 {a.get('actual')}")
     return f"<pre class='assert'>{esc(chr(10).join(lines))}</pre>"
