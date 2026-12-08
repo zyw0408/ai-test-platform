@@ -562,6 +562,17 @@ def video_data_url() -> str:
     return "data:video/mp4;base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+VIDEO_CODES = ("Q7M4", "V2R9", "L8X3")
+
+
+def codes_video_data_url() -> str:
+    """C-065 素材：三帧各一个编号（Q7M4 / V2R9 / L8X3）的 17KB MP4。"""
+    path = (Path(__file__).resolve().parent.parent / "inputs" / "vision_codes.mp4")
+    if not path.exists():
+        raise FileNotFoundError(f"缺少视频素材：{path}（用 _work/make_vision_codes_mp4.py 生成）")
+    return "data:video/mp4;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
 def filler(target_tokens: int, seed: str) -> str:
     """按目标 token 量造中文填充材料（约 1 token/字，留 20% 余量后由 usage 实测校正）。"""
     base = ("公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统"
@@ -793,6 +804,11 @@ class Ctx:
         if "_video" not in self.assets:
             self.assets["_video"] = video_data_url()
         return self.assets["_video"]
+
+    def video_codes(self) -> str:
+        if "_video_codes" not in self.assets:
+            self.assets["_video_codes"] = codes_video_data_url()
+        return self.assets["_video_codes"]
 
     def chat(self, messages, *, stream=False, path="/v1/chat/completions",
              timeout=None, **over) -> Resp:
@@ -1066,31 +1082,18 @@ decl("C-070", lambda c: {"messages": [{"role": "user",
     [("status", 200), ("content_not_has", NUM_A)], timeout=300,
     note="content 数组被序列化成字符串：不应识别为有效视觉输入")
 
-# ---- J-001..J-005 视频解析（素材 inputs/vision_sample.mp4，788KB 卡通片）
+# ---- C-065 视频 Base64 直传（报告口径：MP4 内三帧 Q7M4 / V2R9 / L8X3，须按顺序读出）
 def _vid_block(url: str) -> dict:
     return {"type": "video_url", "video_url": {"url": url}}
 
 
-decl("J-001", lambda c: {"messages": [{"role": "user", "content": [
-    {"type": "text", "text": "这段视频里出现了什么动物？只回答动物名称。"},
-    _vid_block(c.video())]}]},
-     [("status", 200), ("content_has", "兔")], timeout=600, note="视频 Base64 直传")
-decl("J-002", lambda c: {"messages": [{"role": "user", "content": [
-    {"type": "text", "text": "这段视频里出现了什么？"},
-    _vid_block("https://www.w3schools.com/html/mov_bbb.mp4")]}]},
-     [("status", 400)], timeout=600, note="公网 URL：官方取不到视频，应 400")
-decl("J-003", lambda c: {"messages": [{"role": "user", "content": [
-    {"type": "text", "text": "图里的编号是多少？只回答编号。"},
-    _vid_block(c.png(NUM_A).replace("data:image/png;base64,", "data:video/mp4;base64,"))]}]},
-     [("status", 200)], timeout=600, note="把 PNG 声成 video/mp4：官方按单帧解析（宽松）")
-decl("J-004", lambda c: {"messages": [{"role": "user", "content": [
-    {"type": "text", "text": "视频里除了白色动物，还有一只什么颜色的昆虫？只回答颜色。"},
-    _vid_block(c.video())]}]},
-     [("status", 200)], timeout=600, note="视频 + 细粒度追问")
-decl("J-005", lambda c: {"messages": [{"role": "user", "content": [
-    {"type": "text", "text": "这段视频里出现了什么？"},
-    _vid_block("data:video/mp4;base64,AAAAAAAAAAAA")]}]},
-     [("status", 400)], timeout=600, note="损坏视频 Base64 应 400")
+decl("C-065", lambda c: {"messages": [{"role": "user", "content": [
+    _vid_block(c.video_codes()),
+    {"type": "text", "text": "视频里依次出现了三个编号（白色大字）。请按出现顺序列出这三个编号，"
+                            "只输出编号本身，用空格分隔。"}]}],
+    "max_tokens": 512},
+     [("status", 200)], timeout=600,
+     note="MP4 编码为 Base64 data URL 传入 video_url，按顺序读出三个编号")
 
 # ---- C-071..C-080 工具
 decl("C-071", lambda c: {"messages": msg(TOOL_PROMPT), "tools": [TOOL_GET_STATUS],
@@ -1344,6 +1347,24 @@ def fn_c061(ctx: Ctx) -> dict:
                          "ok_text": "OK" if ok else "NG"}]}
 
 
+def fn_c065(ctx: Ctx) -> dict:
+    """视频 Base64 直传：MP4 里三帧 Q7M4 / V2R9 / L8X3，须按出现顺序全部读出。"""
+    spec = DECL["C-065"]["body"](ctx)
+    r = ctx.chat(spec["messages"], max_tokens=spec.get("max_tokens", 512), timeout=600)
+    text = (r.content or "").upper()
+    positions = [text.find(code) for code in VIDEO_CODES]
+    in_order = all(p >= 0 for p in positions) and positions == sorted(positions)
+    ok = r.status == 200 and in_order
+    return {"verdict": "PASS" if ok else ("FAIL" if r.status == 200 else "FAIL"), "resp": r,
+            "asserts": [
+                {"op": "status", "expect": 200, "actual": r.status,
+                 "ok": r.status == 200, "ok_text": "OK" if r.status == 200 else "NG"},
+                {"op": "video_codes", "expect": "按顺序读出 " + " / ".join(VIDEO_CODES),
+                 "actual": f"positions={positions} text={_short(text)}",
+                 "ok": in_order, "ok_text": "OK" if in_order else "NG"},
+            ]}
+
+
 def fn_c073_family(ctx: Ctx) -> dict:
     """C-073/076/077/078/080 共用一次 required 调用。"""
     r = ctx.chat(msg(TOOL_PROMPT), tools=[TOOL_GET_STATUS], tool_choice="required")
@@ -1567,6 +1588,7 @@ FN.update({
     "C-047": fn_c047,
     "C-048": fn_c048,
     "C-061": fn_c061,
+    "C-065": fn_c065,
     "C-076": fn_c076,
     "C-077": fn_c077,
     "C-078": fn_c078,
@@ -1827,7 +1849,6 @@ FN["P-002"] = fn_p002
 MANUAL_SKIP = {
     "C-063": "文件 ID 引用（purpose=image 上传后 ms:// 引用）被报告口径排除在本轮范围外",
     "C-064": "视频文件 ID 引用（purpose=video）同样被报告口径排除",
-    "C-065": "需真实 MP4 素材（含三个编号的视频），脚本不内建视频编码器",
     "C-066": "文件 API 删除：本轮未创建测试文件，无对象可删",
 }
 
