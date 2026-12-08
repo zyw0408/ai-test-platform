@@ -548,6 +548,20 @@ def number_png(text: str) -> str:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+VIDEO_ASSET = ROOT / "inputs" / "vision_sample.mp4" if "ROOT" in globals() else None
+
+
+VIDEO_ASSET = ROOT / "inputs" / "vision_sample.mp4" if "ROOT" in globals() else None
+
+
+def video_data_url() -> str:
+    """把仓库里那条 788KB 的样片读成 data URL（视频解析用例的素材，缺文件就报错）。"""
+    path = (Path(__file__).resolve().parent.parent / "inputs" / "vision_sample.mp4")
+    if not path.exists():
+        raise FileNotFoundError(f"缺少视频素材：{path}")
+    return "data:video/mp4;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
 def filler(target_tokens: int, seed: str) -> str:
     """按目标 token 量造中文填充材料（约 1 token/字，留 20% 余量后由 usage 实测校正）。"""
     base = ("公共交通系统的演进与城市空间结构的变化密切相关。轨道、地面公交与慢行系统"
@@ -774,6 +788,11 @@ class Ctx:
         if digits not in self.assets:
             self.assets[digits] = number_png(digits)
         return self.assets[digits]
+
+    def video(self) -> str:
+        if "_video" not in self.assets:
+            self.assets["_video"] = video_data_url()
+        return self.assets["_video"]
 
     def chat(self, messages, *, stream=False, path="/v1/chat/completions",
              timeout=None, **over) -> Resp:
@@ -1046,6 +1065,32 @@ decl("C-070", lambda c: {"messages": [{"role": "user",
                                                              ensure_ascii=False)}]},
     [("status", 200), ("content_not_has", NUM_A)], timeout=300,
     note="content 数组被序列化成字符串：不应识别为有效视觉输入")
+
+# ---- J-001..J-005 视频解析（素材 inputs/vision_sample.mp4，788KB 卡通片）
+def _vid_block(url: str) -> dict:
+    return {"type": "video_url", "video_url": {"url": url}}
+
+
+decl("J-001", lambda c: {"messages": [{"role": "user", "content": [
+    {"type": "text", "text": "这段视频里出现了什么动物？只回答动物名称。"},
+    _vid_block(c.video())]}]},
+     [("status", 200), ("content_has", "兔")], timeout=600, note="视频 Base64 直传")
+decl("J-002", lambda c: {"messages": [{"role": "user", "content": [
+    {"type": "text", "text": "这段视频里出现了什么？"},
+    _vid_block("https://www.w3schools.com/html/mov_bbb.mp4")]}]},
+     [("status", 400)], timeout=600, note="公网 URL：官方取不到视频，应 400")
+decl("J-003", lambda c: {"messages": [{"role": "user", "content": [
+    {"type": "text", "text": "图里的编号是多少？只回答编号。"},
+    _vid_block(c.png(NUM_A).replace("data:image/png;base64,", "data:video/mp4;base64,"))]}]},
+     [("status", 200)], timeout=600, note="把 PNG 声成 video/mp4：官方按单帧解析（宽松）")
+decl("J-004", lambda c: {"messages": [{"role": "user", "content": [
+    {"type": "text", "text": "视频里除了白色动物，还有一只什么颜色的昆虫？只回答颜色。"},
+    _vid_block(c.video())]}]},
+     [("status", 200)], timeout=600, note="视频 + 细粒度追问")
+decl("J-005", lambda c: {"messages": [{"role": "user", "content": [
+    {"type": "text", "text": "这段视频里出现了什么？"},
+    _vid_block("data:video/mp4;base64,AAAAAAAAAAAA")]}]},
+     [("status", 400)], timeout=600, note="损坏视频 Base64 应 400")
 
 # ---- C-071..C-080 工具
 decl("C-071", lambda c: {"messages": msg(TOOL_PROMPT), "tools": [TOOL_GET_STATUS],
@@ -2054,8 +2099,9 @@ def cmd_self_test(catalog: dict) -> int:
     cases = catalog["cases"]
     ids = [c["id"] for c in cases]
     problems: list[str] = []
-    if len(ids) != 119:
-        problems.append(f"目录项数 {len(ids)} ≠ 119")
+    report_ids = [c for c in cases if c.get("group") != "J"]   # J 组是本次新增的视频解析项，报告里没有
+    if len(report_ids) != 119:
+        problems.append(f"报告用例项数 {len(report_ids)} ≠ 119")
     if len(set(ids)) != len(ids):
         problems.append("存在重复编号")
     for c in cases:

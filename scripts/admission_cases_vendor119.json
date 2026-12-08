@@ -1,6 +1,6 @@
 {
  "meta": {
-  "total_cases": 119,
+  "total_cases": 124,
   "models": [
    "kimi-k3",
    "kimi-k3.1-pro"
@@ -1255,6 +1255,56 @@
     "kimi-k3.1-pro": "达标"
    },
    "row": "R-005 响应Token 用量 读取完成响应的usage 对象。Responses API 输入95 ，输出44 ，合计139，加总一致。 input_tokens、 output_tokens 、 total_tokens 可读取，计数 口径与官方一致。 达标"
+  },
+  {
+   "id": "J-001",
+   "group": "J",
+   "title": "视频Base64 直传",
+   "report_verdict": {
+    "kimi-k3": null,
+    "kimi-k3.1-pro": null
+   },
+   "row": "J-001 视频Base64 直传 通过 video_url 传 mp4 data URL，询问视频里出现了什么动物。视觉输入 视频解析 答出兔子等动物。"
+  },
+  {
+   "id": "J-002",
+   "group": "J",
+   "title": "视频公网 URL",
+   "report_verdict": {
+    "kimi-k3": null,
+    "kimi-k3.1-pro": null
+   },
+   "row": "J-002 视频公网 URL video_url 传公网 mp4 地址，官方取不到视频源。视觉输入 视频解析 返回 400 InvalidParameter。"
+  },
+  {
+   "id": "J-003",
+   "group": "J",
+   "title": "图片冒充视频",
+   "report_verdict": {
+    "kimi-k3": null,
+    "kimi-k3.1-pro": null
+   },
+   "row": "J-003 图片冒充视频 把 PNG 的 data URL 声明成 video/mp4。视觉输入 视频解析 官方按单帧视频解析返回 200。"
+  },
+  {
+   "id": "J-004",
+   "group": "J",
+   "title": "视频细粒度追问",
+   "report_verdict": {
+    "kimi-k3": null,
+    "kimi-k3.1-pro": null
+   },
+   "row": "J-004 视频细粒度追问 同一条 mp4，追问画面里的昆虫颜色。视觉输入 视频解析 答出粉色蝴蝶等细节。"
+  },
+  {
+   "id": "J-005",
+   "group": "J",
+   "title": "损坏视频 Base64",
+   "report_verdict": {
+    "kimi-k3": null,
+    "kimi-k3.1-pro": null
+   },
+   "row": "J-005 损坏视频 Base64 video_url 传截断的 mp4 Base64。视觉输入 视频解析 返回 400 InvalidParameter。"
   }
  ]
 }

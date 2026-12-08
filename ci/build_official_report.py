@@ -14,7 +14,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GROUP_LABEL = {"P": "性能指标", "C": "契约与错误码", "M": "消息与内容块", "R": "Responses 协议"}
+GROUP_LABEL = {"P": "性能指标", "C": "契约与错误码", "M": "消息与内容块", "R": "Responses 协议",
+               "J": "视频解析"}
 ORDER = ["P", "C", "M", "R"]
 
 VERDICT_LABEL = {

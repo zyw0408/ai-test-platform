@@ -16,7 +16,8 @@
    "only": "",
    "group": "P,C,M,R"
   },
-  "note": "断言按报告验收标准判定；REC 只记录证据不下结论；GATED 表示被成本闸门拦住"
+  "note": "断言按报告验收标准判定；REC 只记录证据不下结论；GATED 表示被成本闸门拦住",
+  "cases": 124
  },
  "counts": {
   "GATED": 19,
@@ -8002,6 +8003,313 @@
    },
    "assert_verdict": "PASS",
    "report_verdict": "达标"
+  },
+  {
+   "id": "J-001",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    },
+    {
+     "op": "content_has",
+     "expect": "兔",
+     "actual": "兔子、蝴蝶",
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "视频 Base64 直传",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 21,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"这段视频里出现了什么动物？只回答动物名称。\"}, {\"type\": \"video_url\", \"video_url\": {\"url\": \"data:video/mp4;base64,AAAAHGZ0eXBtcDQyAAAAAG1wNDJpc29tYXZjMQAAAIRmcmVlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL3+5tZGF03gQAAGxpYmZhYWMgMS4yOAAAQhed3v/////z0CcLFQyiIShQJCUJCERBGa5Vzc6zzVla51JkuVJq6i81UrIWnQuvYJ0j3l3l6suOfo49lWmPh93dzPoy8PxAliHp9Wi77d3711z6C9uVAcvsWlnnE/IEavmYTkMLv7R4G3V+VioORaTBtEM7NDqQmOFlwkfc/ADMTAoqEgkgWBKIAHAJgKgEAIBAATCoDUAnICwYEwUEwUGwUCRECQUCRRqQV83XUrOpWqurua3ValIikqUl1QnQDw/88naVY/I7vX9z/SSbP/3rvWeznV5U5jLy/f7uu/f7eF8xXd+2crFvcjuR3XXabhpHdIySRGlA/NnlnZp56zM2fWVVM1c5CH5oTDOzzMwzszOBBIrOSYVGeokSAZgGYK1CuZqK1EyoBnCqoE0D8wEUUUUUQHAhC48j/////7QuGAsKAqGAoJgoFQkFQoEhmEgoEhqEanCr7/G66zzRS6tnEq5CSVdSpl5xz+ofn9ftfnyl7pHffkboej1G1Keq2fGJcj4Kucfq8quXk7pfS4YWQ+UprVWhbM/NH6LmU3NGEnPPHPWj3owgcKF9eLXWyDOVrNSis0QuWnNJQUuDcuuCQEzWATRBEAmFgCYAuArACwuAnHCwYDQVCxUKQUCQUCQUCQUCQxomV7U3ftmky73c45iS7WVKXUpUOg+8+Wj8N4PZHqPYPD3VP17Kf9dGv2Ufce30eiWftrmKG/H1r8Zwa7jdXhLBWvJOryYJUodkXVhIMhLHSJZW9TdW9WFyUmmLXtWkJLkJ1Kkqx7VBe8BY"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 1925,
+     "completion_tokens": 900,
+     "total_tokens": 2825,
+     "details.cache_write_tokens": 1792
+    },
+    "content_len": 5,
+    "content_head": "兔子、蝴蝶",
+    "reasoning_len": 3798,
+    "reasoning_head": "I need respond Chinese only animal names. Should inspect video frames. Big white",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "ece2d5b9b8a925a64387ef8bfbfc0686, 5fd10e016b3c4b5539377bdb7a50d9a1",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 41744,
+    "req_id": "ece2d5b9b8a925a64387ef8bfbfc0686, 5fd10e016b3c4b5539377bdb7a50d9a1",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b1803aa60dae1c88b10225f\", \"object\": \"chat.completion\", \"created\": 1796735915, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"兔子、蝴蝶\", \"reasoning_content\":",
+    "body": "{\"id\":\"chatcmpl-6b1803aa60dae1c88b10225f\",\"object\":\"chat.completion\",\"created\":1796735915,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"兔子、蝴蝶\",\"reasoning_content\":\"I need respond Chinese only animal names. Should inspect video frames. Big white rabbit, pink butterfly, perhaps red ladybug? Orange round object perhaps small bird? Should identify animals appearing. User \\\"这段视频里出现了什么动物？只回答动物名称。\\\" Should list animals. Should carefully examine all. Frames big rabbit, butterfly. Bottom left red butterfly perhaps ladybug? At 00:03.52 wide scene bottom left red/orange small butterfly among leaves, and at 00:07.08 red ball drops then orange fuzzy creature? Could be orange bird? Should identify. This looks animated short \\\"Big Buck Bunny\\\"? Big white rabbit and butterfly from \\\"The Big Buck Bunny\\\"? Big Buck Bunny is brown rabbit. White fat rabbit with butterfly likely \\\"Knick Knack\\\"? Perhaps from \\\"The Little ...\\\"? Should analyze imagery.\\n\\nAt beginning white rabbit lying on back grass with large pink butterfly. It stands up. Butterfly lands on ear etc. Red round object drops in front at 7.08, bounces? It is red ball with orange wings perhaps ladyb…"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": null
+  },
+  {
+   "id": "J-002",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "公网 URL：官方取不到视频，应 400",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 11,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"这段视频里出现了什么？\"}, {\"type\": \"video_url\", \"video_url\": {\"url\": \"https://www.w3schools.com/html/mov_bbb.mp4\"}}]}], \"model\": \"kimi-k3.1-pro\"}"
+    },
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "e441c0c88955c2a1664c519addb3671f",
+    "err": "{\"message\": \"Invalid request: unsupported video url: https://***.com/***/***\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 618,
+    "req_id": "e441c0c88955c2a1664c519addb3671f",
+    "err": "{\"message\": \"Invalid request: unsupported video url: https://***.com/***/***\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: unsupported video url: https://***.com/***/***\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+    "body": "{\"error\":{\"message\":\"Invalid request: unsupported video url: https://***.com/***/***\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": null
+  },
+  {
+   "id": "J-003",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "把 PNG 声成 video/mp4：官方按单帧解析（宽松）",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 15,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"图里的编号是多少？只回答编号。\"}, {\"type\": \"video_url\", \"video_url\": {\"url\": \"data:video/mp4;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAC0CAIAAABUj89NAAAenklEQVR4nO3deVAUV/4A8DfIAIMgiijRlRtJRONqkMsDFaMYL6LxIF5EyyMaXa1sdAOLZ+JRlY2WB26UTRTdJRpLY3CNrCtyqAQPwI0QLi8EdEUOhcFhBpj+1c+pslJZ5tvNTHdPT7/v569UXvve6+mZL9393vs+BcMwBCGE5M7G0h1ACCExYLBDCFEBgx1CiAoY7BBCVMBghxCiAgY7hBAVMNghhKiAwQ4hRAUMdgghKmCwQwhRAYMdQogKGOwQQlTAYIcQogIGO4QQFTDYIYSogMEOIUQFDHYIISpgsEMIUQGDHUKIChjsEEJUwGCHEKICBjuEEBUw2CGEqIDBDiFEBQx2CCEqYLBDCFEBgx1CiAoY7BBCVMBghxCiAgY7hBAVMNghhKiAwQ4hRAUMdgghKmCwQwhRAYMdQogKGOwQQlTAYIcQogIGO4QQFTDYIYSogMEOIUQFDHYIISpgsEMIUQGDHUKIChjsEEJUwGCHEKICBjuEEBUw2CGEqIDBDiFEBQx2CCEqYLBDCFEBgx1CiAoY7BBCVMBghxCiAgY7hBAVMNghhKiAwQ4hRAUMdgghKmCwQwhRwdbSHUBIWvR6/ZOXNC8xDKNSqRwdHd1fsrHB+wNrhcEOmaWtrS03N/f69etlL1VWVqpf0mg0KpXK6SUPD4+Al0JfsrWV1rdOr9dfu3YtMzMzLy/v1q1bDx8+bG1t7fBIpVLp4+MzdOjQ4ODgqKioQYMGEcm4c+dOZmZmUVFRYWFhRUVF40s6nc5wFfr27evh4TFw4MCgoKCRI0f27t2b0EfBMAyRgLS0NCJtEydOJNJw7NixhQsXGisV54LqdLrTp0+npKRkZmY2NTVx/4fOzs5jxoyZO3fujBkz7OzsiEVdu3YtKSnpzJkzdXV1JvxzLy+vDz74YOnSpb/73e+IhZSXlyclJaWmppaWlnL8JwqFIjg4ePbs2bGxsW5uboQejDQQyWOkoayszMnJyYL9bGhoiI"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 214,
+     "completion_tokens": 51,
+     "total_tokens": 265,
+     "details.cache_write_tokens": 0
+    },
+    "content_len": 5,
+    "content_head": "74026",
+    "reasoning_len": 60,
+    "reasoning_head": "用户问图里的编号是多少，只回答编号。图片显示数字74026。我需要仔细看：图上是\"74026\"。是的。只回答74026。",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "cad56ce698485aef34e72ee64f9b7875, 9e336d0e92041fe9fa30c8bf984a0ba4",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 4512,
+    "req_id": "cad56ce698485aef34e72ee64f9b7875, 9e336d0e92041fe9fa30c8bf984a0ba4",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b1803d2d6f5270997ac2bc5\", \"object\": \"chat.completion\", \"created\": 1796735954, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"74026\", \"reasoning_content\":",
+    "body": "{\"id\":\"chatcmpl-6b1803d2d6f5270997ac2bc5\",\"object\":\"chat.completion\",\"created\":1796735954,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"74026\",\"reasoning_content\":\"用户问图里的编号是多少，只回答编号。图片显示数字74026。我需要仔细看：图上是\\\"74026\\\"。是的。只回答74026。\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":214,\"completion_tokens\":51,\"total_tokens\":265,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens_details\":{\"cache_write_tokens\":0}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": null
+  },
+  {
+   "id": "J-004",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "200",
+     "actual": 200,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "视频 + 细粒度追问",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 28,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"视频里除了白色动物，还有一只什么颜色的昆虫？只回答颜色。\"}, {\"type\": \"video_url\", \"video_url\": {\"url\": \"data:video/mp4;base64,AAAAHGZ0eXBtcDQyAAAAAG1wNDJpc29tYXZjMQAAAIRmcmVlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL3+5tZGF03gQAAGxpYmZhYWMgMS4yOAAAQhed3v/////z0CcLFQyiIShQJCUJCERBGa5Vzc6zzVla51JkuVJq6i81UrIWnQuvYJ0j3l3l6suOfo49lWmPh93dzPoy8PxAliHp9Wi77d3711z6C9uVAcvsWlnnE/IEavmYTkMLv7R4G3V+VioORaTBtEM7NDqQmOFlwkfc/ADMTAoqEgkgWBKIAHAJgKgEAIBAATCoDUAnICwYEwUEwUGwUCRECQUCRRqQV83XUrOpWqurua3ValIikqUl1QnQDw/88naVY/I7vX9z/SSbP/3rvWeznV5U5jLy/f7uu/f7eF8xXd+2crFvcjuR3XXabhpHdIySRGlA/NnlnZp56zM2fWVVM1c5CH5oTDOzzMwzszOBBIrOSYVGeokSAZgGYK1CuZqK1EyoBnCqoE0D8wEUUUUUQHAhC48j/////7QuGAsKAqGAoJgoFQkFQoEhmEgoEhqEanCr7/G66zzRS6tnEq5CSVdSpl5xz+ofn9ftfnyl7pHffkboej1G1Keq2fGJcj4Kucfq8quXk7pfS4YWQ+UprVWhbM/NH6LmU3NGEnPPHPWj3owgcKF9eLXWyDOVrNSis0QuWnNJQUuDcuuCQEzWATRBEAmFgCYAuArACwuAnHCwYDQVCxUKQUCQUCQUCQUCQxomV7U3ftmky73c45iS7WVKXUpUOg+8+Wj8N4PZHqPYPD3VP17Kf9dGv2Ufce30eiWftrmKG/H1r8Zwa7jdXhLBWvJOryYJUodkXVhIMhLHSJZW9TdW9WFyUmmLXtWkJLkJ1Kkqx"
+    },
+    "status": 200,
+    "finish": "stop",
+    "usage": {
+     "prompt_tokens": 1929,
+     "completion_tokens": 51,
+     "total_tokens": 1980,
+     "details.cache_write_tokens": 1792
+    },
+    "content_len": 2,
+    "content_head": "粉色",
+    "reasoning_len": 155,
+    "reasoning_head": "Kimi should respond Chinese only color. User asks video besides white animal, wh",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "25c6a2c36f2ab2f33b38d0bcb9c8192d, 442765341777b5fc2ee0c1c397729f8e",
+    "err": null
+   },
+   "http": {
+    "status": 200,
+    "ms": 6896,
+    "req_id": "25c6a2c36f2ab2f33b38d0bcb9c8192d, 442765341777b5fc2ee0c1c397729f8e",
+    "err": null,
+    "brief": "{\"id\": \"chatcmpl-6b1803d9f0b3929d4f89e511\", \"object\": \"chat.completion\", \"created\": 1796735961, \"model\": \"kimi-k3.1-pro\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"粉色\", \"reasoning_content\": \"K",
+    "body": "{\"id\":\"chatcmpl-6b1803d9f0b3929d4f89e511\",\"object\":\"chat.completion\",\"created\":1796735961,\"model\":\"kimi-k3.1-pro\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"粉色\",\"reasoning_content\":\"Kimi should respond Chinese only color. User asks video besides white animal, what color insect? Pink butterfly. Should only color, 粉色. Make sure no extra.\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1929,\"completion_tokens\":51,\"total_tokens\":1980,\"completion_tokens_details\":{\"reasoning_tokens\":35},\"prompt_tokens_details\":{\"cache_write_tokens\":1792}}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": null
+  },
+  {
+   "id": "J-005",
+   "verdict": "REC",
+   "asserts": [
+    {
+     "op": "status",
+     "expect": "400",
+     "actual": 400,
+     "ok": true,
+     "ok_text": "OK"
+    }
+   ],
+   "note": "损坏视频 Base64 应 400",
+   "obs": {
+    "req": {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "stream": false,
+     "model": "kimi-k3.1-pro",
+     "messages": 1,
+     "roles": [
+      "user"
+     ],
+     "chars": 11,
+     "images": 0,
+     "tools": [],
+     "params": {},
+     "keys": [
+      "messages",
+      "model"
+     ],
+     "body": "{\"messages\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"这段视频里出现了什么？\"}, {\"type\": \"video_url\", \"video_url\": {\"url\": \"data:video/mp4;base64,AAAAAAAAAAAA\"}}]}], \"model\": \"kimi-k3.1-pro\"}"
+    },
+    "status": 400,
+    "finish": null,
+    "usage": {},
+    "content_len": 0,
+    "content_head": "",
+    "reasoning_len": 0,
+    "reasoning_head": "",
+    "tools": [],
+    "events": 0,
+    "done": false,
+    "req_id": "8d375d5195f03668390385d72b122664",
+    "err": "{\"message\": \"Invalid request: prepare video failed error, status code: 400, message: invalid video file\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}"
+   },
+   "http": {
+    "status": 400,
+    "ms": 739,
+    "req_id": "8d375d5195f03668390385d72b122664",
+    "err": "{\"message\": \"Invalid request: prepare video failed error, status code: 400, message: invalid video file\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}",
+    "brief": "{\"error\": {\"message\": \"Invalid request: prepare video failed error, status code: 400, message: invalid video file\", \"type\": \"invalid_request_error\", \"param\": \"\", \"code\": null}}",
+    "body": "{\"error\":{\"message\":\"Invalid request: prepare video failed error, status code: 400, message: invalid video file\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+   },
+   "assert_verdict": "PASS",
+   "report_verdict": null
   }
  ]
 }
