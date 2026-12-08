@@ -217,6 +217,14 @@ echo "== 容器线索 =="; command -v docker || echo "  no docker"; ls -1 /opt 2
         stage('4-Publish 报告') {
             steps {
                 script {
+                    // 官方基线报告在构建时现渲染：仓库只存回执 JSON + 生成脚本，
+                    // 不提交 140KB 生成物，样式改动也不必重新灌一遍产物。
+                    for (String n in ['166_official_baseline', '354_official_baseline']) {
+                        if (fileExists("reports/2026-12/${n}.json")) {
+                            def rcR = runPython("ci/build_official_report.py reports/2026-12/${n}.json -o reports/2026-12/${n}.html")
+                            echo "渲染 ${n}.html → rc=${rcR}"
+                        }
+                    }
                     publishHTML(target: [
                         allowMissing         : true,
                         alwaysLinkToLastBuild: true,

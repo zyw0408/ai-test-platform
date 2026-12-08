@@ -210,7 +210,7 @@ def validate_schema(value: Any, schema: dict, path: str = "$") -> list[str]:
 class Resp:
     __slots__ = ("status", "headers", "body", "text", "events", "content", "reasoning",
                  "usage", "finish", "done", "ttft_ms", "first_text_ms", "last_ms",
-                 "total_ms", "req_id", "error")
+                 "total_ms", "req_id", "error", "req")
 
     def __init__(self) -> None:
         self.status = 0
@@ -229,6 +229,7 @@ class Resp:
         self.total_ms: float | None = None
         self.req_id = ""
         self.error = ""
+        self.req: dict = {}
 
     def brief(self, limit: int = 300) -> str:
         s = self.text or ""
@@ -252,6 +253,55 @@ def _dig(d: Any, *keys, default=None):
     return d
 
 
+def _req_summary(path: str, body: dict, stream: bool) -> dict:
+    """把一次请求压成可读快照：够看清"发了什么"，但不搬运图片 base64 和整段 body。
+
+    报告里"请求"一栏直接吃这个结构；不记录任何凭据。
+    """
+    b = body if isinstance(body, dict) else {}
+    msgs = b.get("messages") or []
+    roles: list[str] = []
+    chars = 0
+    imgs = 0
+    for m in msgs if isinstance(msgs, list) else []:
+        if not isinstance(m, dict):
+            continue
+        roles.append(str(m.get("role") or "?"))
+        c = m.get("content")
+        if isinstance(c, str):
+            chars += len(c)
+        elif isinstance(c, list):
+            for part in c:
+                if isinstance(part, dict):
+                    if part.get("type") in ("image_url", "input_image"):
+                        imgs += 1
+                    chars += len(str(part.get("text") or ""))
+    tools = b.get("tools") or []
+    params = {}
+    for k in ("max_tokens", "max_completion_tokens", "temperature", "top_p", "n",
+              "stop", "tool_choice", "response_format", "thinking", "seed",
+              "parallel_tool_calls", "chat_template_kwargs", "prompt_cache_key"):
+        if k in b:
+            v = b[k]
+            if isinstance(v, (dict, list)):
+                v = json.dumps(v, ensure_ascii=False)[:120]
+            params[k] = v
+    return {
+        "method": "POST",
+        "path": path,
+        "stream": bool(stream),
+        "model": b.get("model"),
+        "messages": len(msgs) if isinstance(msgs, list) else 0,
+        "roles": roles[:8],
+        "chars": chars,
+        "images": imgs,
+        "tools": [str(_dig(t, "function", "name") or _dig(t, "name") or "?")
+                  for t in tools if isinstance(t, dict)][:6],
+        "params": params,
+        "keys": sorted(b.keys()),
+    }
+
+
 class Client:
     def __init__(self, base: str, key: str, timeout: int = 180) -> None:
         self.base = base.rstrip("/")
@@ -269,6 +319,7 @@ class Client:
              timeout: int | None = None, raw: bytes | None = None) -> Resp:
         url = f"{self.base}{path}"
         r = Resp()
+        r.req = _req_summary(path, body, stream)
         hdrs = dict(self.sess.headers)
         if stream:
             hdrs["Accept"] = "text/event-stream"
@@ -1668,6 +1719,7 @@ def observe(r: "Resp | None") -> dict:
             if isinstance(details.get(k), (int, float)):
                 tail[f"details.{k}"] = details[k]
     return {
+        "req": r.req or {},
         "status": r.status,
         "finish": r.finish,
         "usage": tail,
