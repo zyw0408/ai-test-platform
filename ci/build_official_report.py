@@ -29,6 +29,26 @@ VERDICT_LABEL = {
 
 BASE_LABEL = {"SAME": ("一致", "base-same"), "DIFF": ("不一致", "base-diff"), "NA": ("不比对", "base-na")}
 
+# 用契约断言（assert_verdict）而不是运行态 verdict 出结论：记基线时 verdict 全被改写成 REC，
+# 但 assert_verdict 仍在，基线页据此才能显示「官方是否达标」。
+ASSERT_LABEL = {
+    "PASS": ("达标", "pass"),
+    "FAIL": ("未达标", "fail"),
+    "BLOCK": ("未达标", "fail"),
+    "ERROR": ("未达标", "fail"),
+    "GATED": ("跳过", "skip"),
+    "REC": ("只记录", "skip"),
+    "SKIP": ("跳过", "skip"),
+}
+
+
+def eff_verdict(case: dict) -> str:
+    return case.get("assert_verdict") or case.get("verdict") or "SKIP"
+
+
+def case_label(case: dict) -> tuple[str, str]:
+    return ASSERT_LABEL.get(eff_verdict(case), ("未实测", "skip"))
+
 CSS = """*{margin:0;padding:0;box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:#f4f6f9;color:#1f2937;font-size:14px}
 .wrap{max-width:1400px;margin:0 auto;padding:16px}
@@ -236,6 +256,21 @@ def render_asserts(case: dict) -> str:
     return f"<pre class='assert'>{esc(chr(10).join(lines))}</pre>"
 
 
+def render_report_sec(case: dict) -> str:
+    """实测是否与《测试验收报告》的验收标准一致——基线页和渠道页都带这一栏。"""
+    rv = case.get("report_verdict")
+    ev = eff_verdict(case)
+    if rv in (None, "", "不适用") or ev not in ("PASS", "FAIL", "BLOCK", "ERROR"):
+        return ""
+    mine = "达标" if ev == "PASS" else "未达标"
+    same = rv == mine
+    cls = "same" if same else "diff"
+    tail = "一致。" if same else "不一致，需确认是渠道行为差异，还是报告验收标准的描述有偏差。"
+    return (f"<div class='sec'><h3>与报告验收标准对照</h3>"
+            f"<div class='base-note {cls}'>报告验收标准：<b>{esc(rv)}</b>；本次实测：<b>{esc(mine)}</b> —— {tail}</div>"
+            f"</div>")
+
+
 def render_baseline(case: dict, ref_name: str) -> str:
     bl = case.get("baseline")
     if not bl:
@@ -295,9 +330,10 @@ def main(argv=None) -> int:
     ref_name = bref.get("name") or ""
 
     total = len(cases)
-    n_pass = counts.get("PASS", 0)
-    n_fail = sum(counts.get(k, 0) for k in ("FAIL", "BLOCK", "ERROR"))
-    n_skip = sum(counts.get(k, 0) for k in ("GATED", "REC", "SKIP"))
+    effs = [eff_verdict(c) for c in cases]
+    n_pass = sum(1 for v in effs if v == "PASS")
+    n_fail = sum(1 for v in effs if v in ("FAIL", "BLOCK", "ERROR"))
+    n_skip = total - n_pass - n_fail
     judged = n_pass + n_fail
     rate = f"{round(n_pass * 100 / judged)}%" if judged else "-"
     n_diff = bref.get("diff")
@@ -311,7 +347,7 @@ def main(argv=None) -> int:
     for c in cases:
         gid = (c["id"] or "?")[0]
         g = groups.setdefault(gid, {"pass": 0, "fail": 0, "skip": 0, "ids": []})
-        v = c.get("verdict", "REC")
+        v = eff_verdict(c)
         g["ids"].append(c["id"])
         if v == "PASS":
             g["pass"] += 1
@@ -337,10 +373,10 @@ def main(argv=None) -> int:
             f"<div class='modstat'>{modstat}</div></div>"
         )
 
-    fails = [c for c in cases if c.get("verdict") in ("FAIL", "BLOCK", "ERROR")]
+    fails = [c for c in cases if eff_verdict(c) in ("FAIL", "BLOCK", "ERROR")]
     fail_items = "".join(
         f"<li><a href='#case-{esc(c['id'])}'>{esc(c['id'])} {esc(clean_title((catalog.get(c['id']) or {}).get('title', c.get('note', '')), c['id']))}</a>"
-        f" <span>· {esc(VERDICT_LABEL.get(c.get('verdict'), ('', ''))[0])}"
+        f" <span>· {esc(case_label(c)[0])}"
         f"{(' · 基线不一致') if (c.get('baseline') or {}).get('verdict') == 'DIFF' else ''}</span></li>"
         for c in fails
     ) or "<li><span>本次没有未通过用例</span></li>"
@@ -351,7 +387,7 @@ def main(argv=None) -> int:
         items = []
         for cid in g["ids"]:
             c = next(x for x in cases if x["id"] == cid)
-            label, cls = VERDICT_LABEL.get(c.get("verdict"), ("未实测", "skip"))
+            label, cls = case_label(c)
             ttl = clean_title((catalog.get(cid) or {}).get("title", c.get("note", "")), cid)
             items.append(
                 f"<a class='case-item' href='#case-{esc(cid)}'><span class='dot {cls}'></span>"
@@ -393,7 +429,7 @@ def main(argv=None) -> int:
     detail = []
     for c in cases:
         cid = c["id"]
-        label, vcls = VERDICT_LABEL.get(c.get("verdict"), ("未实测", "skip"))
+        label, vcls = case_label(c)
         ttl = clean_title((catalog.get(cid) or {}).get("title", c.get("note", "")), cid)
         gid = cid[0]
         bl = (c.get("baseline") or {}).get("verdict")
@@ -412,6 +448,7 @@ def main(argv=None) -> int:
             f"<span class='tag'>{esc(GROUP_LABEL.get(gid, gid))}</span>{bl_tag}"
             f"<span class='tag'>{esc(ms)} ms</span><span class='tag'>{esc(stream)}</span></div>"
             f"<div class='sec'><h3>断言判断</h3>{render_asserts(c)}</div>"
+            f"{render_report_sec(c)}"
             f"<div class='sec'><h3>请求数据 / 响应数据</h3>"
             f"<div class='http-card'><div class='http-h'>"
             f"<span class='m'>{(c.get('obs') or {}).get('req', {}).get('method', 'POST')}</span>"
