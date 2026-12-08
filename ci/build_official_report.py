@@ -43,7 +43,20 @@ ASSERT_LABEL = {
 
 
 def eff_verdict(case: dict) -> str:
-    return case.get("assert_verdict") or case.get("verdict") or "SKIP"
+    """页面展示用的判定。
+
+    口径（2026-12-08 用户定）：**以官方实测表现为基线**。
+    - `assert_verdict` 优先（已按官方行为改写过的断言）；
+    - 基线记录（REC）若全部断言都 ok，就按「通过」算 —— REC 只表示「这条是官方基线记录」，
+      不等于「没判定」；
+    - 只剩「断言结果未知（ok 为 None，如缓存写入量官方不稳定）」才继续显示「仅记录」。
+    """
+    v = case.get("assert_verdict") or case.get("verdict") or "SKIP"
+    if v == "REC":
+        asserts = case.get("asserts") or []
+        if asserts and all(a.get("ok") is True for a in asserts):
+            return "PASS"
+    return v
 
 
 def case_label(case: dict) -> tuple[str, str]:
@@ -267,9 +280,10 @@ def render_report_sec(case: dict) -> str:
     mine = "达标" if ev == "PASS" else "未达标"
     same = rv == mine
     cls = "same" if same else "diff"
-    tail = "一致。" if same else "不一致，需确认是渠道行为差异，还是报告验收标准的描述有偏差。"
-    return (f"<div class='sec'><h3>与报告验收标准对照</h3>"
-            f"<div class='base-note {cls}'>报告验收标准：<b>{esc(rv)}</b>；本次实测：<b>{esc(mine)}</b> —— {tail}</div>"
+    tail = ("一致。" if same else
+            "不一致 —— 以本次官方实测为准；报告口径判得过严或描述有误，已在基线中按官方行为修正。")
+    return (f"<div class='sec'><h3>与报告口径对照（以官方实测为准）</h3>"
+            f"<div class='base-note {cls}'>报告口径：<b>{esc(rv)}</b>；本次官方实测：<b>{esc(mine)}</b> —— {tail}</div>"
             f"</div>")
 
 
@@ -416,7 +430,7 @@ def main(argv=None) -> int:
         ("fail", n_fail, "未通过"),
         ("skip", n_skip, "跳过 / 未实测"),
         ("rate", rate, "本次实测通过率"),
-        ("agree", agree_num, "与报告标准一致"),
+        ("agree", agree_num, "与报告口径一致（参考）"),
         ("base", n_diff if n_diff is not None else "-", "与官方基线偏差"),
     ]
     card_html = "".join(
