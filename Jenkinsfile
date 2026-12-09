@@ -143,7 +143,7 @@ pipeline {
 ├─ 门禁        : 通过率 ≥ ${minPassRate()}%   单请求超时 ${timeoutSec()}s
 ├─ SK 来源     : ${keyMode()}    PAT 来源: ${patMode()}
 ├─ 解释器      : ${pyExe()}
-├─ 运行环境    : ${isUnix() ? sh(returnStdout: true, script: 'uname -srm; for t in docker python3 python pip3 apt-get; do printf "%s=%s " "$t" "$(command -v $t || echo none)"; done').trim() : "${env.OS ?: 'windows'}"}
+├─ 运行环境    : ${isUnix() ? sh(returnStdout: true, script: 'uname -srm; printf "uid=%s " "$(id -u)"; for t in docker python3 python pip3 apt-get sudo; do printf "%s=%s " "$t" "$(command -v $t || echo none)"; done').trim() : "${env.OS ?: 'windows'}"}
 └─ DRY_RUN     : ${isTrue(params.DRY_RUN)}
 """
                     echo '分支图预览：'
