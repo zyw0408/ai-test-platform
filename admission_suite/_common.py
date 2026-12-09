@@ -242,7 +242,10 @@ def build_parser(desc: str) -> argparse.ArgumentParser:
 
 
 def resolve_key(arg_key: str) -> str:
-    for env in ("ADMISSION_API_KEY", "KIMI_API_KEY", "MOONSHOT_API_KEY", "API_KEY"):
+    # 先看 --key / 显式参数，再看环境变量：ADMISSION_* 优先，其次 Jenkins 注入的通用名
+    # （Jenkinsfile 的 credentialEnv() 给子进程的是 NEWAPI_ADMIN_KEY / API_COMPAT_KEY / K3_KEY）
+    for env in ("ADMISSION_API_KEY", "KIMI_API_KEY", "MOONSHOT_API_KEY", "API_KEY",
+                "NEWAPI_ADMIN_KEY", "API_COMPAT_KEY", "K3_KEY"):
         if os.environ.get(env):
             return os.environ[env]
     return arg_key

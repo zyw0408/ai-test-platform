@@ -977,8 +977,13 @@ def main(argv=None) -> int:
     if not key:
         print("缺凭据：用 --key 或 ADMISSION_API_KEY 环境变量")
         return 2
+    # base 归一到「…/v1」：spec 里的路径是 /chat/completions、/responses 这种协议相对写法，
+    # 手工跑常直接给 …/v1，Jenkins 的 SITE 默认只给域名，两种都要能对上
+    base = args.url.rstrip("/")
+    if not base.endswith("/v1"):
+        base += "/v1"
 
-    ctx = C.Ctx(args.url, key, args.model, args.timeout)
+    ctx = C.Ctx(base, key, args.model, args.timeout)
     ctx.max_tokens_cap = max(0, args.max_tokens)
     ctx.think_budget = max(0, args.think_budget)
     raw_dir = Path(args.raw_dir) if args.raw_dir else None
