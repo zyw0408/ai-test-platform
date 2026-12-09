@@ -1,0 +1,47 @@
+# Jenkins 控制器镜像（ai-test-platform 专用）
+#
+# 为什么需要这个文件：
+#   2026-12-09 的构建 24–28 全部卡在同一处 —— 流水线唯一在线的执行器（Built-In Node）
+#   是个 Linux 容器：uid=1000、无 sudo、无 docker、无 python/python3/pip3，只有一个用不上的
+#   /usr/bin/apt-get。于是 `pyExe()` 探不到任何解释器，每个分组都在 `python3: not found`
+#   （rc 127）上红掉，门禁恒为 0/1 = 0.0%。
+#
+#   agent 侧的要求其实很低：admission_suite / ci 下的脚本只依赖标准库（json/urllib/
+#   threading），不需要 numpy 之类；真正缺的就是一个 Python 3.9+ 解释器和 git-lfs
+#   （checkout 大文件要用）。
+#
+# 用法（在 Jenkins 主机上，镜像 tag 按现场实际情况换）：
+#   docker build -t ai-test-platform-jenkins:py311 -f ci/docker/Dockerfile.jenkins .
+#   # 然后按原有方式重建容器：JENKINS_HOME 卷必须挂回原路径，否则凭据/任务全丢
+#   docker run -d --name jenkins -p 8080:8080 -p 50000:50000 \
+#     -v jenkins_home:/var/jenkins_home ai-test-platform-jenkins:py311
+#
+# 若现场不是用 jenkins/jenkins 官方镜像，请把这次的 apt 段照抄进你们的 Dockerfile；
+# 关键是保底三条：python3 ≥ 3.9、git-lfs、git ≥ 2.30。
+
+FROM jenkins/jenkins:lts-jdk17
+
+USER root
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        git-lfs \
+        ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# 让 git-lfs 在 checkout 时生效（仓库里有 LFS 指针文件）
+RUN git lfs install --system
+
+USER jenkins
+
+# 构建期就把「装没装上」钉死，别等流水线跑起来才发现解释器还是 not found
+RUN python3 --version \
+ && python3 -c "import json, urllib.request, threading; print('stdlib ok')" \
+ && git lfs version \
+ && (command -v python >/dev/null 2>&1 || ln -s "$(command -v python3)" /usr/local/bin/python || true)
+
+# 说明：流水线里的 pyExe() 会按 python3 → python → /usr/local/bin/python3 →
+# /usr/bin/python3 → /opt/conda/bin/python → /opt/venv/bin/python 的顺序探测，
+# 命中第一个就用；也可以直接用 PYTHON_PATH 参数显式指定绝对路径。
