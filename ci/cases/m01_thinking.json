@@ -1,0 +1,944 @@
+{
+  "_comment": "模块 01 · 思考开关。v3：三档合并、每条双模式；组合面补工具参数值断言、两跳/并行工具、结构化值断言、截断诚实性。；v6 按 166 二跑修正流事件上限/预算/判据",
+  "version": 6,
+  "prompts": {
+    "algo": "9.9 和 9.11 哪个大？先简短推理，再给结论。",
+    "json": "只输出 JSON：{\"city\":\"杭州\",\"temp_c\":21}，不要任何解释。",
+    "tool": "我有两个数 3.3 和 9.9。请查出其中较大的那个数所对应城市的天气。对应关系：3.3 → 北京，9.9 → 杭州。",
+    "prefix": "把下面的协议补完，接着写，不要重复前缀。",
+    "two_hop": "先比较 9.9 和 9.11 哪个大（用 compare_numbers 工具，它会告诉你较大数和对应城市），再用它返回的城市查天气。",
+    "parallel": "杭州和北京今天分别多少度？两个城市都要查，都查完再一起告诉我。"
+  },
+  "protocols": {
+    "chat": {
+      "path": "/chat/completions",
+      "base": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "{{prompt}}"
+          }
+        ]
+      }
+    },
+    "messages": {
+      "path": "/messages",
+      "base": {
+        "max_tokens": 1024,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{{prompt}}"
+          }
+        ]
+      }
+    },
+    "responses": {
+      "path": "/responses",
+      "base": {
+        "input": "{{prompt}}"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "M01-C01",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "title": "Chat 默认：不传任何思考参数",
+      "patch": {}
+    },
+    {
+      "id": "M01-C02",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_TIERS_MONOTONIC",
+      "title": "Chat 三档合并：reasoning_effort low/high/max 的思考长度须递增",
+      "patch": {},
+      "tiers": [
+        {
+          "label": "low",
+          "patch": {
+            "reasoning_effort": "low"
+          }
+        },
+        {
+          "label": "high",
+          "patch": {
+            "reasoning_effort": "high"
+          }
+        },
+        {
+          "label": "max",
+          "patch": {
+            "reasoning_effort": "max"
+          }
+        }
+      ],
+      "max_tokens": 2048
+    },
+    {
+      "id": "M01-C03",
+      "proto": "chat",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Chat effort=medium（非官方档位）",
+      "patch": {
+        "reasoning_effort": "medium"
+      }
+    },
+    {
+      "id": "M01-C04",
+      "proto": "chat",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Chat effort=none（非官方档位）",
+      "patch": {
+        "reasoning_effort": "none"
+      }
+    },
+    {
+      "id": "M01-C05",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_LENIENT",
+      "title": "Chat effort=turbo（非法枚举）",
+      "patch": {
+        "reasoning_effort": "turbo",
+        "max_tokens": 256
+      },
+      "expect_note": {
+        "166": "官方实测静默忽略/关思考，判据按实测回填"
+      }
+    },
+    {
+      "id": "M01-C06",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_400",
+      "title": "Chat effort=3（类型错误）",
+      "patch": {
+        "reasoning_effort": 3,
+        "max_tokens": 256
+      }
+    },
+    {
+      "id": "M01-C07",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_NOT_THINK",
+      "title": "Chat enable_thinking=false",
+      "patch": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "id": "M01-C08",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_NOT_THINK",
+      "title": "Chat chat_template_kwargs.enable_thinking=false",
+      "patch": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    {
+      "id": "M01-C09",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_NOT_THINK",
+      "title": "Chat chat_template_kwargs.thinking=false",
+      "patch": {
+        "chat_template_kwargs": {
+          "thinking": false
+        }
+      }
+    },
+    {
+      "id": "M01-C10",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "RECORD_THINK_SWITCH",
+      "title": "Chat thinking{type:disabled}",
+      "patch": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expect_note": {
+        "166": "官方实测静默忽略/关思考，判据按实测回填"
+      }
+    },
+    {
+      "id": "M01-C11",
+      "proto": "chat",
+      "model": "all",
+      "level": "P1",
+      "rule": "MUST_200_THINK",
+      "title": "Chat thinking{type:enabled}",
+      "patch": {
+        "thinking": {
+          "type": "enabled"
+        }
+      }
+    },
+    {
+      "id": "M01-C12",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_400",
+      "title": "Chat thinking{type:off}（非法枚举）",
+      "patch": {
+        "thinking": {
+          "type": "off"
+        },
+        "max_tokens": 256
+      }
+    },
+    {
+      "id": "M01-M01",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "title": "Messages 默认",
+      "patch": {}
+    },
+    {
+      "id": "M01-M02",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "title": "Messages thinking{enabled,budget_tokens=1024}",
+      "patch": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        }
+      }
+    },
+    {
+      "id": "M01-M03",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_LENIENT",
+      "title": "Messages budget_tokens=0",
+      "patch": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "M01-M04",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_LENIENT",
+      "title": "Messages budget_tokens=-1",
+      "patch": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": -1
+        }
+      }
+    },
+    {
+      "id": "M01-M05",
+      "proto": "messages",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Messages budget_tokens=8192",
+      "patch": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 8192
+        },
+        "max_tokens": 4096
+      }
+    },
+    {
+      "id": "M01-M06",
+      "proto": "messages",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Messages budget_tokens(4096) > max_tokens(1024)",
+      "patch": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 4096
+        },
+        "max_tokens": 1024
+      }
+    },
+    {
+      "id": "M01-M07",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "RECORD_THINK_SWITCH",
+      "title": "Messages thinking{type:disabled}",
+      "patch": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "expect_note": {
+        "166": "官方实测静默忽略/关思考，判据按实测回填"
+      }
+    },
+    {
+      "id": "M01-M08",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "RECORD_THINK_SWITCH",
+      "title": "Messages thinking{disabled} + temperature=0.6（原厂已知 400）",
+      "patch": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "temperature": 0.6
+      },
+      "expect_note": {
+        "166": "官方实测静默忽略/关思考，判据按实测回填"
+      }
+    },
+    {
+      "id": "M01-M09",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "RECORD_THINK_SWITCH",
+      "title": "Messages thinking{type:off}（非法枚举）",
+      "patch": {
+        "thinking": {
+          "type": "off"
+        }
+      },
+      "expect_note": {
+        "166": "官方实测静默忽略/关思考，判据按实测回填"
+      }
+    },
+    {
+      "id": "M01-M10",
+      "proto": "messages",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Messages thinking{type:enabled} 无 budget",
+      "patch": {
+        "thinking": {
+          "type": "enabled"
+        }
+      }
+    },
+    {
+      "id": "M01-M11",
+      "proto": "messages",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Messages output_config.effort=high（基线文档写的原生强度字段）",
+      "patch": {
+        "output_config": {
+          "effort": "high"
+        }
+      }
+    },
+    {
+      "id": "M01-R01",
+      "proto": "responses",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "title": "Responses 默认",
+      "patch": {},
+      "max_tokens": 4096
+    },
+    {
+      "id": "M01-R02",
+      "proto": "responses",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_TIERS_MONOTONIC",
+      "title": "Responses 三档合并：reasoning.effort low/high/max 的思考长度须递增",
+      "patch": {},
+      "tiers": [
+        {
+          "label": "low",
+          "patch": {
+            "reasoning": {
+              "effort": "low"
+            }
+          }
+        },
+        {
+          "label": "high",
+          "patch": {
+            "reasoning": {
+              "effort": "high"
+            }
+          }
+        },
+        {
+          "label": "max",
+          "patch": {
+            "reasoning": {
+              "effort": "max"
+            }
+          }
+        }
+      ],
+      "max_tokens": 3072
+    },
+    {
+      "id": "M01-R03",
+      "proto": "responses",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Responses reasoning.effort=none（非官方档位）",
+      "patch": {
+        "reasoning": {
+          "effort": "none"
+        }
+      }
+    },
+    {
+      "id": "M01-R04",
+      "proto": "responses",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_400",
+      "title": "Responses reasoning.effort=turbo（非法枚举）",
+      "patch": {
+        "reasoning": {
+          "effort": "turbo"
+        }
+      }
+    },
+    {
+      "id": "M01-R05",
+      "proto": "responses",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Responses reasoning.summary=none",
+      "patch": {
+        "reasoning": {
+          "effort": "medium",
+          "summary": "none"
+        }
+      }
+    },
+    {
+      "id": "M01-R06",
+      "proto": "responses",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Responses 顶层 reasoning_effort=max（非原生字段）",
+      "patch": {
+        "reasoning_effort": "max"
+      }
+    },
+    {
+      "id": "M01-R07",
+      "proto": "responses",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Responses thinking{type:disabled}（非原生字段）",
+      "patch": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    {
+      "id": "M01-X01",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_400",
+      "prompt": "tool",
+      "title": "Chat 指定函数对象 + effort=low（原厂预期 400）",
+      "patch": {
+        "reasoning_effort": "low",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "get_weather"
+          }
+        }
+      }
+    },
+    {
+      "id": "M01-X02",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_ARG_VALUE",
+      "prompt": "tool",
+      "title": "Chat tools + effort=high + tool_choice=auto",
+      "patch": {
+        "reasoning_effort": "high",
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "查天气",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tool_assert": {
+        "tool": "get_weather",
+        "path": "city",
+        "equals": "杭州"
+      }
+    },
+    {
+      "id": "M01-X03",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "prompt": "tool",
+      "title": "Chat 第二轮：回传 reasoning_content + tool 结果",
+      "patch": {},
+      "multi_turn": true
+    },
+    {
+      "id": "M01-X04",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "prompt": "prefix",
+      "title": "Chat partial=true 前缀续写",
+      "patch": {
+        "max_tokens": 512,
+        "partial": true,
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "示例输出如下——\n{\"name\":\"a\""
+          }
+        ]
+      },
+      "max_tokens": 4096
+    },
+    {
+      "id": "M01-X05",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_LENIENT",
+      "prompt": "prefix",
+      "title": "Chat partial=true + json_object（不可混用）",
+      "patch": {
+        "max_tokens": 512,
+        "partial": true,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "{\"name\":\"a\""
+          }
+        ]
+      },
+      "expect_note": {
+        "166": "官方实测静默忽略/关思考，判据按实测回填"
+      },
+      "max_tokens": 4096
+    },
+    {
+      "id": "M01-X06",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_JSON",
+      "prompt": "json",
+      "title": "Chat response_format=json_schema + 默认思考",
+      "patch": {
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "w",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "temp_c": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "city",
+                "temp_c"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "M01-X07",
+      "proto": "chat",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "prompt": "json",
+      "title": "Chat json_object + thinking{disabled}",
+      "patch": {
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_object"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    {
+      "id": "M01-X08",
+      "proto": "messages",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_ARG_VALUE",
+      "prompt": "tool",
+      "title": "Messages tools + thinking{enabled,1024}",
+      "patch": {
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 1024
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "查天气",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ]
+      },
+      "tool_assert": {
+        "tool": "get_weather",
+        "path": "city",
+        "equals": "杭州"
+      }
+    },
+    {
+      "id": "M01-X09",
+      "proto": "responses",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_ARG_VALUE",
+      "prompt": "tool",
+      "title": "Responses reasoning.effort=high + 自定义工具",
+      "patch": {
+        "reasoning": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "查天气",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ]
+      },
+      "tool_assert": {
+        "tool": "get_weather",
+        "path": "city",
+        "equals": "杭州"
+      }
+    },
+    {
+      "id": "M01-X10",
+      "proto": "responses",
+      "model": "all",
+      "level": "P1",
+      "rule": "MUST_200_JSON",
+      "prompt": "json",
+      "title": "Responses text.format=json_schema + effort=max",
+      "patch": {
+        "reasoning": {
+          "effort": "max"
+        },
+        "text": {
+          "format": {
+            "type": "json_schema",
+            "name": "w",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "temp_c": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "city",
+                "temp_c"
+              ]
+            }
+          }
+        }
+      },
+      "max_tokens": 4096
+    },
+    {
+      "id": "M01-X11",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_ARG_VALUE",
+      "prompt": "tool",
+      "title": "Chat 工具参数需先比较大小才能定（9.9 vs 9.11 → 较大数对应城市）",
+      "patch": {
+        "max_tokens": 512,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "查天气",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tool_assert": {
+        "tool": "get_weather",
+        "path": "city",
+        "equals": "杭州"
+      },
+      "max_tokens": 1024
+    },
+    {
+      "id": "M01-X12",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_ARG_VALUE",
+      "prompt": "two_hop",
+      "two_hop": true,
+      "title": "Chat 两跳工具：第一跳结果决定第二跳参数",
+      "patch": {
+        "max_tokens": 512,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "compare_numbers",
+              "description": "比较两数取较大者对应城市",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "a": {
+                    "type": "string"
+                  },
+                  "b": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "查天气",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tool_assert": {
+        "tool": "get_weather",
+        "path": "city",
+        "equals": "杭州"
+      },
+      "max_tokens": 1024
+    },
+    {
+      "id": "M01-X13",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_THINK",
+      "prompt": "tool",
+      "parallel_tools": true,
+      "title": "Chat 并行双工具 + 两个结果一起回传 + 追问谁大",
+      "patch": {
+        "max_tokens": 512,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "查天气",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "expect_text_contains": [
+        "杭州",
+        "9"
+      ]
+    },
+    {
+      "id": "M01-X14",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_200_JSON",
+      "prompt": "json",
+      "title": "Chat json_schema 字段需推理才能填（larger / diff，只验 schema）",
+      "patch": {
+        "max_tokens": 512,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "cmp",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "larger": {
+                  "type": "string"
+                },
+                "diff": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "larger",
+                "diff"
+              ]
+            }
+          }
+        }
+      },
+      "max_tokens": 2048
+    },
+    {
+      "id": "M01-X15",
+      "proto": "chat",
+      "model": "all",
+      "level": "P0",
+      "rule": "MUST_TRUNCATE_HONEST",
+      "prompt": "algo",
+      "title": "Chat max_tokens 卡在思考结束前（256）：思考吃满时须诚实报 length",
+      "patch": {
+        "max_tokens": 256
+      }
+    }
+  ]
+}

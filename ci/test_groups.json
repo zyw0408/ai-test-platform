@@ -1,13 +1,17 @@
 {
   "version": 1,
-  "updated": "2026-12-05",
+  "updated": "2026-12-09",
   "note": "流水线分支图的数据源：一个 group = 图上一条分支；cases = 该分支下的叶子节点（每个用例一个节点）。新增测试项只改这个文件 + Jenkinsfile 里对应的一条 booleanParam。",
   "groups": [
     {
       "id": "G01",
       "name": "对照组 · 3 节点",
       "type": "compat",
-      "cases": ["control.json", "control.stream", "control.badreq"]
+      "cases": [
+        "control.json",
+        "control.stream",
+        "control.badreq"
+      ]
     },
     {
       "id": "G02",
@@ -38,7 +42,11 @@
       "id": "G04",
       "name": "参数与流式 · 3 节点",
       "type": "compat",
-      "cases": ["conf.seed", "conf.usage_on", "conf.usage_empty_opts"]
+      "cases": [
+        "conf.seed",
+        "conf.usage_on",
+        "conf.usage_empty_opts"
+      ]
     },
     {
       "id": "G05",
@@ -57,19 +65,29 @@
       "id": "G06",
       "name": "工具结果 · 4 节点",
       "type": "compat",
-      "cases": ["tc.single", "tc.parallel4", "tc.echo_args", "tc.id_history"]
+      "cases": [
+        "tc.single",
+        "tc.parallel4",
+        "tc.echo_args",
+        "tc.id_history"
+      ]
     },
     {
       "id": "G07",
       "name": "结构化输出 · 2 节点",
       "type": "compat",
-      "cases": ["conf.rf_json_object", "conf.rf_json_schema"]
+      "cases": [
+        "conf.rf_json_object",
+        "conf.rf_json_schema"
+      ]
     },
     {
       "id": "G08",
       "name": "消息结构 · 1 节点",
       "type": "compat",
-      "cases": ["conf.two_system"]
+      "cases": [
+        "conf.two_system"
+      ]
     },
     {
       "id": "G09",
@@ -94,6 +112,65 @@
       "name": "缓存写入 · 整组",
       "type": "cache",
       "cases": []
+    },
+    {
+      "id": "G13",
+      "name": "去重回归矩阵 · 整组",
+      "type": "items",
+      "cases": [],
+      "note": "ci/run_item_matrix.py；数据源 ci/item_matrix.json（481 项去重后 416 项）；范围由 ITEM_DIM / ITEM_KIND / ITEM_LIMIT 控制"
+    },
+    {
+      "id": "G14",
+      "name": "思考开关 · 整组",
+      "type": "m01",
+      "cases": [
+        "M01-C01",
+        "M01-C02",
+        "M01-C03",
+        "M01-C04",
+        "M01-C05",
+        "M01-C06",
+        "M01-C07",
+        "M01-C08",
+        "M01-C09",
+        "M01-C10",
+        "M01-C11",
+        "M01-C12",
+        "M01-M01",
+        "M01-M02",
+        "M01-M03",
+        "M01-M04",
+        "M01-M05",
+        "M01-M06",
+        "M01-M07",
+        "M01-M08",
+        "M01-M09",
+        "M01-M10",
+        "M01-M11",
+        "M01-R01",
+        "M01-R02",
+        "M01-R03",
+        "M01-R04",
+        "M01-R05",
+        "M01-R06",
+        "M01-R07",
+        "M01-X01",
+        "M01-X02",
+        "M01-X03",
+        "M01-X04",
+        "M01-X05",
+        "M01-X06",
+        "M01-X07",
+        "M01-X08",
+        "M01-X09",
+        "M01-X10",
+        "M01-X11",
+        "M01-X12",
+        "M01-X13",
+        "M01-X14",
+        "M01-X15"
+      ]
     }
   ]
 }

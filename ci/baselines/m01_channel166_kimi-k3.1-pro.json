@@ -1,0 +1,935 @@
+{
+  "script": "m01_thinking_switch",
+  "model": "kimi-k3.1-pro",
+  "base": "https://pinducloud.com.cn/v1",
+  "created": "2026-12-09 16:18:00",
+  "source": "渠道 166（PINDU_CN_TOKEN 钉 -166，kimi-k3.1-pro，并发 2，45 用例×2 模式）",
+  "modes": [
+    "ns",
+    "s"
+  ],
+  "cases": {
+    "M01-C01": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C02": {
+      "ns": {
+        "low": {
+          "think": true,
+          "rtok": 80,
+          "status_class": "2xx"
+        },
+        "high": {
+          "think": true,
+          "rtok": 132,
+          "status_class": "2xx"
+        },
+        "max": {
+          "think": true,
+          "rtok": 157,
+          "status_class": "2xx"
+        }
+      },
+      "s": {
+        "low": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "high": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "max": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        }
+      }
+    },
+    "M01-C03": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C04": {
+      "ns": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C05": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 256
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 0,
+        "finish": "length",
+        "json_ok": null,
+        "budget": 256
+      }
+    },
+    "M01-C06": {
+      "ns": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 256
+      },
+      "s": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 256
+      }
+    },
+    "M01-C07": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C08": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C09": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C10": {
+      "ns": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C11": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-C12": {
+      "ns": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 256
+      },
+      "s": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 256
+      }
+    },
+    "M01-M01": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M02": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M03": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M04": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M05": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M06": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 1024
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 1024
+      }
+    },
+    "M01-M07": {
+      "ns": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M08": {
+      "ns": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M09": {
+      "ns": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M10": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-M11": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "end_turn",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-R01": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "completed",
+        "json_ok": null,
+        "budget": 4096
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 4096
+      }
+    },
+    "M01-R02": {
+      "ns": {
+        "low": {
+          "think": true,
+          "rtok": 139,
+          "status_class": "2xx"
+        },
+        "high": {
+          "think": true,
+          "rtok": 182,
+          "status_class": "2xx"
+        },
+        "max": {
+          "think": true,
+          "rtok": 238,
+          "status_class": "2xx"
+        }
+      },
+      "s": {
+        "low": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "high": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "max": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        }
+      }
+    },
+    "M01-R03": {
+      "ns": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-R04": {
+      "ns": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-R05": {
+      "ns": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-R06": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "completed",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-R07": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "completed",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-X01": {
+      "ns": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 512
+      },
+      "s": {
+        "status_class": "4xx",
+        "think": false,
+        "text": false,
+        "tools": 0,
+        "finish": "",
+        "json_ok": null,
+        "budget": 512
+      }
+    },
+    "M01-X02": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 1,
+        "finish": "tool_calls",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 1,
+        "finish": "tool_calls",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-X03": {
+      "ns": {
+        "r1": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        },
+        "r2": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        }
+      },
+      "s": {
+        "r1": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        },
+        "r2": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        }
+      }
+    },
+    "M01-X04": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 4096
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 4096
+      }
+    },
+    "M01-X05": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 4096
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 4096
+      }
+    },
+    "M01-X06": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": true,
+        "budget": 512
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": true,
+        "budget": 512
+      }
+    },
+    "M01-X07": {
+      "ns": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 512
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": false,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 512
+      }
+    },
+    "M01-X08": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 1,
+        "finish": "tool_use",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 1,
+        "finish": "tool_use",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-X09": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 1,
+        "finish": "completed",
+        "json_ok": null,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 1,
+        "finish": "",
+        "json_ok": null,
+        "budget": 2048
+      }
+    },
+    "M01-X10": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "completed",
+        "json_ok": true,
+        "budget": 4096
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "",
+        "json_ok": true,
+        "budget": 4096
+      }
+    },
+    "M01-X11": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 1,
+        "finish": "tool_calls",
+        "json_ok": null,
+        "budget": 1024
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 1,
+        "finish": "tool_calls",
+        "json_ok": null,
+        "budget": 1024
+      }
+    },
+    "M01-X12": {
+      "ns": {
+        "verdict": "PASS",
+        "steps": 0,
+        "all_200": null
+      },
+      "s": {
+        "verdict": "PASS",
+        "steps": 0,
+        "all_200": null
+      }
+    },
+    "M01-X13": {
+      "ns": {
+        "verdict": "PASS",
+        "steps": 0,
+        "all_200": null
+      },
+      "s": {
+        "verdict": "PASS",
+        "steps": 0,
+        "all_200": null
+      }
+    },
+    "M01-X14": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": true,
+        "budget": 2048
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": true,
+        "budget": 2048
+      }
+    },
+    "M01-X15": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 0,
+        "finish": "length",
+        "json_ok": null,
+        "budget": 256
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": true,
+        "tools": 0,
+        "finish": "stop",
+        "json_ok": null,
+        "budget": 256
+      }
+    }
+  }
+}

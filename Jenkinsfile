@@ -82,6 +82,24 @@ pipeline {
                 description: 'smoke=L0预检+L1探活 | compat=兼容回归 | full=含L3日志闭环（G10/G11 用）')
         choice(name: 'CACHE_ONLY', choices: ['mode', 'all', 'field', 'upgrade'],
                 description: 'G12 缓存写入的范围：mode=档位区分 | field=字段 | upgrade=升级 | all=全跑（耗时最长）')
+        booleanParam(name: 'G13', defaultValue: false,
+                description: '去重回归矩阵 · 整组（ci/run_item_matrix.py：按官方能力维度跑去重后的干净集合，出与 119 项验收同款 HTML）')
+        booleanParam(name: 'G14', defaultValue: false,
+                description: '思考开关 · 整组（admission_suite/m01_thinking_switch.py：45 条 × 非流式/流式，对 166 金基线做断言，报告按测试项→用例号排序）')
+        string(name: 'M01_ONLY', defaultValue: '',
+                description: 'G14 只跑指定用例号，逗号分隔（如 M01-C01,M01-R02）；留空=全部 45 条')
+        string(name: 'M01_CHANNEL', defaultValue: '166',
+                description: 'G14 钉哪个渠道（官 Key 后接 <KEY>-<渠道号>）；留空=用裸 Key 不钉渠道')
+        string(name: 'M01_TIMEOUT', defaultValue: '3600',
+                description: 'G14 整组超时秒数（45 条 × 2 模式 ≈ 90 请求，并发 2 约 6~8 分钟，留足余量）')
+        string(name: 'ITEM_DIM', defaultValue: 'A9',
+                description: 'G13 跑哪些官方子能力，逗号分隔：A1 思考 A2 推理强度 A4 流式 A9 缓存 B1 Chat C2 tool_choice …；留空=全部 416 项')
+        choice(name: 'ITEM_KIND', choices: ['all', 'case', 'script'],
+                description: 'G13 执行粒度：case=只跑能按用例号单跑的 220 项 | script=整脚本 164 项 | all=两档都跑')
+        string(name: 'ITEM_LIMIT', defaultValue: '0',
+                description: 'G13 最多跑多少个执行单元（0=不限；先小批量验证链路时填 5）')
+        string(name: 'ITEM_TIMEOUT', defaultValue: '7200',
+                description: 'G13 整组超时秒数（默认 7200；416 项全跑 ≈ 304 个单元，别用单节点那套 180s×n 口径）')
 
         // ---- ⑤ 凭据占位 --------------------------------------------------------
         choice(name: 'KEY_MODE', choices: ['credential', 'file', 'none'],
@@ -245,6 +263,18 @@ ${lines.join('\n')}
                             reportDir: 'results/G11', reportFiles: 'matrix_report.html', reportName: '矩阵分级报告'
                         ])
                     }
+                    if (fileExists('results/G13/item_matrix.html')) {
+                        publishHTML(target: [
+                            allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,
+                            reportDir: 'results/G13', reportFiles: 'item_matrix.html', reportName: '去重回归矩阵'
+                        ])
+                    }
+                    if (fileExists('results/G14/m01_thinking.html')) {
+                        publishHTML(target: [
+                            allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,
+                            reportDir: 'results/G14', reportFiles: 'm01_thinking.html', reportName: '模块01 思考开关'
+                        ])
+                    }
                 }
             }
         }
@@ -289,7 +319,9 @@ def groups() {
         [id: 'G09', name: '离线自检 · 整组', type: 'self-test', cases: []],
         [id: 'G10', name: '渠道定测 · 整组', type: 'pin', cases: []],
         [id: 'G11', name: '全矩阵 · 整组', type: 'matrix', cases: []],
-        [id: 'G12', name: '缓存写入 · 整组', type: 'cache', cases: []]
+        [id: 'G12', name: '缓存写入 · 整组', type: 'cache', cases: []],
+        [id: 'G13', name: '去重回归矩阵 · 整组', type: 'items', cases: []],
+        [id: 'G14', name: '思考开关 · 整组', type: 'm01', cases: []]
     ]
 }
 
@@ -429,6 +461,43 @@ def runGroupNode(Map g) {
         cmd += " --gateway \"${resolveBaseUrl()}\""
         if (val(params.MODELS)) { cmd += " --model \"${val(params.MODELS)}\"" }
         if (isTrue(params.DRY_RUN)) { cmd += ' --self-test' } else { cmd += ' --workers 8' }
+    } else if (g.type == 'items') {
+        // 去重回归矩阵：跑 ci/item_matrix.json 里的干净集合，回执 + HTML 都落在 results/G13
+        cmd = "\"${pyExe()}\" ci/run_item_matrix.py"
+        cmd += " --url \"${resolveBaseUrl()}\""
+        cmd += " --model \"${modelName() ?: 'kimi-k3.1-pro'}\""
+        if (val(params.CHANNELS)) { cmd += " --channel \"${val(params.CHANNELS).split(',')[0].trim()}\"" }
+        if (val(params.ITEM_DIM)) { cmd += " --dim \"${val(params.ITEM_DIM)}\"" }
+        if (val(params.ITEM_KIND) && val(params.ITEM_KIND) != 'all') { cmd += " --kind ${val(params.ITEM_KIND)}" }
+        if (val(params.ITEM_LIMIT) && val(params.ITEM_LIMIT) != '0') { cmd += " --limit ${val(params.ITEM_LIMIT)}" }
+        cmd += " --timeout ${timeoutSec()}"
+        cmd += " --out-dir \"${outDir}\""
+        cmd += " --out \"${outDir}/item_matrix.json\""
+        if (isTrue(params.DRY_RUN)) { cmd += ' --dry-run' }
+    } else if (g.type == 'm01') {
+        // 思考开关：45 条 × 非流式/流式，对 166 金基线做签名断言；报告按「测试项 → 用例号」排序
+        cmd = "\"${pyExe()}\" admission_suite/m01_thinking_switch.py"
+        cmd += " --url \"${resolveBaseUrl()}\""
+        cmd += " --model \"${modelName() ?: 'kimi-k3.1-pro'}\""
+        cmd += " --concurrency 2"
+        cmd += " --timeout ${timeoutSec()}"
+        cmd += " --max-tokens 2048 --think-budget 1024"
+        cmd += " --baseline ci/baselines/m01_channel166_kimi-k3.1-pro.json"
+        cmd += " --out \"${outDir}/m01_thinking_result.json\""
+        if (val(params.M01_ONLY)) { cmd += " --only \"${val(params.M01_ONLY)}\"" }
+        if (val(params.M01_CHANNEL)) { cmd += " --channel ${val(params.M01_CHANNEL)}" }
+        if (isTrue(params.DRY_RUN)) { cmd += ' --dry-run' }
+        def rcM01 = runCapture(cmd, "results/${g.id}/m01_thinking.log")
+        // 报告：即使有用例 FAIL 也要出（失败恰恰是最需要看的），所以单独一步、不串在 && 里
+        if (fileExists("${outDir}/m01_thinking_result.json")) {
+            def rcmd = "\"${pyExe()}\" ci/render_m01_report.py"
+            rcmd += " --result \"${outDir}/m01_thinking_result.json\""
+            rcmd += " --baseline ci/baselines/m01_channel166_kimi-k3.1-pro.json"
+            rcmd += " --out \"${outDir}/m01_thinking.html\""
+            runCapture(rcmd, "results/${g.id}/report.log")
+        }
+        recordStatusRaw(g.id, g.type, rcM01 == 0 ? 'PASS' : 'FAIL', rcM01)
+        return
     } else {
         echo "⏭️ 未知节点类型 ${g.type}，跳过 ${g.id}"
         recordStatusRaw(g.id, g.type, 'SKIP', 0)
@@ -440,6 +509,8 @@ def runGroupNode(Map g) {
 }
 
 def groupTimeoutSec(Map g) {
+    if (g.type == 'items') { return (val(params.ITEM_TIMEOUT) ?: '7200') as int }
+    if (g.type == 'm01') { return (val(params.M01_TIMEOUT) ?: '3600') as int }
     int n = (g.type == 'compat') ? Math.max(1, g.cases.size()) : 1
     return timeoutSec() * n + 120
 }
