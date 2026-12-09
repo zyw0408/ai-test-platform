@@ -644,7 +644,12 @@ def modelName() {
 def pyExe() {
     def p = val(params.PYTHON_PATH)
     if (p) { return p }
-    return isUnix() ? 'python3' : 'python'
+    if (isUnix()) {
+        // agent 镜像不一定两套都有：有的只装 python，有的只装 python3 —— 现场探一次，别猜
+        def hasPy = sh(returnStatus: true, script: 'command -v python >/dev/null 2>&1')
+        return hasPy == 0 ? 'python' : 'python3'
+    }
+    return 'python'
 }
 
 def resolveBaseUrl() {
