@@ -645,9 +645,13 @@ def pyExe() {
     def p = val(params.PYTHON_PATH)
     if (p) { return p }
     if (isUnix()) {
-        // agent 镜像不一定两套都有：有的只装 python，有的只装 python3 —— 现场探一次，别猜
-        def hasPy = sh(returnStatus: true, script: 'command -v python >/dev/null 2>&1')
-        return hasPy == 0 ? 'python' : 'python3'
+        // agent 镜像差异很大（有的只装 python3、有的只装 python、有的在 /usr/local/bin），
+        // 现场探一轮，把命中的第一个当解释器；全都没有就退回 python3 并在 0-Plan 里亮出来
+        def found = sh(returnStdout: true, script: '''
+for c in python3 python /usr/local/bin/python3 /usr/bin/python3 /opt/conda/bin/python /opt/venv/bin/python; do
+  if command -v "$c" >/dev/null 2>&1; then echo "$c"; break; fi
+done''').trim()
+        return found ?: 'python3'
     }
     return 'python'
 }
