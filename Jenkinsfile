@@ -493,7 +493,7 @@ def runGroupNode(Map g) {
     } else if (g.type == 'm01') {
         // 思考开关：45 条 × 非流式/流式，对 166 金基线做签名断言；报告按「测试项 → 用例号」排序
         cmd = "\"${pyExe()}\" admission_suite/m01_thinking_switch.py"
-        cmd += " --url \"${resolveBaseUrl()}\""
+        cmd += " --url \"${apiBaseUrl()}\""
         cmd += " --model \"${modelName() ?: 'kimi-k3.1-pro'}\""
         cmd += " --concurrency 2"
         cmd += " --timeout ${timeoutSec()}"
@@ -517,7 +517,7 @@ def runGroupNode(Map g) {
     } else if (g.type == 'm02') {
         // 上下文缓存：50 条 × 82 请求，对官方口径（mode=implicit / ttl=5m|1h / breakpoint 未实现）做断言
         cmd = "\"${pyExe()}\" admission_suite/m02_cache.py"
-        cmd += " --url \"${resolveBaseUrl()}\""
+        cmd += " --url \"${apiBaseUrl()}\""
         cmd += " --model \"${modelName() ?: 'kimi-k3.1-pro'}\""
         cmd += " --concurrency 2"
         cmd += " --timeout ${timeoutSec()}"
@@ -703,6 +703,12 @@ def resolveBaseUrl() {
         case 'video':  return 'http://video.pinducloud.com.cn'
         default:       return 'https://pinducloud.com.cn'
     }
+}
+
+def apiBaseUrl() {
+    // _common.py 的 url() 是 base + '/' + path，path 不带 v1，所以 base 必须以 /v1 结尾
+    def b = resolveBaseUrl().replaceAll('/+$', '')
+    return b.endsWith('/v1') ? b : b + '/v1'
 }
 
 def envFilePath() {
