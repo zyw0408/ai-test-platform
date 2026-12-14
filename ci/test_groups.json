@@ -1,176 +1,234 @@
 {
-  "version": 1,
-  "updated": "2026-12-09",
-  "note": "流水线分支图的数据源：一个 group = 图上一条分支；cases = 该分支下的叶子节点（每个用例一个节点）。新增测试项只改这个文件 + Jenkinsfile 里对应的一条 booleanParam。",
-  "groups": [
-    {
-      "id": "G01",
-      "name": "对照组 · 3 节点",
-      "type": "compat",
-      "cases": [
-        "control.json",
-        "control.stream",
-        "control.badreq"
-      ]
-    },
-    {
-      "id": "G02",
-      "name": "Token 基础 · 7 节点",
-      "type": "compat",
-      "cases": [
-        "tokens.identical",
-        "tokens.ids_present",
-        "tokens.ids_stripped",
-        "tokens.maxtok1",
-        "tokens.maxcompletion_alias",
-        "tokens.truncate_toolcall",
-        "tokens.stop"
-      ]
-    },
-    {
-      "id": "G03",
-      "name": "Token 反馈 · 4 节点",
-      "type": "compat",
-      "cases": [
-        "tokens.feedback.short_plain",
-        "tokens.feedback.long_plain",
-        "tokens.feedback.short_tool",
-        "tokens.feedback.long_tool"
-      ]
-    },
-    {
-      "id": "G04",
-      "name": "参数与流式 · 3 节点",
-      "type": "compat",
-      "cases": [
-        "conf.seed",
-        "conf.usage_on",
-        "conf.usage_empty_opts"
-      ]
-    },
-    {
-      "id": "G05",
-      "name": "工具调用 · 6 节点",
-      "type": "compat",
-      "cases": [
-        "conf.tool_absent",
-        "conf.tool_auto",
-        "conf.tool_required",
-        "conf.tool_nonexistent",
-        "conf.tool_empty_list",
-        "conf.tool_parallel_off"
-      ]
-    },
-    {
-      "id": "G06",
-      "name": "工具结果 · 4 节点",
-      "type": "compat",
-      "cases": [
-        "tc.single",
-        "tc.parallel4",
-        "tc.echo_args",
-        "tc.id_history"
-      ]
-    },
-    {
-      "id": "G07",
-      "name": "结构化输出 · 2 节点",
-      "type": "compat",
-      "cases": [
-        "conf.rf_json_object",
-        "conf.rf_json_schema"
-      ]
-    },
-    {
-      "id": "G08",
-      "name": "消息结构 · 1 节点",
-      "type": "compat",
-      "cases": [
-        "conf.two_system"
-      ]
-    },
-    {
-      "id": "G09",
-      "name": "离线自检 · 整组",
-      "type": "self-test",
-      "cases": []
-    },
-    {
-      "id": "G10",
-      "name": "渠道定测 · 整组",
-      "type": "pin",
-      "cases": []
-    },
-    {
-      "id": "G11",
-      "name": "全矩阵 · 整组",
-      "type": "matrix",
-      "cases": []
-    },
-    {
-      "id": "G12",
-      "name": "缓存写入 · 整组",
-      "type": "cache",
-      "cases": []
-    },
-    {
-      "id": "G13",
-      "name": "去重回归矩阵 · 整组",
-      "type": "items",
-      "cases": [],
-      "note": "ci/run_item_matrix.py；数据源 ci/item_matrix.json（481 项去重后 416 项）；范围由 ITEM_DIM / ITEM_KIND / ITEM_LIMIT 控制"
-    },
-    {
-      "id": "G14",
-      "name": "思考开关 · 整组",
-      "type": "m01",
-      "cases": [
-        "M01-C01",
-        "M01-C02",
-        "M01-C03",
-        "M01-C04",
-        "M01-C05",
-        "M01-C06",
-        "M01-C07",
-        "M01-C08",
-        "M01-C09",
-        "M01-C10",
-        "M01-C11",
-        "M01-C12",
-        "M01-M01",
-        "M01-M02",
-        "M01-M03",
-        "M01-M04",
-        "M01-M05",
-        "M01-M06",
-        "M01-M07",
-        "M01-M08",
-        "M01-M09",
-        "M01-M10",
-        "M01-M11",
-        "M01-R01",
-        "M01-R02",
-        "M01-R03",
-        "M01-R04",
-        "M01-R05",
-        "M01-R06",
-        "M01-R07",
-        "M01-X01",
-        "M01-X02",
-        "M01-X03",
-        "M01-X04",
-        "M01-X05",
-        "M01-X06",
-        "M01-X07",
-        "M01-X08",
-        "M01-X09",
-        "M01-X10",
-        "M01-X11",
-        "M01-X12",
-        "M01-X13",
-        "M01-X14",
-        "M01-X15"
-      ]
-    }
-  ]
+ "version": 1,
+ "updated": "2026-12-14",
+ "note": "流水线分支图的数据源：一个 group = 图上一条分支；cases = 该分支下的叶子节点（每个用例一个节点）。新增测试项只改这个文件 + Jenkinsfile 里对应的一条 booleanParam。",
+ "groups": [
+  {
+   "id": "G01",
+   "name": "对照组 · 3 节点",
+   "type": "compat",
+   "cases": [
+    "control.json",
+    "control.stream",
+    "control.badreq"
+   ]
+  },
+  {
+   "id": "G02",
+   "name": "Token 基础 · 7 节点",
+   "type": "compat",
+   "cases": [
+    "tokens.identical",
+    "tokens.ids_present",
+    "tokens.ids_stripped",
+    "tokens.maxtok1",
+    "tokens.maxcompletion_alias",
+    "tokens.truncate_toolcall",
+    "tokens.stop"
+   ]
+  },
+  {
+   "id": "G03",
+   "name": "Token 反馈 · 4 节点",
+   "type": "compat",
+   "cases": [
+    "tokens.feedback.short_plain",
+    "tokens.feedback.long_plain",
+    "tokens.feedback.short_tool",
+    "tokens.feedback.long_tool"
+   ]
+  },
+  {
+   "id": "G04",
+   "name": "参数与流式 · 3 节点",
+   "type": "compat",
+   "cases": [
+    "conf.seed",
+    "conf.usage_on",
+    "conf.usage_empty_opts"
+   ]
+  },
+  {
+   "id": "G05",
+   "name": "工具调用 · 6 节点",
+   "type": "compat",
+   "cases": [
+    "conf.tool_absent",
+    "conf.tool_auto",
+    "conf.tool_required",
+    "conf.tool_nonexistent",
+    "conf.tool_empty_list",
+    "conf.tool_parallel_off"
+   ]
+  },
+  {
+   "id": "G06",
+   "name": "工具结果 · 4 节点",
+   "type": "compat",
+   "cases": [
+    "tc.single",
+    "tc.parallel4",
+    "tc.echo_args",
+    "tc.id_history"
+   ]
+  },
+  {
+   "id": "G07",
+   "name": "结构化输出 · 2 节点",
+   "type": "compat",
+   "cases": [
+    "conf.rf_json_object",
+    "conf.rf_json_schema"
+   ]
+  },
+  {
+   "id": "G08",
+   "name": "消息结构 · 1 节点",
+   "type": "compat",
+   "cases": [
+    "conf.two_system"
+   ]
+  },
+  {
+   "id": "G09",
+   "name": "离线自检 · 整组",
+   "type": "self-test",
+   "cases": []
+  },
+  {
+   "id": "G10",
+   "name": "渠道定测 · 整组",
+   "type": "pin",
+   "cases": []
+  },
+  {
+   "id": "G11",
+   "name": "全矩阵 · 整组",
+   "type": "matrix",
+   "cases": []
+  },
+  {
+   "id": "G12",
+   "name": "缓存写入 · 整组",
+   "type": "cache",
+   "cases": []
+  },
+  {
+   "id": "G13",
+   "name": "去重回归矩阵 · 整组",
+   "type": "items",
+   "cases": [],
+   "note": "ci/run_item_matrix.py；数据源 ci/item_matrix.json（481 项去重后 416 项）；范围由 ITEM_DIM / ITEM_KIND / ITEM_LIMIT 控制"
+  },
+  {
+   "id": "G14",
+   "name": "思考开关 · 整组",
+   "type": "m01",
+   "cases": [
+    "M01-C01",
+    "M01-C02",
+    "M01-C03",
+    "M01-C04",
+    "M01-C05",
+    "M01-C06",
+    "M01-C07",
+    "M01-C08",
+    "M01-C09",
+    "M01-C10",
+    "M01-C11",
+    "M01-C12",
+    "M01-M01",
+    "M01-M02",
+    "M01-M03",
+    "M01-M04",
+    "M01-M05",
+    "M01-M06",
+    "M01-M07",
+    "M01-M08",
+    "M01-M09",
+    "M01-M10",
+    "M01-M11",
+    "M01-R01",
+    "M01-R02",
+    "M01-R03",
+    "M01-R04",
+    "M01-R05",
+    "M01-R06",
+    "M01-R07",
+    "M01-X01",
+    "M01-X02",
+    "M01-X03",
+    "M01-X04",
+    "M01-X05",
+    "M01-X06",
+    "M01-X07",
+    "M01-X08",
+    "M01-X09",
+    "M01-X10",
+    "M01-X11",
+    "M01-X12",
+    "M01-X13",
+    "M01-X14",
+    "M01-X15"
+   ]
+  },
+  {
+   "id": "G15",
+   "name": "上下文缓存 · 整组",
+   "type": "m02",
+   "cases": [
+    "M02-C01",
+    "M02-C02",
+    "M02-C03",
+    "M02-C04",
+    "M02-C05",
+    "M02-C06",
+    "M02-C07",
+    "M02-C08",
+    "M02-C09",
+    "M02-C10",
+    "M02-C11",
+    "M02-C12",
+    "M02-C13",
+    "M02-C14",
+    "M02-C15",
+    "M02-C16",
+    "M02-C17",
+    "M02-C18",
+    "M02-C19",
+    "M02-C20",
+    "M02-C21",
+    "M02-C22",
+    "M02-C23",
+    "M02-C24",
+    "M02-C25",
+    "M02-C26",
+    "M02-C27",
+    "M02-C28",
+    "M02-C29",
+    "M02-C30",
+    "M02-C31",
+    "M02-C32",
+    "M02-C33",
+    "M02-C34",
+    "M02-C35",
+    "M02-C36",
+    "M02-C37",
+    "M02-C38",
+    "M02-C39",
+    "M02-C40",
+    "M02-C41",
+    "M02-C42",
+    "M02-C43",
+    "M02-C44",
+    "M02-C45",
+    "M02-C46",
+    "M02-C47",
+    "M02-C48",
+    "M02-C49",
+    "M02-C50"
+   ],
+   "note": "admission_suite/m02_cache.py；数据源 ci/cases/m02_cache.json；报告 ci/render_m02_report.py（按测试项→用例号排序）"
+  }
+ ]
 }

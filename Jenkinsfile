@@ -92,6 +92,14 @@ pipeline {
                 description: 'G14 钉哪个渠道（官 Key 后接 <KEY>-<渠道号>）；留空=用裸 Key 不钉渠道')
         string(name: 'M01_TIMEOUT', defaultValue: '3600',
                 description: 'G14 整组超时秒数（45 条 × 2 模式 ≈ 90 请求，并发 2 约 6~8 分钟，留足余量）')
+        booleanParam(name: 'G15', defaultValue: false,
+                description: '上下文缓存 · 整组（admission_suite/m02_cache.py：50 条 × 写入/命中/TTL/非法参数/隔离/组合，82 请求，报告按测试项→用例号排序）')
+        string(name: 'M02_ONLY', defaultValue: '',
+                description: 'G15 只跑指定用例号，逗号分隔（如 M02-C01,M02-C09）；留空=全部 50 条')
+        string(name: 'M02_CHANNEL', defaultValue: '166',
+                description: 'G15 钉哪个渠道（官 Key 后接 <KEY>-<渠道号>）；留空=用裸 Key 不钉渠道')
+        string(name: 'M02_TIMEOUT', defaultValue: '2700',
+                description: 'G15 整组超时秒数（82 请求，含 32k 前缀，并发 2 约 20~30 分钟）')
         string(name: 'ITEM_DIM', defaultValue: 'A9',
                 description: 'G13 跑哪些官方子能力，逗号分隔：A1 思考 A2 推理强度 A4 流式 A9 缓存 B1 Chat C2 tool_choice …；留空=全部 416 项')
         choice(name: 'ITEM_KIND', choices: ['all', 'case', 'script'],
@@ -276,6 +284,12 @@ ${lines.join('\n')}
                             reportDir: 'results/G14', reportFiles: 'm01_thinking.html', reportName: '模块01 思考开关'
                         ])
                     }
+                    if (fileExists('results/G15/m02_cache.html')) {
+                        publishHTML(target: [
+                            allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,
+                            reportDir: 'results/G15', reportFiles: 'm02_cache.html', reportName: '模块02 上下文缓存'
+                        ])
+                    }
                 }
             }
         }
@@ -322,7 +336,8 @@ def groups() {
         [id: 'G11', name: '全矩阵 · 整组', type: 'matrix', cases: []],
         [id: 'G12', name: '缓存写入 · 整组', type: 'cache', cases: []],
         [id: 'G13', name: '去重回归矩阵 · 整组', type: 'items', cases: []],
-        [id: 'G14', name: '思考开关 · 整组', type: 'm01', cases: []]
+        [id: 'G14', name: '思考开关 · 整组', type: 'm01', cases: []],
+        [id: 'G15', name: '上下文缓存 · 整组', type: 'm02', cases: []]
     ]
 }
 
@@ -499,6 +514,28 @@ def runGroupNode(Map g) {
         }
         recordStatusRaw(g.id, g.type, rcM01 == 0 ? 'PASS' : 'FAIL', rcM01)
         return
+    } else if (g.type == 'm02') {
+        // 上下文缓存：50 条 × 82 请求，对官方口径（mode=implicit / ttl=5m|1h / breakpoint 未实现）做断言
+        cmd = "\"${pyExe()}\" admission_suite/m02_cache.py"
+        cmd += " --url \"${resolveBaseUrl()}\""
+        cmd += " --model \"${modelName() ?: 'kimi-k3.1-pro'}\""
+        cmd += " --concurrency 2"
+        cmd += " --timeout ${timeoutSec()}"
+        cmd += " --max-tokens 1024"
+        cmd += " --out \"${outDir}/m02_cache_result.json\""
+        if (val(params.M02_ONLY)) { cmd += " --only \"${val(params.M02_ONLY)}\"" }
+        if (val(params.M02_CHANNEL)) { cmd += " --channel ${val(params.M02_CHANNEL)}" }
+        if (isTrue(params.DRY_RUN)) { cmd += ' --dry-run' }
+        def rcM02 = runCapture(cmd, "results/${g.id}/m02_cache.log")
+        if (fileExists("${outDir}/m02_cache_result.json")) {
+            def rcmd = "\"${pyExe()}\" ci/render_m02_report.py"
+            rcmd += " --spec ci/cases/m02_cache.json"
+            rcmd += " --result \"${outDir}/m02_cache_result.json\""
+            rcmd += " --out \"${outDir}/m02_cache.html\""
+            runCapture(rcmd, "results/${g.id}/report.log")
+        }
+        recordStatusRaw(g.id, g.type, rcM02 == 0 ? 'PASS' : 'FAIL', rcM02)
+        return
     } else {
         echo "⏭️ 未知节点类型 ${g.type}，跳过 ${g.id}"
         recordStatusRaw(g.id, g.type, 'SKIP', 0)
@@ -512,6 +549,7 @@ def runGroupNode(Map g) {
 def groupTimeoutSec(Map g) {
     if (g.type == 'items') { return (val(params.ITEM_TIMEOUT) ?: '7200') as int }
     if (g.type == 'm01') { return (val(params.M01_TIMEOUT) ?: '3600') as int }
+    if (g.type == 'm02') { return (val(params.M02_TIMEOUT) ?: '2700') as int }
     int n = (g.type == 'compat') ? Math.max(1, g.cases.size()) : 1
     return timeoutSec() * n + 120
 }
