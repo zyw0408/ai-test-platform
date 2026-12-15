@@ -224,6 +224,55 @@ def w_wide(cases2: list[dict]) -> dict:
                     "间隔=第 1→2、2→3 轮耗时（秒）。"}
 
 
+
+def w_evidence(cases2: list[dict], spec: dict | None = None, spec_map: dict | None = None) -> list[dict]:
+    """矩阵底下的数据作证：每个写入侧用例逐轮 usage、耗时、request-id。"""
+    rows = []
+    spec = spec or {}
+    spec_map = spec_map or {}
+    key_of = {"C": "chat", "M": "messages", "R": "responses"}
+    for rec in sorted(cases2, key=lambda c: c["id"]):
+        cid = rec["id"].replace("M02-", "")
+        proto = key_of.get(cid.split("-")[-1][:1], "")
+        for i, o in enumerate(rec.get("obs") or [], 1):
+            if not isinstance(o, dict):
+                continue
+            hdr = {str(k).lower(): v for k, v in (o.get("hdr") or {}).items()}
+            rows.append({"label": "", "cells": [
+                cid, proto, f"第 {i} 轮", str(o.get("status", "—")),
+                str(o.get("tok", "—")), str(o.get("writ", "—")), str(o.get("cached", "—")),
+                f"{o.get('w5m', '—')} / {o.get('w1h', '—')}",
+                str(o.get("ms", "—")), str(hdr.get("x-request-id", "—")),
+            ]})
+    reqs = []
+    for key, name in (("C", "chat"), ("M", "messages"), ("R", "responses")):
+        spec_c = spec_map.get(f"M02-W-01-{key}S") or spec_map.get(f"M02-W-01-{key}N")
+        proto = ((spec or {}).get("protocols") or {}).get(name) or {}
+        base = dict(proto.get("base") or {})
+        prefix = "<约 300 token 中文前缀，按 256 对齐，逐轮完全相同>"
+        for k, v in list(base.items()):
+            if isinstance(v, str) and "{{prompt}}" in v:
+                base[k] = v.replace("{{prompt}}", prefix)
+            elif isinstance(v, list):
+                base[k] = [({**it, "content": prefix} if isinstance(it, dict) and isinstance(it.get("content"), str)
+                            and "{{prompt}}" in it["content"] else it) for it in v]
+        body = {"model": (spec_c or {}).get("model") or "kimi-k3.1-pro", **base}
+        if body.get("model") in ("all", "{{model}}"):
+            body["model"] = (cases2[0].get("model") if cases2 else None) or "kimi-k3.1-pro"
+        body.update((spec_c or {}).get("patch") or {})
+        body["stream"] = True
+        reqs.append({"label": name, "cells": [name, json.dumps(body, ensure_ascii=False)]})
+    out = [{"title": "证据 1 · 每轮 usage 与响应头（逐用例 · 逐步）",
+            "head": ["用例", "协议", "轮次", "HTTP", "总输入", "写入", "命中", "头 5m/1h", "耗时 ms", "x-request-id"],
+            "rows": rows,
+            "note": "写入= cache_write_tokens，命中= cached_tokens；前缀按 256 token 对齐，故写入恒为 256 的整数倍。"}]
+    if reqs:
+        out.append({"title": "证据 2 · 写入侧请求体（每协议取 W-01 首轮原文）",
+                    "head": ["协议", "请求体"],
+                    "rows": reqs})
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="回执 → 品度云测试报告数据")
     ap.add_argument("--m01", required=True)
@@ -237,7 +286,8 @@ def main() -> int:
     d1, d2 = load(args.m01), load(args.m02)
     spec1 = load(args.m01_spec)
     s1 = {c["id"]: c for c in (spec1.get("cases") or [])}
-    s2 = {c["id"]: c for c in (load(args.m02_spec).get("cases") or [])}
+    spec2 = load(args.m02_spec)
+    s2 = {c["id"]: c for c in (spec2.get("cases") or [])}
     c1, c2 = d1.get("counts") or {}, d2.get("counts") or {}
 
     items1 = [m01_item(c, s1.get(c["id"]), spec1) for c in d1.get("cases") or []]
@@ -275,15 +325,15 @@ def main() -> int:
                     "rate": (passed / total * 100) if total else 0},
         "groups": [
             {"id": "M01", "name": "模块 01 · 思考开关", "note": "", "items": items1},
-            {"id": "M02", "name": "模块 02 · 缓存行为", "note": "", "items": behavior},
-            {"id": "M02W", "name": "模块 02 · 写入侧矩阵", "note": "",
-             "items": [{"id": "W-00", "title": "写入侧总览：7 类基准 × 3 协议 × 流式/非流式",
+            {"id": "M02", "name": "模块 02 · 缓存行为", "note": "", "items": behavior + [
+                {"id": "W-00", "title": "写入侧总览：7 类基准 × 3 协议 × 流式/非流式",
                         "level": "P0", "verdict": "PASS" if not any(
                             c.get("verdict") == "FAIL" for c in write_cases) else "FAIL",
                         "asserts": [{"name": "MUST_CONC_WRITE_ONCE / MUST_HIT_GROW",
                                      "ok": None,
                                      "text": f"写入侧 {len(write_cases)} 条用例，详见矩阵"}],
                         "matrix": w_wide(write_cases),
+                        "evidence": w_evidence(write_cases, spec2, s2),
                         "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。"}]},
         ],
     }

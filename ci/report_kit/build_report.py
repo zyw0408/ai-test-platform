@@ -103,6 +103,9 @@ pre{margin:0;background:var(--code);color:var(--codetx);border-radius:8px;paddin
 .mx td.t-ok,.mx td.t-warn,.mx td.t-bad,.mx td.cell .sub{white-space:normal}
 .mx td.cell:last-child{min-width:190px}
 .mx thead th{background:#f2f5f9;color:var(--dim);font-size:12px;font-weight:600}
+.mx.wide{font-size:11.5px}
+.mx.wide th,.mx.wide td{padding:5px 7px}
+.mx.wide thead th{font-size:11px}
 .mx td.cell{white-space:pre-wrap}
 .mx .sub{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:2px}
 .mx tr.rowlabel td{background:#fafbfd;font-weight:650}
@@ -152,7 +155,7 @@ def cell_html(cell) -> str:
 def matrix_html(mx: dict) -> str:
     head = mx.get("head") or []
     rows = mx.get("rows") or []
-    parts = ["<div class='mx-wrap'><table class='mx'><thead><tr>"]
+    parts = [f"<div class='mx-wrap'><table class='mx{' wide' if len(head) >= 12 else ''}'><thead><tr>"]
     for h in head:
         parts.append(f"<th>{esc(h)}</th>")
     # 有 label 列时表头多一格；宽表（列全是数据）不加
@@ -210,6 +213,10 @@ def item_html(it: dict) -> str:
     if matrix:
         parts.append("<div class='blk'><div class='blk-h'>"
                      f"{esc(matrix.get('title') or '矩阵测试')}</div>{matrix_html(matrix)}</div>")
+
+    for ev in (it.get("evidence") or []):
+        parts.append(f"<div class='blk'><div class='blk-h'>{esc(ev.get('title') or '证据')}</div>"
+                     f"{matrix_html(ev)}</div>")
 
     req = it.get("request")
     if req:
