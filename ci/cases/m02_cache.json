@@ -1060,6 +1060,293 @@
     }
    ],
    "prefix_tokens": 300
+  },
+  {
+   "id": "M02-W-C1",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_WRITE_COLD",
+   "title": "chat 非流式 300 token：冷写要有写入量",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-C2",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_STREAM_WRITE",
+   "title": "chat 流式 300 token：流里是否回传写入量",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   },
+   "stream": true
+  },
+  {
+   "id": "M02-W-R1",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_WRITE_COLD",
+   "title": "responses 非流式 300 token：冷写要有写入量",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-R2",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_STREAM_WRITE",
+   "title": "responses 流式 300 token：流里是否回传写入量",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   },
+   "stream": true
+  },
+  {
+   "id": "M02-W-M1",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_WRITE_COLD",
+   "title": "messages 非流式 300 token：冷写要有写入量",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-M2",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_STREAM_WRITE",
+   "title": "messages 流式 300 token：流里是否回传写入量",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   },
+   "stream": true
+  },
+  {
+   "id": "M02-W-C3",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_WRITE_BLOCK",
+   "title": "Chat 520 token 冷写：写入量应 512（两块）",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 520,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-C4",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_WRITE_BLOCK",
+   "title": "Chat 260 token 冷写：零头不该写进去，应为 256",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 260,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-C5",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_WRITE_BLOCK",
+   "title": "Chat 800 token 冷写：写入量应 768（三块）",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 800,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-01",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_NO_REWRITE",
+   "title": "冷写 → 热读 → 复读：命中轮不该再写入（不重复计费）",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "read"
+    },
+    {
+     "label": "reread"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-02",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_WRITE_1H",
+   "title": "ttl=1h 冷写：1h 桶必须自己作证（不看等待时长）",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "1h"
+    }
+   }
+  },
+  {
+   "id": "M02-W-03",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_WRITE_5M",
+   "title": "ttl=5m 冷写：只能写进 5m 桶",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-W-04",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_WRITE_DELTA",
+   "title": "多轮增量：第二轮只写新增部分，不该整段重写",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "首轮写入"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "append_user": "追加材料：数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据数据",
+     "note": "续问一轮（带一段新材料，约 300+ token）"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
   }
  ]
 }

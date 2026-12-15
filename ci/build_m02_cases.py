@@ -190,6 +190,44 @@ case("M02-E04", "chat", "P1", "RECORD",
      prefix_tokens=300)
 
 
+# ── W 写入：命中量(cached)管读，这一组管「写」 ──────────────────────────────
+# 官方 256 一块：写入量也应落在 256 的整数倍上；命中轮不该再产生写入（否则重复计费）；
+# 要 1h 必须由 1h 桶自己作证，不能靠「等 330s 还能命中」推断。
+PCO_5M = {"prompt_cache_options": {"mode": "implicit", "ttl": "5m"}}
+PCO_1H = {"prompt_cache_options": {"mode": "implicit", "ttl": "1h"}}
+
+for proto, tag in (("chat", "C"), ("responses", "R"), ("messages", "M")):
+    case(f"M02-W-{tag}1", proto, "P0", "MUST_WRITE_COLD",
+         f"{proto} 非流式 300 token：冷写要有写入量", [TWO[0]],
+         prefix_tokens=300, patch=PCO_5M)
+    case(f"M02-W-{tag}2", proto, "P0", "MUST_STREAM_WRITE",
+         f"{proto} 流式 300 token：流里是否回传写入量", [TWO[0]],
+         prefix_tokens=300, patch=PCO_5M, stream=True)
+
+case("M02-W-C3", "chat", "P1", "MUST_WRITE_BLOCK",
+     "Chat 520 token 冷写：写入量应 512（两块）", [TWO[0]], prefix_tokens=520, patch=PCO_5M)
+case("M02-W-C4", "chat", "P1", "MUST_WRITE_BLOCK",
+     "Chat 260 token 冷写：零头不该写进去，应为 256", [TWO[0]], prefix_tokens=260, patch=PCO_5M)
+case("M02-W-C5", "chat", "P1", "MUST_WRITE_BLOCK",
+     "Chat 800 token 冷写：写入量应 768（三块）", [TWO[0]], prefix_tokens=800, patch=PCO_5M)
+case("M02-W-01", "chat", "P0", "MUST_NO_REWRITE",
+     "冷写 → 热读 → 复读：命中轮不该再写入（不重复计费）",
+     [{"label": "write"}, {"label": "read"}, {"label": "reread"}],
+     prefix_tokens=300, patch=PCO_5M)
+case("M02-W-02", "chat", "P0", "MUST_WRITE_1H",
+     "ttl=1h 冷写：1h 桶必须自己作证（不看等待时长）", [TWO[0]],
+     prefix_tokens=300, patch=PCO_1H)
+case("M02-W-03", "chat", "P1", "MUST_WRITE_5M",
+     "ttl=5m 冷写：只能写进 5m 桶", [TWO[0]], prefix_tokens=300, patch=PCO_5M)
+BULK = "追加材料：" + "数据" * 400
+case("M02-W-04", "chat", "P1", "MUST_WRITE_DELTA",
+     "多轮增量：第二轮只写新增部分，不该整段重写",
+     [{"label": "r1", "note": "首轮写入"},
+      {"label": "r2", "append_history": True, "append_user": BULK,
+       "note": "续问一轮（带一段新材料，约 300+ token）"}],
+     prefix_tokens=300, patch=PCO_5M)
+
+
 def main() -> int:
     spec = {
         "_comment": "模块 02 上下文缓存用例表。生成器 ci/build_m02_cases.py，勿手改。"

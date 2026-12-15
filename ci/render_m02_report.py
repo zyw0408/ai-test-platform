@@ -31,6 +31,9 @@ SECTIONS = OrderedDict([
            "自编档位、类型错、未实现参数 —— 放行一个就说明有私有缓存层")),
     ("E", ("五、清除与横向影响",
            "官方无 DELETE/GET /caches；max_tokens、json_schema 会不会打断命中")),
+    ("W", ("六、写入侧 · 写了多少、写没重复写、写到哪个桶",
+           "cached 管读，这一组管写：冷写写入量是否 256 对齐、命中轮是否重复写入、"
+           "1h 档位是否由 1h 桶自证、多轮是否只写增量")),
 ])
 
 RULE_CN = {
@@ -47,6 +50,14 @@ RULE_CN = {
     "MUST_HIT_FASTER": ("命中且提速", "good"),
     "MUST_TEXT_OK": ("正文完整", "ok"),
     "MUST_STATUS_SET": ("状态在集合内", "ok"),
+    # 写入侧
+    "MUST_WRITE_COLD": ("冷写有写入量", "good"),
+    "MUST_STREAM_WRITE": ("流式回传写入量", "good"),
+    "MUST_NO_REWRITE": ("命中轮不重写", "good"),
+    "MUST_WRITE_BLOCK": ("写入 256 对齐", "good"),
+    "MUST_WRITE_1H": ("1h 桶自证", "acc"),
+    "MUST_WRITE_5M": ("只写 5m 桶", "ok"),
+    "MUST_WRITE_DELTA": ("只写增量", "good"),
     "MUST_TOOL_NOT_TRUNCATED": ("工具参数完整", "ok"),
     "RECORD": ("只记录", "warn"),
 }
@@ -68,7 +79,7 @@ def num_of(cid: str) -> int:
 
 def sort_key(cid: str):
     """测试项（A/B/C/D/E）→ 用例号 — 与脚本 case_sort_key 同一口径。"""
-    order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+    order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4, "W": 5}
     return (order.get(sec_of(cid), 9), num_of(cid), cid)
 
 
@@ -91,9 +102,17 @@ def obs_html(rec: dict) -> str:
         if isinstance(cached, int) and cached > 0:
             blk = f'<span class="blk">{cached / 256:.2f} 块</span>'
         tok_txt = "" if tok is None else f' · in <b>{esc(tok)}</b>'
+        writ = o.get("writ")
+        writ_txt = ""
+        if writ is not None:
+            writ_txt = (f' · 写 <b class="cw">{esc(writ)}</b>'
+                        + (f' <span class="blk">{writ / 256:.2f} 块</span>' if writ else ""))
+        w1h = o.get("w1h")
+        if w1h:
+            writ_txt += f' · 1h <b class="cw">{esc(w1h)}</b>'
         out.append(f'<span class="step {cls}">{esc(label)} <b>{esc(status)}</b>'
                    f' · cached <b class="c{esc(cached_txt)}{hit}">{esc(cached_txt)}</b>{blk}'
-                   f'{tok_txt} · {esc(ms)}ms</span>')
+                   f'{writ_txt}{tok_txt} · {esc(ms)}ms</span>')
     return "".join(out)
 
 
@@ -232,6 +251,7 @@ def render(spec: dict, result: dict | None = None) -> str:
   .step.ok b {{ color:#7ee787; }} .step.ng b {{ color:#ff7b72; }}
   .step b.c0 {{ color:var(--dim); }} .step b.chit {{ color:var(--good); }}
   .blk {{ color:#d2a8ff; font-size:10.5px; margin-left:4px; }}
+ .cw {{ color:#7ee787; }}
   .mono {{ font-family:Consolas,monospace; }}
   .foot {{ padding:0 32px 40px; color:var(--dim); font-size:12px; }}
   .foot h3 {{ font-size:12.5px; color:var(--fg); margin:18px 0 6px; }}

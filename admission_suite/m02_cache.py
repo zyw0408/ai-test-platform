@@ -44,7 +44,12 @@ SMALL_PNG = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDw
 
 RULES = {"MUST_200", "MUST_400", "MUST_COLD_MISS", "MUST_CACHE_HIT",
          "MUST_HIT_FASTER", "MUST_TEXT_OK", "RECORD",
-         "MUST_BLOCK_256", "MUST_BLOCK_ALIGNED", "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW"}
+         "MUST_BLOCK_256", "MUST_BLOCK_ALIGNED", "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW",
+         # 写入侧：命中量(cached)管「读」，这五条管「写」——写入量、写后不重写、写按块、档位证据、多轮增量
+         "MUST_WRITE_COLD", "MUST_NO_REWRITE", "MUST_WRITE_BLOCK",
+         "MUST_WRITE_1H", "MUST_WRITE_5M", "MUST_WRITE_DELTA",
+         # 流式：写入字段在流里到底给不给
+         "MUST_STREAM_WRITE"}
 
 BLOCK = 256          # 官方缓存块大小：一次写入/命中按 256 token 一块计
 TOK2CH = 1.5         # prefix_tokens → 字符的保守折算（1 token ≈ 1.5 汉字）
@@ -69,15 +74,21 @@ def filler(n: int) -> str:
 
 
 def case_sort_key(cid: str) -> tuple:
-    """测试项（A 粒度 / B 变体 / C 多轮 / D 非法 / E 隔离）→ 用例号。"""
+    """测试项（A 粒度 / B 变体 / C 多轮 / D 非法 / E 隔离 / W 写入）→ 用例号。
+
+    同一测试项内先排纯数字号（01、02…），再按协议标记排（C1、M1、R1…），
+    这样 A 组读起来是 300 三协议 → 520 → 260 → 800 → 连打三次，而不是数字与字母交错。
+    """
     body = cid.split("-", 1)[-1]
     grp = body[0]
-    order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+    order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4, "W": 5}
+    tag = body[1:].lstrip("-")
+    letters = "".join(ch for ch in tag[:2] if ch.isalpha())
     try:
-        num = int("".join(ch for ch in body if ch.isdigit()))
+        num = int("".join(ch for ch in tag if ch.isdigit()))
     except ValueError:
         num = 0
-    return (order.get(grp, 9), num, cid)
+    return (order.get(grp, 9), letters, num, cid)
 
 
 # ── 请求构造 ────────────────────────────────────────────────────────────────
@@ -184,6 +195,69 @@ def cached_of(payload, proto: str) -> int | None:
     return u.get("cache_read_input_tokens")
 
 
+def write_of(payload) -> int | None:
+    """写入量：本次请求往缓存里新写了多少 token。
+
+    三协议字段名不同，取值顺序按「明细字段 → 顶层字段 → cache_creation 分桶」：
+      chat/responses 常见 cache_write_tokens / cache_creation_input_tokens
+      messages       常见 cache_creation_input_tokens
+      分桶形态       cache_creation.ephemeral_5m_input_tokens + ephemeral_1h_input_tokens
+    一个都取不到就返回 None —— 不补 0，补 0 会把「不回传」误判成「没写入」。
+    """
+    if not isinstance(payload, dict):
+        return None
+    u = payload.get("usage") or {}
+    det = u.get("input_tokens_details") or u.get("prompt_tokens_details") or {}
+    for cand in (det.get("cache_write_tokens"), u.get("cache_write_tokens"),
+                 det.get("cache_creation_input_tokens"),
+                 u.get("cache_creation_input_tokens")):
+        if isinstance(cand, (int, float)) and not isinstance(cand, bool):
+            return int(cand)
+    cc = u.get("cache_creation") or {}
+    if isinstance(cc, dict) and cc:
+        return int((cc.get("ephemeral_5m_input_tokens") or 0)
+                   + (cc.get("ephemeral_1h_input_tokens") or 0))
+    return None
+
+
+def tier_of(payload) -> tuple[int, int]:
+    """档位证据：5m 桶 / 1h 桶各自写了多少（1h 必须自己作证，不看等待时长）。"""
+    if not isinstance(payload, dict):
+        return 0, 0
+    cc = (payload.get("usage") or {}).get("cache_creation") or {}
+    if not isinstance(cc, dict):
+        return 0, 0
+    return (int(cc.get("ephemeral_5m_input_tokens") or 0),
+            int(cc.get("ephemeral_1h_input_tokens") or 0))
+
+
+def _usage_nodes(ev: dict) -> list[dict]:
+    """流式事件里可能挂 usage 的三个位置：顶层 / response.completed.response / message_start.message。"""
+    out = []
+    if isinstance(ev.get("usage"), dict):
+        out.append(ev["usage"])
+    for key in ("response", "message"):
+        node = ev.get(key)
+        if isinstance(node, dict) and isinstance(node.get("usage"), dict):
+            out.append(node["usage"])
+    return out
+
+
+def stream_write(events) -> tuple[int | None, int, int]:
+    """流式里的写入量与档位证据：取最后一次出现值，分桶取最大值。"""
+    write, w5m, w1h = None, 0, 0
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+        for node in _usage_nodes(ev):
+            w = write_of({"usage": node})
+            if w is not None:
+                write = w
+            a, b = tier_of({"usage": node})
+            w5m, w1h = max(w5m, a), max(w1h, b)
+    return write, w5m, w1h
+
+
 def tokens_of(payload, proto: str) -> int | None:
     """本次请求的输入 token 数（用来核对 256 块是否成立）。"""
     if not isinstance(payload, dict):
@@ -264,10 +338,17 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
     """返回 (verdict, detail)。obs 每项：status / cached / ms / text / note。"""
     rule = case["rule"]
     o0 = obs[0]
-    line = " ｜ ".join(
-        f"{o.get('label') or f'#{i}'}: {o['status']}"
-        f" tok={o.get('tok')} cached={o.get('cached')} {o.get('ms')}ms"
-        for i, o in enumerate(obs))
+    def _one(o, i):
+        parts = [f"{o.get('label') or f'#{i}'}: {o['status']}",
+                 f"tok={o.get('tok')}", f"cached={o.get('cached')}"]
+        if o.get("writ") is not None:
+            parts.append(f"writ={o.get('writ')}")
+        if o.get("w1h"):
+            parts.append(f"1h={o.get('w1h')}")
+        parts.append(f"{o.get('ms')}ms")
+        return " ".join(parts)
+
+    line = " ｜ ".join(_one(o, i) for i, o in enumerate(obs))
 
     if rule == "MUST_400":
         bad = [o for o in obs if o["status"] not in (400, 422) and not (400 <= o["status"] < 500)]
@@ -350,6 +431,83 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
             return "RECORD", f"命中值有回落 {vals}（可能每轮重写缓存）｜{line}"
         return "PASS", f"多轮累积命中 {vals}（输入 {obs[-1].get('tok')} token）｜{line}"
 
+    if rule in ("MUST_WRITE_COLD", "MUST_STREAM_WRITE"):
+        o = o0
+        if o["status"] != 200:
+            return "FAIL", f"首请求 {o['status']}｜{line}"
+        if (o.get("cached") or 0) > 0:
+            return "FAIL", f"首请求就命中 cached={o['cached']}，环境不干净｜{line}"
+        w = o.get("writ")
+        if w is None:
+            return "RECORD", (f"未回传写入量（cache_write_tokens / cache_creation 都没有）"
+                              f"｜{line}")
+        if w <= 0:
+            return "FAIL", f"冷写却没有写入量 writ=0（输入 {o.get('tok')} token）｜{line}"
+        if w % BLOCK:
+            return "RECORD", f"写入 {w} 不是 256 整数倍（写入按字符而非块）｜{line}"
+        return "PASS", f"冷写写入 {w} = {w // BLOCK} × 256（输入 {o.get('tok')} token）｜{line}"
+
+    if rule == "MUST_NO_REWRITE":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"末次 {last['status']}｜{line}"
+        w = last.get("writ")
+        if w is None:
+            return "RECORD", f"未回传写入量，无法确认是否重复计费｜{line}"
+        if w > 0:
+            return "FAIL", f"命中轮仍写入 {w}：重复计费｜{line}"
+        if not (last.get("cached") or 0):
+            return "RECORD", f"写入 0 但也没命中 cached=0：这一轮既没读也没写｜{line}"
+        return "PASS", f"命中 cached={last.get('cached')} 且写入 0（不重复计费）｜{line}"
+
+    if rule == "MUST_WRITE_BLOCK":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"末次 {last['status']}｜{line}"
+        w = last.get("writ")
+        if w is None:
+            return "RECORD", f"未回传写入量｜{line}"
+        if w <= 0:
+            return "RECORD", f"写入 0（该轮可能纯命中，按计划应写入）｜{line}"
+        if w % BLOCK:
+            return "RECORD", f"写入 {w} 不是 256 整数倍：写入粒度不是 256｜{line}"
+        return "PASS", f"写入 {w} = {w // BLOCK} × 256（输入 {last.get('tok')} token）｜{line}"
+
+    if rule == "MUST_WRITE_1H":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"末次 {last['status']}｜{line}"
+        w1h, w5m = int(last.get("w1h") or 0), int(last.get("w5m") or 0)
+        if w1h > 0:
+            return "PASS", f"1h 桶写入 {w1h}（档位自证成立）｜{line}"
+        if w5m > 0:
+            return "FAIL", (f"要 1h 却写进 5m 桶 {w5m}：档位被静默降级｜{line}")
+        return "RECORD", f"5m/1h 分桶都没回传，取不到档位证据｜{line}"
+
+    if rule == "MUST_WRITE_5M":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"末次 {last['status']}｜{line}"
+        w1h, w5m = int(last.get("w1h") or 0), int(last.get("w5m") or 0)
+        if w5m > 0 and w1h == 0:
+            return "PASS", f"5m 桶写入 {w5m}，1h 桶 0｜{line}"
+        if w1h > 0:
+            return "RECORD", f"要 5m 却写进 1h 桶 {w1h}｜{line}"
+        return "RECORD", f"分桶没回传，取不到档位证据｜{line}"
+
+    if rule == "MUST_WRITE_DELTA":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"末次 {last['status']}｜{line}"
+        w, tok = last.get("writ"), last.get("tok") or 0
+        if w is None:
+            return "RECORD", f"未回传写入量｜{line}"
+        if w <= 0:
+            return "RECORD", f"末轮写入 0（纯命中，测不到增量写入）｜{line}"
+        if tok and w >= tok:
+            return "RECORD", f"写入 {w} ≥ 输入 {tok}：整段重写，没走增量｜{line}"
+        return "PASS", f"增量写入 {w} < 输入 {tok}（只写新增部分）｜{line}"
+
     # RECORD：能跑就给记录，5xx 仍算记录（基础设施问题不该判渠道违规）
     codes = sorted({o["status"] for o in obs})
     extra = ""
@@ -382,6 +540,7 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
         payload["stream"] = True
         events, meta = C.stream_sse(ctx, path, payload, max_events=6000)
         cached, text, tok = stream_cached(events)
+        write, w5m, w1h = stream_write(events)
         status = meta.get("status") or 0
         ms = int((time.time() - t0) * 1000)
         raw = text
@@ -390,9 +549,12 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
         ms = int((time.time() - t0) * 1000)
         cached = cached_of(body, case["proto"])
         tok = tokens_of(body, case["proto"])
+        write = write_of(body)
+        w5m, w1h = tier_of(body)
         text = text_of(body, case["proto"])
         raw = text if status == 200 else str(body)[:220]
-    o.update(status=status, cached=cached, tok=tok, ms=ms, text=raw,
+    o.update(status=status, cached=cached, tok=tok, ms=ms, text=raw, writ=write,
+             w5m=w5m, w1h=w1h,
              req_bytes=len(json.dumps(payload, ensure_ascii=False)))
     return o
 
@@ -428,7 +590,8 @@ def selftest_extra(spec: dict) -> list[str]:
             fails.append(f"{c['id']} 判据未知 {c['rule']}")
         if c["rule"] in ("MUST_CACHE_HIT", "MUST_HIT_FASTER", "MUST_BLOCK_256",
                          "MUST_BLOCK_ALIGNED", "MUST_MISS_AFTER_EDIT",
-                         "MUST_HIT_GROW") and len(c.get("steps") or []) < 2:
+                         "MUST_HIT_GROW", "MUST_NO_REWRITE", "MUST_WRITE_DELTA") \
+                and len(c.get("steps") or []) < 2:
             fails.append(f"{c['id']} 命中类判据必须至少两步")
         if c["rule"] in ("MUST_CACHE_HIT", "MUST_BLOCK_256", "MUST_BLOCK_ALIGNED",
                          "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW") \
@@ -482,6 +645,31 @@ def selftest_extra(spec: dict) -> list[str]:
         ("MUST_HIT_GROW", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
                            {"status": 200, "cached": 512, "tok": 520, "ms": 1},
                            {"status": 200, "cached": 256, "tok": 600, "ms": 1}], "RECORD"),
+        # 写入侧：写入量 / 不回传 / 不按块 / 重复计费
+        ("MUST_WRITE_COLD", [{"status": 200, "cached": 0, "tok": 460, "writ": 256, "ms": 1}], "PASS"),
+        ("MUST_WRITE_COLD", [{"status": 200, "cached": 0, "tok": 460, "writ": 300, "ms": 1}], "RECORD"),
+        ("MUST_WRITE_COLD", [{"status": 200, "cached": 0, "tok": 460, "writ": 0, "ms": 1}], "FAIL"),
+        ("MUST_WRITE_COLD", [{"status": 200, "cached": 0, "tok": 460, "writ": None, "ms": 1}], "RECORD"),
+        ("MUST_WRITE_COLD", [{"status": 200, "cached": 256, "tok": 460, "writ": 256, "ms": 1}], "FAIL"),
+        ("MUST_STREAM_WRITE", [{"status": 200, "cached": 0, "tok": 460, "writ": 512, "ms": 1}], "PASS"),
+        ("MUST_STREAM_WRITE", [{"status": 200, "cached": 0, "tok": 460, "writ": None, "ms": 1}], "RECORD"),
+        ("MUST_NO_REWRITE", [{"status": 200, "cached": 0, "writ": 256, "ms": 1},
+                             {"status": 200, "cached": 256, "writ": 0, "ms": 1}], "PASS"),
+        ("MUST_NO_REWRITE", [{"status": 200, "cached": 0, "writ": 256, "ms": 1},
+                             {"status": 200, "cached": 256, "writ": 256, "ms": 1}], "FAIL"),
+        ("MUST_WRITE_BLOCK", [{"status": 200, "cached": 0, "writ": 512, "tok": 600, "ms": 1}], "PASS"),
+        ("MUST_WRITE_BLOCK", [{"status": 200, "cached": 0, "writ": 600, "tok": 600, "ms": 1}], "RECORD"),
+        # 档位证据：1h 自证 / 被静默降级 / 取不到证据
+        ("MUST_WRITE_1H", [{"status": 200, "w1h": 512, "w5m": 0, "ms": 1}], "PASS"),
+        ("MUST_WRITE_1H", [{"status": 200, "w1h": 0, "w5m": 512, "ms": 1}], "FAIL"),
+        ("MUST_WRITE_1H", [{"status": 200, "w1h": 0, "w5m": 0, "ms": 1}], "RECORD"),
+        ("MUST_WRITE_5M", [{"status": 200, "w1h": 0, "w5m": 512, "ms": 1}], "PASS"),
+        ("MUST_WRITE_5M", [{"status": 200, "w1h": 512, "w5m": 0, "ms": 1}], "RECORD"),
+        # 多轮增量：只写新增 vs 整段重写
+        ("MUST_WRITE_DELTA", [{"status": 200, "cached": 0, "writ": 256, "tok": 460, "ms": 1},
+                              {"status": 200, "cached": 256, "writ": 256, "tok": 700, "ms": 1}], "PASS"),
+        ("MUST_WRITE_DELTA", [{"status": 200, "cached": 0, "writ": 256, "tok": 460, "ms": 1},
+                              {"status": 200, "cached": 256, "writ": 700, "tok": 700, "ms": 1}], "RECORD"),
         ("RECORD", [{"status": 404, "cached": None, "ms": 1}], "RECORD"),
     ]
     for rule, obs, want in F:
@@ -567,7 +755,8 @@ def main(argv=None) -> int:
                "proto": c["proto"], "verdict": verdict, "detail": detail,
                "seconds": round(time.time() - t0, 2)}
         if obs:
-            rec["obs"] = [{k: o.get(k) for k in ("label", "status", "cached", "ms", "req_bytes")}
+            rec["obs"] = [{k: o.get(k) for k in ("label", "status", "cached", "tok",
+                                                 "writ", "w5m", "w1h", "ms", "req_bytes")}
                           for o in obs]
         results.append(rec)
         mark = {"PASS": "✓", "FAIL": "✗", "RECORD": "·", "ERROR": "!"}.get(verdict, "?")
