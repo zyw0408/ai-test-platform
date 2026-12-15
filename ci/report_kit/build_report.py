@@ -98,7 +98,10 @@ pre{margin:0;background:var(--code);color:var(--codetx);border-radius:8px;paddin
 .kv td{border-bottom:1px solid var(--line);padding:4px 8px;vertical-align:top}
 .kv td.k{width:230px;color:var(--dim);font-family:ui-monospace,Consolas,monospace}
 .mx{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
-.mx th,.mx td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.mx-wrap{overflow-x:auto}
+.mx th,.mx td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;white-space:nowrap}
+.mx td.t-ok,.mx td.t-warn,.mx td.t-bad,.mx td.cell .sub{white-space:normal}
+.mx td.cell:last-child{min-width:190px}
 .mx thead th{background:#f2f5f9;color:var(--dim);font-size:12px;font-weight:600}
 .mx td.cell{white-space:pre-wrap}
 .mx .sub{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:2px}
@@ -149,18 +152,24 @@ def cell_html(cell) -> str:
 def matrix_html(mx: dict) -> str:
     head = mx.get("head") or []
     rows = mx.get("rows") or []
-    parts = ["<table class='mx'><thead><tr>"]
+    parts = ["<div class='mx-wrap'><table class='mx'><thead><tr>"]
     for h in head:
         parts.append(f"<th>{esc(h)}</th>")
+    # 有 label 列时表头多一格；宽表（列全是数据）不加
+    cells0 = len(rows[0].get("cells") or []) if rows else 0
+    has_label = bool(rows) and head and len(head) == cells0 + 1
+    if has_label:
+        parts.append("<th class='rowlabel'></th>")
     parts.append("</tr></thead><tbody>")
     for r in rows:
         hint = r.get("hint")
         label = esc(r.get("label", ""))
         if hint:
             label += f"<span class='sub'>{esc(hint)}</span>"
-        parts.append(f"<tr><td class='rowlabel'>{label}</td>"
+        lead = f"<td class='rowlabel'>{label}</td>" if has_label else ""
+        parts.append(f"<tr>{lead}"
                      + "".join(cell_html(c) for c in (r.get("cells") or [])) + "</tr>")
-    parts.append("</tbody></table>")
+    parts.append("</tbody></table></div>")
     if mx.get("note"):
         parts.append(f"<div class='sub' style='color:#5f6b7a;font-size:12px;margin-top:6px'>{esc(mx['note'])}</div>")
     return "".join(parts)

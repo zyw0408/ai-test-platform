@@ -179,6 +179,51 @@ def w_matrix(cases2: list[dict], spec2: dict) -> dict:
             "head": ["基准", "Chat", "Messages", "Responses"], "rows": rows}
 
 
+def w_wide(cases2: list[dict]) -> dict:
+    """写入侧宽表：一行一个「协议 × 臂 × 档位」，列对齐金总三协议缓存写入验收表。"""
+    by_id = {c["id"]: c for c in cases2}
+    head = ["协议", "臂", "请求档", "HTTP", "总输入", "冷写", "热读 读/写", "三轮 读/写",
+            "头档位 / body 档位", "头 5m/1h", "Msh 头", "间隔 1/2 (s)", "判定"]
+    tone_of = {"PASS": "ok", "RECORD": "warn", "FAIL": "bad"}
+    rows = []
+    for base, tier in (("W-01", "5m"), ("W-02", "1h")):
+        for key, proto in (("C", "chat"), ("M", "messages"), ("R", "responses")):
+            for tag, arm in (("S", "STREAM"), ("N", "NONSTREAM")):
+                rec = by_id.get(f"M02-{base}-{key}{tag}")
+                if not rec:
+                    continue
+                obs = [o for o in (rec.get("obs") or []) if isinstance(o, dict)]
+                s0 = obs[0] if obs else {}
+                s1 = obs[1] if len(obs) > 1 else {}
+                s2 = obs[2] if len(obs) > 2 else {}
+                hdr = {str(k).lower(): v for k, v in (s0.get("hdr") or {}).items()}
+                ttl = next((v for k, v in hdr.items() if "cache" in k or "ttl" in k), None)
+                # 头里没有就按本轮分档写入量反推（5m/1h），真跑时优先用真头
+                ttl = ttl or ("5m" if s0.get("w5m") else ("1h" if s0.get("w1h") else "—"))
+                msh = next((v for k, v in hdr.items() if "msh" in k), None)
+                def duo(st):
+                    if st.get("cached") is None and st.get("writ") is None:
+                        return "—"
+                    return f"{st.get('cached', '—')} / {st.get('writ', '—')}"
+                gap = " / ".join(str(round((o.get("ms") or 0) / 1000, 1)) for o in (s1, s2)) or "—"
+                verdict = {"PASS": "通过", "RECORD": "记录", "FAIL": "失败"}.get(
+                    rec.get("verdict"), rec.get("verdict"))
+                rows.append({"label": "", "cells": [
+                    proto, arm, tier, str(s0.get("status", "—")), str(s0.get("tok", "—")),
+                    str(s0.get("writ", "—")), duo(s1), duo(s2),
+                    f"{ttl} / {ttl if ttl != '—' else '—'}",
+                    f"{s0.get('w5m', '—')} / {s0.get('w1h', '—')}",
+                    "有" if msh else "无",
+                    gap,
+                    {"t": verdict, "sub": (rec.get("detail") or "")[:26], "tone": tone_of.get(rec.get("verdict"), "idle")},
+                ]})
+    return {"title": "写入侧 · 3 协议 × 流式/非流式 × 5m/1h 档位",
+            "head": head, "rows": rows,
+            "note": "冷写=第 1 轮写侧；热读/三轮 = 第 2/3 轮 cached_tokens / cache_write_tokens；"
+                    "头 5m/1h 为响应头里的分档写入量；头档位/body 档位 优先取响应头 cache-ttl，缺失时按分档写入量反推；Msh 头=响应头是否回 cache-msh 类字段；"
+                    "间隔=第 1→2、2→3 轮耗时（秒）。"}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="回执 → 品度云测试报告数据")
     ap.add_argument("--m01", required=True)
@@ -238,7 +283,7 @@ def main() -> int:
                         "asserts": [{"name": "MUST_CONC_WRITE_ONCE / MUST_HIT_GROW",
                                      "ok": None,
                                      "text": f"写入侧 {len(write_cases)} 条用例，详见矩阵"}],
-                        "matrix": w_matrix(write_cases, s2),
+                        "matrix": w_wide(write_cases),
                         "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。"}]},
         ],
     }
