@@ -287,6 +287,12 @@ for proto, tag in (("chat", "C"), ("messages", "M"), ("responses", "R")):
                        patch={"cache_control": {"type": "ephemeral", "ttl": "30M"}})],
                  prefix_tokens=300)
 
+# W8 并发抢写（旧脚本 CACHE-WRITE-01 的 conc=8）：8 路同时冷写只该落 1 份
+    case(f"M02-W-08-{tag}N", proto, "P0", "MUST_CONC_WRITE_ONCE",
+         f"{proto} 非流式 8 路并发抢写：冷写只落 1 份，命中轮不再写",
+         [dict(label="cold8", conc=8), dict(label="hit8", conc=8)],
+         prefix_tokens=300, patch=w_patch(proto, "5m"))
+
 def main() -> int:
     spec = {
         "_comment": "模块 02 上下文缓存用例表。生成器 ci/build_m02_cases.py，勿手改。"
@@ -311,6 +317,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
 

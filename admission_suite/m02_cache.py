@@ -48,7 +48,7 @@ RULES = {"MUST_200", "MUST_400", "MUST_COLD_MISS", "MUST_CACHE_HIT",
          # 写入侧：命中量(cached)管「读」，这五条管「写」——写入量、写后不重写、写按块、档位证据、多轮增量
          "MUST_WRITE_COLD", "MUST_NO_REWRITE", "MUST_WRITE_BLOCK",
          "MUST_WRITE_1H", "MUST_WRITE_5M", "MUST_WRITE_DELTA",
-                  "MUST_SWITCH_HIT", "MUST_400_NAMED", "MUST_LENIENT_WRITE",
+                  "MUST_SWITCH_HIT", "MUST_400_NAMED", "MUST_LENIENT_WRITE", "MUST_CONC_WRITE_ONCE",
          # 流式：写入字段在流里到底给不给
          "MUST_STREAM_WRITE"}
 
@@ -552,7 +552,25 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
         if w <= 0:
             return "RECORD", f"全部 200 但末轮写入 0，测不到降级后是否仍写｜{line}"
         return "PASS", f"{len(obs)} 个边界值全部 200，末轮仍写入 {w}（降级后照常写）｜{line}"
-    # RECORD：能跑就给记录，5xx 仍算记录（基础设施问题不该判渠道违规）
+    if rule == "MUST_CONC_WRITE_ONCE":
+        first, last = obs[0], obs[-1]
+        n = first.get("n") or 1
+        if n < 2:
+            return "FAIL", f"第一步没有并发（n={n}），测不到抢占｜{line}"
+        bad = [s for s in (first.get("samples") or []) if s.get("status") != 200]
+        if bad:
+            return "FAIL", f"{n} 路并发冷写有 {len(bad)} 路非 200｜{line}"
+        wn = first.get("writeN") or 0
+        if wn == 0:
+            return "FAIL", f"{n} 路并发冷写没有任何一路写入（缓存根本没开？）｜{line}"
+        if (last.get("writeN") or 0) > 0:
+            return "FAIL", (f"{n} 路并发：冷写 {wn} 份，但末轮仍写入 "
+                            f"{last['writeN']} 路（命中轮重复计费）｜{line}")
+        if wn > 1:
+            return "RECORD", (f"{n} 路并发冷写写成 {wn} 份（共享前缀被拆分，"
+                              f"按官方应只有 1 份）｜{line}")
+        return "PASS", (f"{n} 路并发冷写只落 1 份，其余 {n - 1} 路命中；"
+                        f"末轮 {n} 路全部命中且不再写｜{line}")    # RECORD：能跑就给记录，5xx 仍算记录（基础设施问题不该判渠道违规）
     codes = sorted({o["status"] for o in obs})
     extra = ""
     if any(500 <= c < 600 for c in codes):
@@ -603,13 +621,50 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
     return o
 
 
+def run_step_concurrent(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
+                        max_tokens: int, n: int) -> dict:
+    """同一步并发打 n 路（旧脚本的 conc=8）：验证「并发冷写只写一份」。"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=n) as ex:
+        futs = [ex.submit(run_step, ctx, spec, case, dict(step), timeout, max_tokens)
+                for _ in range(n)]
+        samples = []
+        for f in futs:
+            try:
+                samples.append(f.result())
+            except Exception as e:                      # 单路失败不拖垮整组
+                samples.append({"label": step.get("label"), "status": 0,
+                                "err": f"{type(e).__name__}: {e}", "ms": 0})
+
+    ok = [s for s in samples if s.get("status") == 200]
+    writes = [s.get("writ") or 0 for s in samples]
+    reads = [s.get("cached") or 0 for s in samples]
+    o = dict(step)
+    o.update(status=(200 if ok else samples[0].get("status", 0)),
+             n=n, samples=samples,
+             writeN=sum(1 for w in writes if w > 0),
+             readN=sum(1 for r in reads if r > 0),
+             writ=max(writes or [0]), cached=max(reads or [0]),
+             w5m=max([s.get("w5m") or 0 for s in samples] or [0]),
+             w1h=max([s.get("w1h") or 0 for s in samples] or [0]),
+             tok=max([s.get("tok") or 0 for s in samples] or [0]),
+             ms=max([s.get("ms") or 0 for s in samples] or [0]),
+             text=" ｜ ".join(f"{s.get('status')}/写{s.get('writ')}/读{s.get('cached')}"
+                              for s in samples))
+    return o
+
 def run_case(ctx: C.Ctx, spec: dict, case: dict, timeout: int,
              max_tokens: int = 0) -> tuple[str, str, list]:
     steps = case.get("steps") or [{"label": "one"}]
     obs = []
     try:
         for st in steps:
-            o = run_step(ctx, spec, case, st, timeout, max_tokens)
+            n = int(st.get("conc") or 1)
+            if n > 1:
+                o = run_step_concurrent(ctx, spec, case, st, timeout, max_tokens, n)
+            else:
+                o = run_step(ctx, spec, case, st, timeout, max_tokens)
             obs.append(o)
             if o["status"] >= 500:
                 break
@@ -634,11 +689,12 @@ def selftest_extra(spec: dict) -> list[str]:
             fails.append(f"{c['id']} 判据未知 {c['rule']}")
         if c["rule"] in ("MUST_CACHE_HIT", "MUST_HIT_FASTER", "MUST_BLOCK_256",
                          "MUST_BLOCK_ALIGNED", "MUST_MISS_AFTER_EDIT",
-                         "MUST_HIT_GROW", "MUST_NO_REWRITE", "MUST_WRITE_DELTA") \
+                         "MUST_HIT_GROW", "MUST_NO_REWRITE", "MUST_WRITE_DELTA",
+                         "MUST_CONC_WRITE_ONCE") \
                 and len(c.get("steps") or []) < 2:
             fails.append(f"{c['id']} 命中类判据必须至少两步")
         if c["rule"] in ("MUST_CACHE_HIT", "MUST_BLOCK_256", "MUST_BLOCK_ALIGNED",
-                         "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW") \
+                         "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW", "MUST_CONC_WRITE_ONCE") \
                 and not (c.get("prefix_chars") or c.get("prefix_tokens")):
             fails.append(f"{c['id']} 命中类判据需要足够长的前缀（prefix_tokens）")
         for st in c.get("steps") or []:
@@ -714,6 +770,13 @@ def selftest_extra(spec: dict) -> list[str]:
                               {"status": 200, "cached": 256, "writ": 256, "tok": 700, "ms": 1}], "PASS"),
         ("MUST_WRITE_DELTA", [{"status": 200, "cached": 0, "writ": 256, "tok": 460, "ms": 1},
                               {"status": 200, "cached": 256, "writ": 700, "tok": 700, "ms": 1}], "RECORD"),
+        # 并发抢写：8 路冷写只该落 1 份；命中轮不许再写
+        ("MUST_CONC_WRITE_ONCE", [{"status": 200, "n": 8, "writeN": 1, "samples": [{"status": 200}] * 8},
+                                  {"status": 200, "n": 8, "writeN": 0}], "PASS"),
+        ("MUST_CONC_WRITE_ONCE", [{"status": 200, "n": 8, "writeN": 3, "samples": [{"status": 200}] * 8},
+                                  {"status": 200, "n": 8, "writeN": 0}], "RECORD"),
+        ("MUST_CONC_WRITE_ONCE", [{"status": 200, "n": 8, "writeN": 1, "samples": [{"status": 200}] * 8},
+                                  {"status": 200, "n": 8, "writeN": 2}], "FAIL"),
         ("RECORD", [{"status": 404, "cached": None, "ms": 1}], "RECORD"),
     ]
     for rule, obs, want in F:
@@ -800,7 +863,8 @@ def main(argv=None) -> int:
                "seconds": round(time.time() - t0, 2)}
         if obs:
             rec["obs"] = [{k: o.get(k) for k in ("label", "status", "cached", "tok",
-                                                 "writ", "w5m", "w1h", "ms", "req_bytes")}
+                                                 "writ", "w5m", "w1h", "ms", "req_bytes",
+                                                 "n", "writeN", "readN")}
                           for o in obs]
         results.append(rec)
         mark = {"PASS": "✓", "FAIL": "✗", "RECORD": "·", "ERROR": "!"}.get(verdict, "?")
@@ -826,6 +890,9 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+
 
 
 

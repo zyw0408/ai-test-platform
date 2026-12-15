@@ -1458,6 +1458,31 @@
    "prefix_tokens": 300
   },
   {
+   "id": "M02-W-08-CN",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CONC_WRITE_ONCE",
+   "title": "chat 非流式 8 路并发抢写：冷写只落 1 份，命中轮不再写",
+   "steps": [
+    {
+     "label": "cold8",
+     "conc": 8
+    },
+    {
+     "label": "hit8",
+     "conc": 8
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
    "id": "M02-W-01-MN",
    "proto": "messages",
    "model": "all",
@@ -1738,6 +1763,32 @@
     }
    ],
    "prefix_tokens": 300
+  },
+  {
+   "id": "M02-W-08-MN",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CONC_WRITE_ONCE",
+   "title": "messages 非流式 8 路并发抢写：冷写只落 1 份，命中轮不再写",
+   "steps": [
+    {
+     "label": "cold8",
+     "conc": 8
+    },
+    {
+     "label": "hit8",
+     "conc": 8
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "cache_control": {
+     "type": "ephemeral",
+     "ttl": "5m",
+     "mode": "implicit"
+    }
+   }
   },
   {
    "id": "M02-W-01-RN",
@@ -2144,6 +2195,31 @@
     }
    ],
    "prefix_tokens": 300
+  },
+  {
+   "id": "M02-W-08-RN",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CONC_WRITE_ONCE",
+   "title": "responses 非流式 8 路并发抢写：冷写只落 1 份，命中轮不再写",
+   "steps": [
+    {
+     "label": "cold8",
+     "conc": 8
+    },
+    {
+     "label": "hit8",
+     "conc": 8
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
   }
  ]
 }

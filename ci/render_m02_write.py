@@ -27,6 +27,7 @@ BASES = OrderedDict([
     ("W-05", ("宽容降级", "ttl=\"\" / 30m / mode=null / ttl=null → 200 且照常写入")),
     ("W-06", ("多轮增量", "第二轮只写新增部分，writ < 输入 token")),
     ("W-07", ("messages 静默接受", "cache_control 非法值官方吞掉仍 200")),
+    ("W-08", ("8 路并发抢写", "同时冷写只该落 1 份，命中轮不再写（旧脚本 conc=8）")),
 ])
 
 PROTOS = [("chat", "Chat"), ("messages", "Messages"), ("responses", "Responses")]
@@ -57,7 +58,12 @@ def cell(rec: dict | None) -> str:
     v = rec.get("verdict", "SKIP")
     obs = rec.get("obs") or []
     bits = []
-    if obs:
+    if obs and (obs[0].get("n") or 1) > 1:          # 并发步骤：看「几路写了几份」
+        first, last = obs[0], obs[-1]
+        bits.append(f"{first['n']}路 写{first.get('writeN')}/读{first.get('readN')}")
+        if len(obs) > 1:
+            bits.append(f"→写{last.get('writeN')}/读{last.get('readN')}")
+    elif obs:
         first, last = obs[0], obs[-1]
         if first.get("status") not in (200, None):
             bits.append(f"首{fist_status(first)}")
@@ -88,6 +94,11 @@ def detail_row(rec: dict) -> str:
         c = o.get("cached")
         parts = [f'<b>{esc(o.get("label"))}</b>',
                  f'<span class="s">{esc(o.get("status"))}</span>']
+        if (o.get("n") or 1) > 1:                   # 并发步：几路写了几份、几路命中
+            parts.append(f'{o["n"]}路 写<b class="cw">{esc(o.get("writeN"))}</b>'
+                         f'/读<b class="cr">{esc(o.get("readN"))}</b>')
+            steps.append('<span class="step">' + " ".join(parts) + "</span>")
+            continue
         if w is not None:
             parts.append(f'写<b class="cw">{esc(w)}</b>')
         if c is not None:
