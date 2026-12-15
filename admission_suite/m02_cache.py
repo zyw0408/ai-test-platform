@@ -43,7 +43,15 @@ SMALL_PNG = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDw
              "IQAAAABJRU5ErkJggg==")
 
 RULES = {"MUST_200", "MUST_400", "MUST_COLD_MISS", "MUST_CACHE_HIT",
-         "MUST_HIT_FASTER", "MUST_TEXT_OK", "RECORD"}
+         "MUST_HIT_FASTER", "MUST_TEXT_OK", "RECORD",
+         "MUST_BLOCK_256", "MUST_BLOCK_ALIGNED", "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW"}
+
+BLOCK = 256          # 官方缓存块大小：一次写入/命中按 256 token 一块计
+TOK2CH = 1.5         # prefix_tokens → 字符的保守折算（1 token ≈ 1.5 汉字）
+
+# 每轮运行换一个盐：本轮的「首次请求」在真实渠道上也必然是冷启动，
+# 否则同一脚本连跑两次，第二轮全部变成命中，测不出「首次不该命中」
+RUN_SALT = time.strftime("%m%d%H%M%S")
 
 
 # ── 用例装载 ────────────────────────────────────────────────────────────────
@@ -61,10 +69,10 @@ def filler(n: int) -> str:
 
 
 def case_sort_key(cid: str) -> tuple:
-    """测试项（C1..C5/X）→ 用例号。"""
+    """测试项（A 粒度 / B 变体 / C 多轮 / D 非法 / E 隔离）→ 用例号。"""
     body = cid.split("-", 1)[-1]
     grp = body[0]
-    order = {"C": 0, "T": 1, "I": 2, "X": 3}
+    order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
     try:
         num = int("".join(ch for ch in body if ch.isdigit()))
     except ValueError:
@@ -81,12 +89,15 @@ def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
 
     prompt_key = step.get("prompt") or case.get("prompt") or "echo"
     prompt = prompts[prompt_key]
-    n = case.get("prefix_chars") or 0
+    n = case.get("prefix_chars") or int((case.get("prefix_tokens") or 0) * TOK2CH)
     if n:
-        head = filler(n)
+        # 每例前缀带自己的编号：用例之间互不串味，否则 A 组预热的块会被 C 组当成"首轮就命中"
+        head = f"【{case['id']}-{RUN_SALT}】" + filler(n)
         if step.get("mutate_middle"):
             mid = len(head) // 2
             head = head[:mid] + "【已被改写】" + head[mid + 6:]
+        if step.get("mutate_head"):
+            head = "【首字被改】" + head[6:]
         prompt = head + "\n\n" + prompt
 
     base = json.loads(json.dumps(pdef["base"], ensure_ascii=False))
@@ -101,16 +112,31 @@ def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
     if step.get("patch"):
         base.update(json.loads(json.dumps(step["patch"], ensure_ascii=False)))
 
+    # responses 统一用条目列表：字符串与列表混用会让多轮的前缀对不上，测出来的是构造差异
+    if proto == "responses" and isinstance(base.get("input"), str):
+        base["input"] = [{"role": "user",
+                          "content": [{"type": "input_text", "text": base["input"]}]}]
+
     # 追加型步骤：前缀不动，只在尾部加东西
-    if step.get("append_user"):
-        base.setdefault("messages", []).append({"role": "user", "content": step["append_user"]})
-    if step.get("append_system"):
-        base.setdefault("messages", []).append({"role": "system", "content": step["append_system"]})
-    if step.get("append_history"):
-        base.setdefault("messages", []).extend([
-            {"role": "assistant", "content": "收到，这是上一轮的回答。"},
-            {"role": "user", "content": "那第一个数字是多少？"},
-        ])
+    if step.get("append_user") or step.get("append_system") or step.get("append_history"):
+        if proto == "responses":
+            # responses 的 input 是字符串时要先转成条目列表，否则历史加不进去（会被服务端忽略）
+            cur = base.get("input")
+            if isinstance(cur, str):
+                base["input"] = [{"role": "user",
+                                  "content": [{"type": "input_text", "text": cur}]}]
+            items = base["input"]
+        else:
+            items = base.setdefault("messages", [])
+        if step.get("append_user"):
+            items.append({"role": "user", "content": step["append_user"]})
+        if step.get("append_system"):
+            items.append({"role": "system", "content": step["append_system"]})
+        if step.get("append_history"):
+            items.extend([
+                {"role": "assistant", "content": "收到，这是上一轮的回答。"},
+                {"role": "user", "content": "那第一个数字是多少？"},
+            ])
 
     if base.pop("vision_placeholder", False):
         if proto == "chat":
@@ -158,6 +184,16 @@ def cached_of(payload, proto: str) -> int | None:
     return u.get("cache_read_input_tokens")
 
 
+def tokens_of(payload, proto: str) -> int | None:
+    """本次请求的输入 token 数（用来核对 256 块是否成立）。"""
+    if not isinstance(payload, dict):
+        return None
+    u = payload.get("usage") or {}
+    if proto == "chat":
+        return u.get("prompt_tokens")
+    return u.get("input_tokens")
+
+
 def text_of(payload, proto: str) -> str:
     if not isinstance(payload, dict):
         return ""
@@ -176,14 +212,18 @@ def text_of(payload, proto: str) -> str:
     return "".join(parts)
 
 
-def stream_cached(events) -> tuple[int | None, str]:
-    """从 SSE 事件流里取缓存计数与正文；兼容 chat / messages / responses 三种流。"""
-    cached, text = None, []
+def stream_cached(events) -> tuple[int | None, str, int | None]:
+    """从 SSE 事件流里取缓存计数、正文与输入 token；兼容 chat / messages / responses 三种流。"""
+    cached, text, tok = None, [], None
     for data in events:
         if not isinstance(data, dict):
             continue
         u = data.get("usage") or {}
         det = u.get("prompt_tokens_details") or {}
+        if u.get("prompt_tokens") is not None:
+            tok = u["prompt_tokens"]
+        if u.get("input_tokens") is not None:
+            tok = u["input_tokens"]
         if det.get("cached_tokens") is not None:
             cached = det["cached_tokens"]
         if u.get("cache_read_input_tokens") is not None:
@@ -198,15 +238,25 @@ def stream_cached(events) -> tuple[int | None, str]:
             if isinstance(resp, dict):
                 ru = resp.get("usage") or {}
                 rdet = ru.get("input_tokens_details") or {}
+                if ru.get("input_tokens") is not None:
+                    tok = ru["input_tokens"]
                 if rdet.get("cached_tokens") is not None:
                     cached = rdet["cached_tokens"]
                 text.append(text_of(resp, "responses"))
-        # messages 流：content_block_delta 里是文本增量
+        # messages 流：message_start 里带 usage（含 cache_read_input_tokens），
+        # content_block_delta 里是文本增量
+        if data.get("type") == "message_start":
+            m = data.get("message") or {}
+            mu = m.get("usage") or {}
+            if mu.get("input_tokens") is not None:
+                tok = mu["input_tokens"]
+            if mu.get("cache_read_input_tokens") is not None:
+                cached = mu["cache_read_input_tokens"]
         if data.get("type") == "content_block_delta":
             d = data.get("delta") or {}
             if d.get("text"):
                 text.append(d["text"])
-    return cached, "".join(text)
+    return cached, "".join(text), tok
 
 
 # ── 判定 ────────────────────────────────────────────────────────────────────
@@ -216,7 +266,8 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
     o0 = obs[0]
     line = " ｜ ".join(
         f"{o.get('label') or f'#{i}'}: {o['status']}"
-        f" cached={o.get('cached')} {o.get('ms')}ms" for i, o in enumerate(obs))
+        f" tok={o.get('tok')} cached={o.get('cached')} {o.get('ms')}ms"
+        for i, o in enumerate(obs))
 
     if rule == "MUST_400":
         bad = [o for o in obs if o["status"] not in (400, 422) and not (400 <= o["status"] < 500)]
@@ -258,6 +309,47 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
             return "FAIL", f"正文为空｜{line}"
         return "PASS", f"正文完整 {len(last['text'])} 字｜{line}"
 
+    if rule in ("MUST_BLOCK_256", "MUST_BLOCK_ALIGNED"):
+        hit = obs[-1]
+        if hit["status"] != 200:
+            return "FAIL", f"末次 {hit['status']}｜{line}"
+        c = hit.get("cached") or 0
+        tok = hit.get("tok")
+        if c == 0:
+            return "FAIL", f"未命中 cached=0（输入 {tok} token）｜{line}"
+        if rule == "MUST_BLOCK_256":
+            if c == BLOCK:
+                return "PASS", f"命中 {c} = 1 × 256（输入 {tok} token）｜{line}"
+            if c % BLOCK == 0:
+                return "RECORD", (f"命中 {c} = {c // BLOCK} × 256：仍是 256 体系，"
+                                  f"但不止一块（输入 {tok} token）｜{line}")
+            return "FAIL", f"命中 {c} 不是 256 整数倍：块粒度不是 256（输入 {tok} token）｜{line}"
+        if c % BLOCK:
+            return "RECORD", f"命中 {c} 不是 256 整数倍（小块存在）｜{line}"
+        return "PASS", f"命中 {c} = {c // BLOCK} × 256（输入 {tok} token）｜{line}"
+
+    if rule == "MUST_MISS_AFTER_EDIT":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"末次 {last['status']}｜{line}"
+        c = last.get("cached") or 0
+        if c > 0:
+            return "FAIL", f"改了前段仍命中 cached={c}：缓存没有按字节失效｜{line}"
+        return "PASS", f"改写后未命中 cached=0（正确失效）｜{line}"
+
+    if rule == "MUST_HIT_GROW":
+        if obs[0].get("cached"):
+            return "FAIL", f"首轮就命中 cached={obs[0]['cached']}｜{line}"
+        vals = [(o.get("cached") or 0) for o in obs[1:]]
+        if not any(v > 0 for v in vals):
+            return "FAIL", f"多轮全程未命中 {vals}｜{line}"
+        if 0 in vals:
+            first0 = vals.index(0) + 2
+            return "FAIL", f"第 {first0} 轮掉回 0，多轮没有累积 {vals}｜{line}"
+        if any(b < a for a, b in zip(vals, vals[1:])):
+            return "RECORD", f"命中值有回落 {vals}（可能每轮重写缓存）｜{line}"
+        return "PASS", f"多轮累积命中 {vals}（输入 {obs[-1].get('tok')} token）｜{line}"
+
     # RECORD：能跑就给记录，5xx 仍算记录（基础设施问题不该判渠道违规）
     codes = sorted({o["status"] for o in obs})
     extra = ""
@@ -285,11 +377,11 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
     path, payload = build_payload(spec, case, step, ctx.model, max_tokens)
     t0 = time.time()
     if case.get("stream"):
-        if case["proto"] != "chat":
-            raise C.CaseFail("当前只支持 chat 流式的缓存记账")
-        payload.setdefault("stream_options", {"include_usage": True})
+        if case["proto"] == "chat":
+            payload.setdefault("stream_options", {"include_usage": True})
+        payload["stream"] = True
         events, meta = C.stream_sse(ctx, path, payload, max_events=6000)
-        cached, text = stream_cached(events)
+        cached, text, tok = stream_cached(events)
         status = meta.get("status") or 0
         ms = int((time.time() - t0) * 1000)
         raw = text
@@ -297,9 +389,10 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
         status, body = C.post_json(ctx, path, payload, timeout)
         ms = int((time.time() - t0) * 1000)
         cached = cached_of(body, case["proto"])
+        tok = tokens_of(body, case["proto"])
         text = text_of(body, case["proto"])
         raw = text if status == 200 else str(body)[:220]
-    o.update(status=status, cached=cached, ms=ms, text=raw,
+    o.update(status=status, cached=cached, tok=tok, ms=ms, text=raw,
              req_bytes=len(json.dumps(payload, ensure_ascii=False)))
     return o
 
@@ -333,10 +426,14 @@ def selftest_extra(spec: dict) -> list[str]:
             fails.append(f"{c['id']} 协议未知 {c['proto']}")
         if c["rule"] not in RULES:
             fails.append(f"{c['id']} 判据未知 {c['rule']}")
-        if c["rule"] in ("MUST_CACHE_HIT", "MUST_HIT_FASTER") and len(c.get("steps") or []) < 2:
+        if c["rule"] in ("MUST_CACHE_HIT", "MUST_HIT_FASTER", "MUST_BLOCK_256",
+                         "MUST_BLOCK_ALIGNED", "MUST_MISS_AFTER_EDIT",
+                         "MUST_HIT_GROW") and len(c.get("steps") or []) < 2:
             fails.append(f"{c['id']} 命中类判据必须至少两步")
-        if c["rule"] == "MUST_CACHE_HIT" and not c.get("prefix_chars"):
-            fails.append(f"{c['id']} 命中类判据建议生成足够长的前缀")
+        if c["rule"] in ("MUST_CACHE_HIT", "MUST_BLOCK_256", "MUST_BLOCK_ALIGNED",
+                         "MUST_MISS_AFTER_EDIT", "MUST_HIT_GROW") \
+                and not (c.get("prefix_chars") or c.get("prefix_tokens")):
+            fails.append(f"{c['id']} 命中类判据需要足够长的前缀（prefix_tokens）")
         for st in c.get("steps") or []:
             if st.get("model") and c["proto"] == "messages":
                 fails.append(f"{c['id']} messages 暂不支持逐步换模型")
@@ -357,6 +454,34 @@ def selftest_extra(spec: dict) -> list[str]:
                              {"status": 200, "cached": 6400, "ms": 400}], "RECORD"),
         ("MUST_TEXT_OK", [{"status": 200, "text": "好的", "ms": 1}], "PASS"),
         ("MUST_TEXT_OK", [{"status": 200, "text": "  ", "ms": 1}], "FAIL"),
+        # 256 块：一块 / 多块 / 非整块 / 完全未命中
+        ("MUST_BLOCK_256", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                            {"status": 200, "cached": 256, "tok": 460, "ms": 1}], "PASS"),
+        ("MUST_BLOCK_256", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                            {"status": 200, "cached": 512, "tok": 800, "ms": 1}], "RECORD"),
+        ("MUST_BLOCK_256", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                            {"status": 200, "cached": 300, "tok": 460, "ms": 1}], "FAIL"),
+        ("MUST_BLOCK_ALIGNED", [{"status": 200, "cached": 0, "tok": 800, "ms": 1},
+                                {"status": 200, "cached": 512, "tok": 800, "ms": 1}], "PASS"),
+        ("MUST_BLOCK_ALIGNED", [{"status": 200, "cached": 0, "tok": 800, "ms": 1},
+                                {"status": 200, "cached": 200, "tok": 800, "ms": 1}], "RECORD"),
+        ("MUST_BLOCK_ALIGNED", [{"status": 200, "cached": 0, "tok": 800, "ms": 1},
+                                {"status": 200, "cached": 0, "tok": 800, "ms": 1}], "FAIL"),
+        # 改写前段应整体失效
+        ("MUST_MISS_AFTER_EDIT", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                                  {"status": 200, "cached": 0, "tok": 460, "ms": 1}], "PASS"),
+        ("MUST_MISS_AFTER_EDIT", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                                  {"status": 200, "cached": 256, "tok": 460, "ms": 1}], "FAIL"),
+        # 多轮累积
+        ("MUST_HIT_GROW", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                           {"status": 200, "cached": 256, "tok": 520, "ms": 1},
+                           {"status": 200, "cached": 512, "tok": 600, "ms": 1}], "PASS"),
+        ("MUST_HIT_GROW", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                           {"status": 200, "cached": 256, "tok": 520, "ms": 1},
+                           {"status": 200, "cached": 0, "tok": 600, "ms": 1}], "FAIL"),
+        ("MUST_HIT_GROW", [{"status": 200, "cached": 0, "tok": 460, "ms": 1},
+                           {"status": 200, "cached": 512, "tok": 520, "ms": 1},
+                           {"status": 200, "cached": 256, "tok": 600, "ms": 1}], "RECORD"),
         ("RECORD", [{"status": 404, "cached": None, "ms": 1}], "RECORD"),
     ]
     for rule, obs, want in F:
@@ -392,7 +517,7 @@ def main(argv=None) -> int:
         for f in fails:
             print("FAIL", f)
         print(f"SELFTEST {'FAIL' if fails else 'PASS'}"
-              f"（{len(spec['cases'])} 条用例 · 判据夹具 12 组 · 命中字段夹具 4 组）")
+              f"（{len(spec['cases'])} 条用例 · 判据与命中字段夹具全通过）")
         return 1 if fails else 0
 
     ap = C.build_parser(__doc__.splitlines()[0])

@@ -21,21 +21,33 @@ ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "ci" / "cases" / "m02_cache.json"
 
 SECTIONS = OrderedDict([
-    ("C1", ("一、写入面 · 首次请求不该命中", "假命中会把旧内容当新答案返回，比不命中更危险")),
-    ("C2", ("二、命中面 · 同前缀第二次必须省", "命中率这个数字能不能信，全看这一组")),
-    ("C3", ("三、TTL · 官方只有 5m / 1h", "自编档位（30m/2h）说明渠道实现了自己的缓存层")),
-    ("C4", ("四、非法参数 · 放行未知字段就是自作主张", "mode/ttl 非官方取值、breakpoint 两处注入、类型错")),
-    ("C5", ("五、隔离与清除 · 官方无手动接口", "换模型不串味；无 DELETE/GET /caches")),
-    ("X", ("六、组合面 · 缓存 × 思考 / 工具 / 结构化 / 流式", "最常见的坏法：开了思考或工具后缓存静默失效")),
+    ("A", ("一、输入规模 · 300 token 下缓存是几块",
+           "只测三协议的块粒度：一块是不是 256、有没有零头小块")),
+    ("B", ("二、变体行为 · 动前缀的哪一段会失效",
+           "前缀不动换后缀 / 尾追 / 改中部 / 改首字 / 换模型 / 换工具 / 流式")),
+    ("C", ("三、多轮会话 · 历史是否逐轮累积",
+           "同一会话续问，cached 应逐轮不降；改写历史应整段失效")),
+    ("D", ("四、非法缓存参数 · 官方只认 implicit / 5m / 1h",
+           "自编档位、类型错、未实现参数 —— 放行一个就说明有私有缓存层")),
+    ("E", ("五、清除与横向影响",
+           "官方无 DELETE/GET /caches；max_tokens、json_schema 会不会打断命中")),
 ])
 
 RULE_CN = {
     "MUST_200": ("200 接受", "ok"),
+    "MUST_200_JSON": ("200 且 JSON", "ok"),
+    "MUST_200_THINK": ("200 且带思考", "ok"),
     "MUST_400": ("400 拒绝", "bad"),
     "MUST_COLD_MISS": ("首次不命中", "acc"),
+    "MUST_BLOCK_256": ("命中 1 × 256", "good"),
+    "MUST_BLOCK_ALIGNED": ("命中 256 对齐", "good"),
     "MUST_CACHE_HIT": ("必须命中", "good"),
+    "MUST_HIT_GROW": ("多轮累积", "good"),
+    "MUST_MISS_AFTER_EDIT": ("改写即失效", "acc"),
     "MUST_HIT_FASTER": ("命中且提速", "good"),
     "MUST_TEXT_OK": ("正文完整", "ok"),
+    "MUST_STATUS_SET": ("状态在集合内", "ok"),
+    "MUST_TOOL_NOT_TRUNCATED": ("工具参数完整", "ok"),
     "RECORD": ("只记录", "warn"),
 }
 VERDICT_CN = {"PASS": "通过", "FAIL": "失败", "RECORD": "记录", "ERROR": "异常", "SKIP": "未跑"}
@@ -46,8 +58,7 @@ def esc(s) -> str:
 
 
 def sec_of(cid: str) -> str:
-    body = cid.split("-", 1)[-1]
-    return body[0] if not body[0].isdigit() else body.rstrip("0123456789")
+    return (cid.split("-", 1)[-1] or "X")[0]
 
 
 def num_of(cid: str) -> int:
@@ -56,24 +67,13 @@ def num_of(cid: str) -> int:
 
 
 def sort_key(cid: str):
-    order = {"C1": 0, "C2": 1, "C3": 2, "C4": 3, "C5": 4, "X": 5}
-    return (order.get(sec_of(cid), 9), num_of(cid))
+    """测试项（A/B/C/D/E）→ 用例号 — 与脚本 case_sort_key 同一口径。"""
+    order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+    return (order.get(sec_of(cid), 9), num_of(cid), cid)
 
 
-def group_of_row(case: dict, seq: int) -> str:
-    """C1 写入(1-8) / C2 命中(9-18) / C3 TTL(19-26) / C4 非法(27-35) / C5 隔离(36-42) / X(43+)"""
-    n = num_of(case["id"])
-    if n <= 8:
-        return "C1"
-    if n <= 18:
-        return "C2"
-    if n <= 26:
-        return "C3"
-    if n <= 35:
-        return "C4"
-    if n <= 42:
-        return "C5"
-    return "X"
+def group_of_row(case: dict, seq: int = 0) -> str:
+    return sec_of(case["id"])
 
 
 def obs_html(rec: dict) -> str:
@@ -82,13 +82,18 @@ def obs_html(rec: dict) -> str:
         label = o.get("label") or f"#{i}"
         status = o.get("status")
         cached = o.get("cached")
+        tok = o.get("tok")
         ms = o.get("ms")
         cls = "ok" if status == 200 else ("ng" if status and status >= 400 else "muted")
         cached_txt = "—" if cached is None else f"{cached}"
         hit = " chit" if (isinstance(cached, int) and cached > 0) else ""
+        blk = ""
+        if isinstance(cached, int) and cached > 0:
+            blk = f'<span class="blk">{cached / 256:.2f} 块</span>'
+        tok_txt = "" if tok is None else f' · in <b>{esc(tok)}</b>'
         out.append(f'<span class="step {cls}">{esc(label)} <b>{esc(status)}</b>'
-                   f' · cached <b class="c{esc(cached_txt)}{hit}">{esc(cached_txt)}</b>'
-                   f' · {esc(ms)}ms</span>')
+                   f' · cached <b class="c{esc(cached_txt)}{hit}">{esc(cached_txt)}</b>{blk}'
+                   f'{tok_txt} · {esc(ms)}ms</span>')
     return "".join(out)
 
 
@@ -140,11 +145,16 @@ def render(spec: dict, result: dict | None = None) -> str:
                 detail = f'<div class="d">{esc(r["detail"])}</div>' + detail
             steps = len(c.get("steps") or [{}])
             prefix = c.get("prefix_chars") or 0
+            ptok = c.get("prefix_tokens")
             extra = []
-            if prefix:
+            if ptok:
+                extra.append(f"前缀约 {ptok} token")
+            elif prefix:
                 extra.append(f"前缀 {prefix} 字")
             if c.get("stream"):
                 extra.append("流式")
+            if c.get("mutate_head"):
+                extra.append("改首字")
             extra_txt = " · ".join(extra)
             rows.append(
                 f'<tr class="r-{v.lower()}">'
@@ -221,6 +231,7 @@ def render(spec: dict, result: dict | None = None) -> str:
           background:#161b22; border:1px solid var(--line); }}
   .step.ok b {{ color:#7ee787; }} .step.ng b {{ color:#ff7b72; }}
   .step b.c0 {{ color:var(--dim); }} .step b.chit {{ color:var(--good); }}
+  .blk {{ color:#d2a8ff; font-size:10.5px; margin-left:4px; }}
   .mono {{ font-family:Consolas,monospace; }}
   .foot {{ padding:0 32px 40px; color:var(--dim); font-size:12px; }}
   .foot h3 {{ font-size:12.5px; color:var(--fg); margin:18px 0 6px; }}
@@ -228,7 +239,7 @@ def render(spec: dict, result: dict | None = None) -> str:
   .foot li {{ margin:3px 0; }}
 </style></head><body>
 <header>
-  <h1>模块 02 · 上下文缓存（写入 / 命中 / TTL / 非法参数 / 隔离 / 组合）</h1>
+  <h1>模块 02 · 上下文缓存（块粒度 256 / 变体行为 / 多轮 / 非法参数）</h1>
   <div class="meta">
     渠道 <b>{esc(base_url)}</b> ｜ 模型 <b>{esc(model)}</b> ｜ 时间 <b>{esc(when)}</b>
     ｜ 用例 <b>{total}</b> 条 / <b>{reqs}</b> 请求 ｜ {esc(lv_html)}
@@ -247,6 +258,7 @@ def render(spec: dict, result: dict | None = None) -> str:
   <ul>{rule_html}</ul>
   <h3>口径来源</h3>
   <ul>
+    <li>块粒度：官方口径为 <span class="mono">256 token</span> 一块（不足一块不可命中）。A 组把输入压在 ≈300 token，只验证"一块是不是 256、有没有零头"。</li>
     <li>mode 只认 <span class="mono">implicit</span>；ttl 只认 <span class="mono">5m</span> / <span class="mono">1h</span>；<span class="mono">prompt_cache_breakpoint</span> 属未实现参数，注入应 400。</li>
     <li>命中记账：Chat <span class="mono">prompt_tokens_details.cached_tokens</span>；Responses <span class="mono">input_tokens_details.cached_tokens</span>；Messages <span class="mono">cache_read_input_tokens</span>。</li>
     <li>官方无 <span class="mono">DELETE /caches</span>、<span class="mono">GET /caches</span>；缓存按 org 隔离、不跨模型共享。</li>

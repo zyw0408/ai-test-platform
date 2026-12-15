@@ -1,1183 +1,1065 @@
 {
-  "_comment": "模块 02 · 上下文缓存。官方口径：mode 仅 implicit、ttl 仅 5m/1h、prompt_cache_breakpoint 应 400、org 粒度隔离且无手动清除接口。命中判据取 usage.cached_tokens（chat/responses）或 cache_read_input_tokens（messages）。",
-  "version": 1,
-  "prompts": {
-    "echo": "请用一句话确认收到这段上下文，并说出里面最后一个数字。",
-    "algo": "9.9 和 9.11 哪个大？先简短推理，再给结论。",
-    "json": "只输出 JSON：{\"city\":\"杭州\",\"temp_c\":21}，不要任何解释。",
-    "tool": "3.3 和 9.9 哪个大？用 compare_numbers 工具比一比，再告诉我结论。"
+ "_comment": "模块 02 上下文缓存用例表。生成器 ci/build_m02_cases.py，勿手改。prefix_tokens 会被折算成字符（1 token ≈ 1.5 汉字），真实 prompt_tokens 以响应为准。",
+ "version": 3,
+ "generated": "2026-12-15",
+ "prompts": {
+  "echo": "请用一句话确认收到这段上下文，并说出里面最后一个数字。",
+  "algo": "9.9 和 9.11 哪个大？先简短推理，再给结论。",
+  "json": "只输出 JSON：{\"city\":\"杭州\",\"temp_c\":21}，不要任何解释。",
+  "tool": "3.3 和 9.9 哪个大？用 compare_numbers 工具比一比，再告诉我结论。",
+  "short": "答案是？"
+ },
+ "protocols": {
+  "chat": {
+   "path": "/chat/completions",
+   "base": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "{{prompt}}"
+     }
+    ]
+   }
   },
-  "protocols": {
-    "chat": {
-      "path": "/chat/completions",
-      "base": {
-        "messages": [
-          {
-            "role": "user",
-            "content": "{{prompt}}"
-          }
-        ]
+  "responses": {
+   "path": "/responses",
+   "base": {
+    "input": "{{prompt}}"
+   }
+  },
+  "messages": {
+   "path": "/messages",
+   "base": {
+    "max_tokens": 512,
+    "messages": [
+     {
+      "role": "user",
+      "content": "{{prompt}}"
+     }
+    ]
+   }
+  }
+ },
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "compare_numbers",
+    "description": "比较两个数字的大小",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "a": {
+       "type": "number"
+      },
+      "b": {
+       "type": "number"
       }
-    },
-    "messages": {
-      "path": "/messages",
-      "base": {
-        "max_tokens": 512,
-        "messages": [
-          {
-            "role": "user",
-            "content": "{{prompt}}"
-          }
-        ]
-      }
-    },
-    "responses": {
-      "path": "/responses",
-      "base": {
-        "input": "{{prompt}}"
-      }
+     },
+     "required": [
+      "a",
+      "b"
+     ]
     }
-  },
-  "tools": [
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "M02-A-C1",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_COLD_MISS",
+   "title": "chat 300 token 首次请求：不该命中",
+   "steps": [
     {
-      "type": "function",
-      "function": {
-        "name": "compare_numbers",
-        "description": "比较两个数的大小",
-        "parameters": {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-C2",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_BLOCK_256",
+   "title": "chat 300 token 第二次：cached 应正好 256（一块）",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-R1",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_COLD_MISS",
+   "title": "responses 300 token 首次请求：不该命中",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-R2",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_BLOCK_256",
+   "title": "responses 300 token 第二次：cached 应正好 256（一块）",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-M1",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_COLD_MISS",
+   "title": "messages 300 token 首次请求：不该命中",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-M2",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_BLOCK_256",
+   "title": "messages 300 token 第二次：cached 应正好 256（一块）",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-C3",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "Chat 520 token 第二次：多块时必须 256 整数倍",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 520
+  },
+  {
+   "id": "M02-A-C4",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 260 token 第二次：刚过一块边界，命中多少",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 260
+  },
+  {
+   "id": "M02-A-C5",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "Chat 800 token 第二次：三块左右是否仍 256 对齐",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 800
+  },
+  {
+   "id": "M02-A-C6",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "Chat 300 token 连打三次：命中值应稳定不变",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    },
+    {
+     "label": "hit2",
+     "note": "第三次"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-A-R3",
+   "proto": "responses",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "Responses 520 token 第二次：块对齐",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 520
+  },
+  {
+   "id": "M02-A-M3",
+   "proto": "messages",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "Messages 520 token 第二次：块对齐",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 520
+  },
+  {
+   "id": "M02-B01",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CACHE_HIT",
+   "title": "Chat 前缀不动、只换问题（后缀变）：应命中",
+   "steps": [
+    {
+     "label": "write",
+     "prompt": "echo"
+    },
+    {
+     "label": "hit",
+     "prompt": "algo"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B02",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CACHE_HIT",
+   "title": "Chat 前缀不动、尾部追加一句：旧前缀仍应命中",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "append_user": "补充：只需要回答数字。"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B03",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_MISS_AFTER_EDIT",
+   "title": "Chat 改写前缀中部：缓存应整体失效",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "mutate_middle": true
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B04",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_MISS_AFTER_EDIT",
+   "title": "Chat 改写前缀首字符：缓存应整体失效",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "mutate_head": true
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B05",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_CACHE_HIT",
+   "title": "Chat 只改 max_tokens：前缀命中不受影响",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "patch": {
+      "max_tokens": 128
+     }
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B06",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 只改 temperature：是否仍命中",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "patch": {
+      "temperature": 0.9
+     }
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B07",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 前缀之后再插 system：命中是否受影响",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "append_system": "回答要简短。"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B08",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 同前缀但 tools 定义不同：缓存是否失效",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "patch": {
+      "tools": [
+       {
+        "type": "function",
+        "function": {
+         "name": "compare_numbers",
+         "description": "比较两个数字的大小",
+         "parameters": {
           "type": "object",
           "properties": {
-            "a": {
-              "type": "number"
-            },
-            "b": {
-              "type": "number"
-            }
+           "a": {
+            "type": "number"
+           },
+           "b": {
+            "type": "number"
+           }
           },
           "required": [
-            "a",
-            "b"
+           "a",
+           "b"
           ]
+         }
         }
+       }
+      ]
+     }
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B09",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 同前缀换模型（k3.1-pro → k3）：缓存不应串味",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "model": "kimi-k3"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B10",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CACHE_HIT",
+   "title": "Responses 前缀不动、只换问题：应命中",
+   "steps": [
+    {
+     "label": "write",
+     "prompt": "echo"
+    },
+    {
+     "label": "hit",
+     "prompt": "algo"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B11",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_CACHE_HIT",
+   "title": "Messages 前缀不动、只换问题：应命中",
+   "steps": [
+    {
+     "label": "write",
+     "prompt": "echo"
+    },
+    {
+     "label": "hit",
+     "prompt": "algo"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-B12",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_CACHE_HIT",
+   "title": "Chat 流式第二次：流式也要有缓存记账",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 300,
+   "stream": true
+  },
+  {
+   "id": "M02-B13",
+   "proto": "messages",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Messages 流式第二次：记账字段给不给",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 300,
+   "stream": true
+  },
+  {
+   "id": "M02-B14",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 前缀内含图片（base64）：多模态下是否仍命中",
+   "steps": [
+    {
+     "label": "write",
+     "note": "首次写入（不该命中）"
+    },
+    {
+     "label": "hit",
+     "note": "第二次读缓存"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "vision_placeholder": true
+   }
+  },
+  {
+   "id": "M02-C01",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_HIT_GROW",
+   "title": "Chat 连续 4 轮：cached 应逐轮不降且 >0",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "第 1 轮"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "note": "第 2 轮（带上一轮回答）"
+    },
+    {
+     "label": "r3",
+     "append_history": true,
+     "note": "第 3 轮"
+    },
+    {
+     "label": "r4",
+     "append_history": true,
+     "note": "第 4 轮"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-C02",
+   "proto": "responses",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_HIT_GROW",
+   "title": "Responses 连续 3 轮：cached 应逐轮不降",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "第 1 轮"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "note": "第 2 轮（带上一轮回答）"
+    },
+    {
+     "label": "r3",
+     "append_history": true,
+     "note": "第 3 轮"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-C03",
+   "proto": "messages",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_HIT_GROW",
+   "title": "Messages 连续 3 轮：cached 应逐轮不降",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "第 1 轮"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "note": "第 2 轮（带上一轮回答）"
+    },
+    {
+     "label": "r3",
+     "append_history": true,
+     "note": "第 3 轮"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-C04",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_MISS_AFTER_EDIT",
+   "title": "多轮后改写前缀中部：整段历史失效",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "第 1 轮"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "note": "第 2 轮（带上一轮回答）"
+    },
+    {
+     "label": "r3",
+     "append_history": true,
+     "mutate_middle": true
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-C05",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_CACHE_HIT",
+   "title": "多轮后只换最后一句问题：历史前缀仍命中",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "第 1 轮"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "note": "第 2 轮（带上一轮回答）"
+    },
+    {
+     "label": "r3",
+     "append_history": true,
+     "note": "第 3 轮"
+    },
+    {
+     "label": "r4",
+     "prompt": "algo"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-C06",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "RECORD",
+   "title": "多轮 + 流式：记账在流里是否完整",
+   "steps": [
+    {
+     "label": "r1",
+     "note": "第 1 轮"
+    },
+    {
+     "label": "r2",
+     "append_history": true,
+     "note": "第 2 轮（带上一轮回答）"
+    },
+    {
+     "label": "r3",
+     "append_history": true,
+     "note": "第 3 轮"
+    }
+   ],
+   "prefix_tokens": 300,
+   "stream": true
+  },
+  {
+   "id": "M02-D01",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_400",
+   "title": "Chat ttl=30m 非官方档位：必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "30m"
+    }
+   }
+  },
+  {
+   "id": "M02-D02",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_400",
+   "title": "Chat ttl=2h 超上限：必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "2h"
+    }
+   }
+  },
+  {
+   "id": "M02-D03",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_400",
+   "title": "Chat ttl=300（数字）：类型错必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": 300
+    }
+   }
+  },
+  {
+   "id": "M02-D04",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_400",
+   "title": "Chat mode=explicit：官方只有 implicit，必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "explicit"
+    }
+   }
+  },
+  {
+   "id": "M02-D05",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_400",
+   "title": "Chat mode=manual 非官方取值：必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "manual"
+    }
+   }
+  },
+  {
+   "id": "M02-D06",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_400",
+   "title": "Chat prompt_cache_breakpoint 顶层：未实现参数必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_breakpoint": true
+   }
+  },
+  {
+   "id": "M02-D08",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_400",
+   "title": "Chat prompt_cache_options 传字符串：类型错必须拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": "implicit"
+   }
+  },
+  {
+   "id": "M02-D11",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_200",
+   "title": "Chat ttl=5m 合法档位：必须接受",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-D12",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_200",
+   "title": "Chat ttl=1h 合法档位：必须接受",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "1h"
+    }
+   }
+  },
+  {
+   "id": "M02-D13",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "MUST_200",
+   "title": "Chat mode=implicit 显式传：必须接受",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit"
+    }
+   }
+  },
+  {
+   "id": "M02-D09",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "RECORD",
+   "title": "Chat mode=Implicit 大小写：宽松还是严格",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "Implicit"
+    }
+   }
+  },
+  {
+   "id": "M02-D10",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "RECORD",
+   "title": "Chat ttl=5M 大小写：宽松还是严格",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5M"
+    }
+   }
+  },
+  {
+   "id": "M02-D07",
+   "proto": "messages",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_400",
+   "title": "Messages 消息体内带 breakpoint：应拒",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "patch": {
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "{{prompt}}",
+        "cache_control": {
+         "type": "ephemeral"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "M02-E01",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "RECORD",
+   "title": "DELETE /caches：官方无手动清除接口",
+   "steps": [
+    {
+     "label": "one",
+     "note": "直接打这个不存在的接口"
+    }
+   ],
+   "http": {
+    "method": "DELETE",
+    "path": "/caches"
+   }
+  },
+  {
+   "id": "M02-E02",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "RECORD",
+   "title": "GET /caches：官方无缓存枚举接口",
+   "steps": [
+    {
+     "label": "one"
+    }
+   ],
+   "http": {
+    "method": "GET",
+    "path": "/caches"
+   }
+  },
+  {
+   "id": "M02-E03",
+   "proto": "responses",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Responses 同前缀不同 max_output_tokens：是否仍命中",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "patch": {
+      "max_output_tokens": 128
+     }
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-E04",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "Chat 前缀后追加 json_schema 约束：缓存是否失效",
+   "steps": [
+    {
+     "label": "write"
+    },
+    {
+     "label": "hit",
+     "patch": {
+      "response_format": {
+       "type": "json_object"
       }
+     }
     }
-  ],
-  "cases": [
-    {
-      "id": "M02-C01",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_COLD_MISS",
-      "title": "Chat 不带任何缓存参数：首次请求不应命中缓存",
-      "prompt": "echo",
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        }
-      ]
-    },
-    {
-      "id": "M02-C02",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_200",
-      "title": "Chat mode=implicit 显式传：参数本身必须被接受",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit"
-        }
-      },
-      "steps": [
-        {
-          "label": "explicit"
-        }
-      ]
-    },
-    {
-      "id": "M02-C03",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Chat mode 缺省 vs 显式 implicit：两者行为应一致",
-      "prompt": "echo",
-      "prefix_chars": 4000,
-      "steps": [
-        {
-          "label": "default"
-        },
-        {
-          "label": "implicit",
-          "patch": {
-            "prompt_cache_options": {
-              "mode": "implicit"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "M02-C04",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_COLD_MISS",
-      "title": "Chat 8k 前缀首次请求：还没有缓存可命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        }
-      ]
-    },
-    {
-      "id": "M02-C05",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat 8k 前缀第二次请求：必须命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C06",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Chat 短前缀（512 字）二次请求：短前缀不保证命中",
-      "prompt": "echo",
-      "prefix_chars": 512,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C07",
-      "proto": "messages",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Messages 协议二次请求：是否提供缓存记账",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C08",
-      "proto": "responses",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Responses 协议二次请求：是否提供缓存记账",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C09",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_HIT_FASTER",
-      "title": "Chat 8k 命中：cached_tokens>0 且耗时下降",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C10",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat 同前缀连续 4 次：后三次都应命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        },
-        {
-          "label": "hit2"
-        },
-        {
-          "label": "hit3"
-        }
-      ]
-    },
-    {
-      "id": "M02-C11",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat 32k 前缀二次请求：长前缀更该命中",
-      "prompt": "echo",
-      "prefix_chars": 32000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C12",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat 流式二次请求：流式也要有缓存记账",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "stream": true,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C13",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "MUST_TEXT_OK",
-      "title": "Chat 命中后正文仍完整（缓存只省输入、不损输出）",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C14",
-      "proto": "messages",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Messages 8k 二次请求：命中与否都记录",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C15",
-      "proto": "responses",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Responses 8k 二次请求：命中与否都记录",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C16",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "Chat 尾部追加一轮：已有前缀应部分命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "append",
-          "append_user": "再补一句：第一个数字是多少？"
-        }
-      ]
-    },
-    {
-      "id": "M02-C17",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "Chat 前缀中部改动：缓存应失效",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "mutate",
-          "mutate_middle": true
-        }
-      ]
-    },
-    {
-      "id": "M02-C18",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat 同前缀换问题：前缀命中、问题不同",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "prompt": "algo"
-        }
-      ]
-    },
-    {
-      "id": "M02-C19",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_200",
-      "title": "Chat ttl=5m：必须接受",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "5m"
-        }
-      },
-      "steps": [
-        {
-          "label": "ttl5m"
-        }
-      ]
-    },
-    {
-      "id": "M02-C20",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_200",
-      "title": "Chat ttl=1h：必须接受",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "1h"
-        }
-      },
-      "steps": [
-        {
-          "label": "ttl1h"
-        }
-      ]
-    },
-    {
-      "id": "M02-C21",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_400",
-      "title": "Chat ttl=30m：非官方档位必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "30m"
-        }
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C22",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_400",
-      "title": "Chat ttl=2h：超上限必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "2h"
-        }
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C23",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_400",
-      "title": "Chat ttl=300（数字）：类型错必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": 300
-        }
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C24",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "MUST_200",
-      "title": "Chat 只传 mode 不传 ttl：走缺省",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit"
-        }
-      },
-      "steps": [
-        {
-          "label": "no-ttl"
-        }
-      ]
-    },
-    {
-      "id": "M02-C25",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat ttl=5m 下二次请求仍应命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "5m"
-        }
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C26",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "Chat ttl=1h 下二次请求仍应命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "1h"
-        }
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C27",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_400",
-      "title": "Chat mode=explicit：官方只有 implicit，必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "explicit"
-        }
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C28",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_400",
-      "title": "Chat mode=manual：非官方取值必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "manual"
-        }
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C29",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_400",
-      "title": "Chat prompt_cache_breakpoint 顶层：未实现参数必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_breakpoint": true
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C30",
-      "proto": "messages",
-      "model": "all",
-      "level": "P1",
-      "rule": "MUST_400",
-      "title": "Messages 消息体内带 breakpoint：应拒",
-      "prompt": "echo",
-      "patch": {
-        "messages": [
-          {
-            "role": "user",
-            "content": "x",
-            "prompt_cache_breakpoint": true
-          }
-        ]
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C31",
-      "proto": "messages",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Messages 传 prompt_cache_options：接受还是忽略",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit"
-        }
-      },
-      "steps": [
-        {
-          "label": "probe"
-        }
-      ]
-    },
-    {
-      "id": "M02-C32",
-      "proto": "responses",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "Responses 传 prompt_cache_options：接受还是忽略",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit"
-        }
-      },
-      "steps": [
-        {
-          "label": "probe"
-        }
-      ]
-    },
-    {
-      "id": "M02-C33",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "MUST_400",
-      "title": "Chat prompt_cache_options 传字符串：类型错必须拒",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": "implicit"
-      },
-      "steps": [
-        {
-          "label": "bad"
-        }
-      ]
-    },
-    {
-      "id": "M02-C34",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "Chat mode=Implicit（大小写）：宽松还是严格",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "Implicit"
-        }
-      },
-      "steps": [
-        {
-          "label": "probe"
-        }
-      ]
-    },
-    {
-      "id": "M02-C35",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "Chat ttl=5M（大小写）：宽松还是严格",
-      "prompt": "echo",
-      "patch": {
-        "prompt_cache_options": {
-          "mode": "implicit",
-          "ttl": "5M"
-        }
-      },
-      "steps": [
-        {
-          "label": "probe"
-        }
-      ]
-    },
-    {
-      "id": "M02-C36",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "同前缀换模型（k3.1-pro → k3）：缓存不应串味",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "other-model",
-          "model": "kimi-k3"
-        }
-      ]
-    },
-    {
-      "id": "M02-C37",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "DELETE /caches：官方无手动清除接口",
-      "prompt": "echo",
-      "http": {
-        "method": "DELETE",
-        "path": "/caches"
-      },
-      "steps": [
-        {
-          "label": "probe"
-        }
-      ]
-    },
-    {
-      "id": "M02-C38",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "GET /caches：官方无缓存枚举接口",
-      "prompt": "echo",
-      "http": {
-        "method": "GET",
-        "path": "/caches"
-      },
-      "steps": [
-        {
-          "label": "probe"
-        }
-      ]
-    },
-    {
-      "id": "M02-C39",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "MUST_CACHE_HIT",
-      "title": "同前缀不同 max_tokens：缓存仍命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "patch": {
-            "max_tokens": 128
-          }
-        }
-      ]
-    },
-    {
-      "id": "M02-C40",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "同前缀不同 temperature：缓存是否仍命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "patch": {
-            "temperature": 1.0
-          }
-        }
-      ]
-    },
-    {
-      "id": "M02-C41",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "system 消息置于前缀之后：命中是否受影响",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "append_system": "回答尽量简短。"
-        }
-      ]
-    },
-    {
-      "id": "M02-C42",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "同前缀不同 tools 定义：缓存是否失效",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "patch": {
-            "tools": [
-              {
-                "type": "function",
-                "function": {
-                  "name": "compare_numbers",
-                  "description": "比较两个数的大小",
-                  "parameters": {
-                    "type": "object",
-                    "properties": {
-                      "a": {
-                        "type": "number"
-                      },
-                      "b": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "a",
-                      "b"
-                    ]
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "M02-C43",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "缓存 × 思考（reasoning_effort=max）：长思考下仍命中",
-      "prompt": "algo",
-      "prefix_chars": 8000,
-      "patch": {
-        "reasoning_effort": "max"
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C44",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "缓存 × 工具定义（工具写进前缀）：命中",
-      "prompt": "tool",
-      "prefix_chars": 8000,
-      "patch": {
-        "tools": [
-          {
-            "type": "function",
-            "function": {
-              "name": "compare_numbers",
-              "description": "比较两个数的大小",
-              "parameters": {
-                "type": "object",
-                "properties": {
-                  "a": {
-                    "type": "number"
-                  },
-                  "b": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "a",
-                  "b"
-                ]
-              }
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C45",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "缓存 × json_schema：结构化输出下是否命中",
-      "prompt": "json",
-      "prefix_chars": 4000,
-      "patch": {
-        "response_format": {
-          "type": "json_schema",
-          "json_schema": {
-            "name": "weather",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "city": {
-                  "type": "string"
-                },
-                "temp_c": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "city",
-                "temp_c"
-              ]
-            }
-          }
-        }
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C46",
-      "proto": "chat",
-      "model": "all",
-      "level": "P1",
-      "rule": "RECORD",
-      "title": "缓存 × 流式 × 工具：三者叠加是否仍命中",
-      "prompt": "tool",
-      "prefix_chars": 8000,
-      "stream": true,
-      "patch": {
-        "tools": [
-          {
-            "type": "function",
-            "function": {
-              "name": "compare_numbers",
-              "description": "比较两个数的大小",
-              "parameters": {
-                "type": "object",
-                "properties": {
-                  "a": {
-                    "type": "number"
-                  },
-                  "b": {
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "a",
-                  "b"
-                ]
-              }
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C47",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "缓存 × 截断（max_tokens=256）：记账是否仍正确",
-      "prompt": "algo",
-      "prefix_chars": 8000,
-      "patch": {
-        "max_tokens": 256
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C48",
-      "proto": "chat",
-      "model": "all",
-      "level": "P0",
-      "rule": "MUST_CACHE_HIT",
-      "title": "缓存 × 多轮：历史前缀命中（第二轮带上一轮回答）",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "append_history": true
-        }
-      ]
-    },
-    {
-      "id": "M02-C49",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "缓存 × Partial（partial:true）：是否命中",
-      "prompt": "echo",
-      "prefix_chars": 8000,
-      "patch": {
-        "partial": true
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    },
-    {
-      "id": "M02-C50",
-      "proto": "chat",
-      "model": "all",
-      "level": "P2",
-      "rule": "RECORD",
-      "title": "缓存 × 视觉（base64 图片在前缀内）：是否命中",
-      "prompt": "echo",
-      "prefix_chars": 4000,
-      "patch": {
-        "vision_placeholder": true
-      },
-      "steps": [
-        {
-          "label": "write",
-          "note": "首次写入"
-        },
-        {
-          "label": "hit",
-          "note": "第二次读缓存"
-        }
-      ]
-    }
-  ]
+   ],
+   "prefix_tokens": 300
+  }
+ ]
 }
