@@ -290,12 +290,13 @@ ${lines.join('\n')}
                             reportDir: 'results/G15', reportFiles: 'm02_cache.html', reportName: '模块02 上下文缓存'
                         ])
                     }
-                    // 模块 01+02 合并页：版式与 119 项官方基线报告一致，两份回执都在才出
+                    // 模块 01+02 合并页：明细折叠，写入侧收成三协议矩阵；两份回执都在才出
                     def m01r = 'results/G14/m01/m01_thinking_result.json'
                     def m02r = 'results/G15/m02/m02_cache_result.json'
                     if (fileExists(m01r) && fileExists(m02r)) {
                         runCapture("\"${pyExe()}\" ci/render_modules_html.py --m01 \"${m01r}\" " +
-                                   "--m02 \"${m02r}\" -o \"results/modules_0102.html\"",
+                                   "--m02 \"${m02r}\" --m02-spec ci/cases/m02_cache.json " +
+                                   "-o \"results/modules_0102.html\"",
                                    'results/modules_0102.log')
                         publishHTML(target: [
                             allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,

@@ -107,6 +107,8 @@ def main() -> int:
     ap.add_argument("receipt", help="回执 JSON 路径")
     ap.add_argument("-o", "--out", help="输出 HTML（默认与回执同名 .html）")
     ap.add_argument("--title", default="", help="标题前缀，默认用回执里的渠道/型号")
+    ap.add_argument("--heading", default="119 项第三方接口验收",
+                    help="标题后缀（主标题/浏览器标题都用它）；去重回归矩阵传「去重回归矩阵」")
     ap.add_argument("--inline-css", action="store_true",
                     help="样式内联（单文件、适合邮件）；给 Jenkins 看不要用，CSP 会拦内联样式")
     args = ap.parse_args()
@@ -135,9 +137,9 @@ def main() -> int:
 
     parts = [
         "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>",
-        f"<title>{esc(title)} · 119 项验收</title><style>{CSS}</style></head><body>",
+        f"<title>{esc(title)} · {esc(args.heading)}</title><style>{CSS}</style></head><body>",
         "<header>",
-        f"<h1>{esc(title)} · 119 项第三方接口验收</h1>",
+        f"<h1>{esc(title)} · {esc(args.heading)}</h1>",
         f"<div class='sub'>{esc(mode)} · 目标 {esc(base)} · 生成自 "
         f"<code>{esc(src.name)}</code></div>",
         "</header><div class='cards'>",
