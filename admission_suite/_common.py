@@ -96,6 +96,25 @@ RETRY_STATUS = {429, 502, 503, 504}       # 并发打满时上游会回 429，�
 RETRIES = int(os.environ.get("ADMISSION_RETRIES", "3"))
 RETRY_WAIT = [2, 4, 8, 15]
 
+# 最近一次响应的关键响应头。报告里要贴「关键响应头」，但不值得为一个字段改所有调用点的返回值，
+# 所以在 _do 里就地留档，脚本跑完一步读一次即可。
+KEEP_HEADERS = (
+    "content-type", "x-request-id", "x-oneapi-request-id", "request-id",
+    "x-ratelimit-limit-requests", "x-ratelimit-remaining-requests",
+    "x-ratelimit-limit-tokens", "x-ratelimit-remaining-tokens",
+    "retry-after", "openai-processing-ms", "server",
+)
+LAST_HEADERS: dict[str, str] = {}
+
+
+def _grab(headers) -> None:
+    LAST_HEADERS.clear()
+    if headers is None:
+        return
+    for k, v in headers.items():
+        if k.lower() in KEEP_HEADERS:
+            LAST_HEADERS[k.lower()] = str(v)
+
 
 def _do(req: urllib.request.Request, timeout: int) -> tuple[int, dict | str]:
     """429/5xx 按指数退避重试（Retry-After 优先），重试耗尽才把状态码交给判据。"""
@@ -103,9 +122,11 @@ def _do(req: urllib.request.Request, timeout: int) -> tuple[int, dict | str]:
     while True:
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
+                _grab(getattr(r, "headers", None))
                 raw = r.read()
                 return r.status, _maybe_json(raw)
         except urllib.error.HTTPError as e:
+            _grab(getattr(e, "headers", None))
             raw = e.read()
             if e.code in RETRY_STATUS and attempt < RETRIES:
                 wait = RETRY_WAIT[min(attempt, len(RETRY_WAIT) - 1)]

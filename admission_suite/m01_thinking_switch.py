@@ -458,6 +458,8 @@ def _do(ctx, spec, case, payload, mode, anthropic_prefix, timeout, raw_dir, tag=
         o = obs_from_events(proto, meta.get("status"), events)
         o["first_chunk_ms"] = meta.get("first_chunk_ms")
         o["budget"] = budget
+        o["hdr"] = dict(C.LAST_HEADERS)     # 关键响应头（报告要贴）
+        o["req"] = payload
         if raw_dir:
             _dump(raw_dir, f"{case['id']}{tag}_s", {"payload": payload, "status": meta.get("status"),
                                                    "events": events[:80]})
@@ -467,6 +469,8 @@ def _do(ctx, spec, case, payload, mode, anthropic_prefix, timeout, raw_dir, tag=
     o = obs_from_body(proto, st, body, mode)
     o["body"] = body
     o["budget"] = budget
+    o["hdr"] = dict(C.LAST_HEADERS)         # 关键响应头（报告要贴）
+    o["req"] = payload
     if raw_dir:
         _dump(raw_dir, f"{case['id']}{tag}_ns", {"payload": payload, "status": st, "body": body})
     return o

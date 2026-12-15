@@ -618,7 +618,8 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
         raw = text if status == 200 else str(body)[:220]
     o.update(status=status, cached=cached, tok=tok, ms=ms, text=raw, writ=write,
              w5m=w5m, w1h=w1h,
-             req_bytes=len(json.dumps(payload, ensure_ascii=False)))
+             req_bytes=len(json.dumps(payload, ensure_ascii=False)),
+             hdr=dict(C.LAST_HEADERS), payload=payload)
     return o
 
 
@@ -667,6 +668,7 @@ def run_case(ctx: C.Ctx, spec: dict, case: dict, timeout: int,
             else:
                 o = run_step(ctx, spec, case, st, timeout, max_tokens)
             obs.append(o)
+            o.setdefault("hdr", dict(C.LAST_HEADERS))    # 关键响应头，报告里要贴
             if o["status"] >= 500:
                 break
     except C.CaseFail:
@@ -865,7 +867,7 @@ def main(argv=None) -> int:
         if obs:
             rec["obs"] = [{k: o.get(k) for k in ("label", "status", "cached", "tok",
                                                  "writ", "w5m", "w1h", "ms", "req_bytes",
-                                                 "n", "writeN", "readN")}
+                                                 "n", "writeN", "readN", "hdr")}
                           for o in obs]
         results.append(rec)
         mark = {"PASS": "✓", "FAIL": "✗", "RECORD": "·", "ERROR": "!"}.get(verdict, "?")

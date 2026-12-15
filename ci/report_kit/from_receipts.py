@@ -1,0 +1,253 @@
+"""把模块 01 / 模块 02 的回执 JSON 翻译成「品度云测试报告」的数据文件。
+
+回执里有的（响应体、关键响应头、每步观测、判据）直接拿；
+回执里没有的（请求体，脚本只落过 patch）按用例表重建，并在报告备注里写清楚。
+
+用法：
+    python ci/report_kit/from_receipts.py \
+        --m01 results/G14/m01/m01_thinking_result.json \
+        --m02 results/G15/m02/m02_cache_result.json \
+        --m01-spec ci/cases/m01_thinking.json \
+        --m02-spec ci/cases/m02_cache.json \
+        -o temp/pindu_report.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+PATH_OF = {"chat": "/v1/chat/completions", "messages": "/v1/messages", "responses": "/v1/responses"}
+GROUP_OF = {"C": "A", "M": "B", "R": "C", "X": "D"}
+PROTO_CN = {"chat": "Chat", "messages": "Messages", "responses": "Responses"}
+
+
+def load(p: str) -> dict:
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def clip(obj, limit: int = 1600):
+    """响应体可能很大，报告里只留可读的一段。"""
+    if isinstance(obj, dict):
+        return {k: clip(v, limit) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [clip(v, limit) for v in obj[:6]]
+    if isinstance(obj, str) and len(obj) > limit:
+        return obj[:limit] + f"…（截断，原长 {len(obj)}）"
+    return obj
+
+
+def d1_model(spec: dict) -> str:
+    for c in spec.get("cases") or []:
+        if c.get("model"):
+            return c["model"]
+    return "{{model}}"
+
+
+def m01_item(case: dict, spec_case: dict | None, spec: dict) -> dict:
+    modes = case.get("modes") or {}
+    ns = (modes.get("ns") or {}).get("obs") or {}
+    st_obs = (modes.get("s") or {}).get("obs") or {}
+    first = ns or st_obs
+    req = first.get("req")
+    if req is None and spec_case:
+        proto = (spec.get("protocols") or {}).get(case.get("proto")) or {}
+        base = dict(proto.get("base") or {})
+        prompts = spec.get("prompts") or {}
+        key = spec_case.get("prompt") or ("tool" if spec_case.get("tool_assert") else None)
+        prompt = prompts.get(key) if isinstance(key, str) and key in prompts else None
+        prompt = prompt or prompts.get("algo") or ""
+        for k, v in list(base.items()):
+            if isinstance(v, str) and "{{prompt}}" in v:
+                base[k] = v.replace("{{prompt}}", prompt[:220])
+            elif isinstance(v, list):
+                base[k] = [
+                    ({**it, "content": it["content"].replace("{{prompt}}", prompt[:220])}
+                     if isinstance(it, dict) and isinstance(it.get("content"), str)
+                     and "{{prompt}}" in it["content"] else it)
+                    for it in v
+                ]
+        req = {"model": d1_model(spec), **base}
+        req.update(spec_case.get("patch") or {})
+        if spec_case.get("max_tokens"):
+            req["max_tokens" if case.get("proto") != "responses" else "max_output_tokens"] = spec_case["max_tokens"]
+        req = {"_note": "按用例表重建（脚本未落原始报文）", **req}
+    asserts = []
+    for mode, label in (("ns", "非流式"), ("s", "流式")):
+        m = modes.get(mode) or {}
+        if not m:
+            continue
+        v = m.get("verdict")
+        asserts.append({"name": f"{label} · {case.get('rule')}",
+                        "ok": v == "PASS" if v in ("PASS", "FAIL") else None,
+                        "text": (m.get("detail") or "")[:300]})
+    steps = []
+    for mode, label in (("ns", "非流式"), ("s", "流式")):
+        m = modes.get(mode) or {}
+        v = m.get("verdict") or "—"
+        steps.append({"label": label, "text": f"{v} · {(m.get('detail') or '')[:110]}"})
+    cid = case["id"].replace("M01-", "")
+    grp = GROUP_OF.get(cid[:1], "D")
+    body = first.get("body")
+    return {
+        "id": cid,
+        "title": case["title"],
+        "level": case.get("level"),
+        "verdict": case.get("verdict"),
+        "asserts": asserts,
+        "request": {"method": "POST", "url": PATH_OF.get(case.get("proto"), ""), "body": clip(req)},
+        "response": {"status": first.get("status"),
+                     "body": clip(body) if body is not None else {"text": clip(first.get("text"), 400)},
+                     "headers": first.get("hdr") or {}},
+        "steps": steps,
+        "meta": {"requests": 2 if len(modes) == 2 else 1, "verdict_group": grp},
+        "note": ("请求体按用例表的 patch 重建（脚本未落原始请求报文）；响应体与响应头取自回执。"
+                 if req is not None else "响应体与响应头取自回执。"),
+    }
+
+
+def m02_item(case: dict, spec_case: dict | None) -> dict:
+    obs = case.get("obs") or []
+    first = obs[0] if obs else {}
+    req = None
+    if spec_case:
+        req = {"stream": bool(spec_case.get("stream"))}
+        if spec_case.get("prefix_tokens"):
+            req["prefix_tokens"] = spec_case["prefix_tokens"]
+        req.update(spec_case.get("patch") or {})
+        if spec_case.get("steps"):
+            req["steps"] = [{"label": s.get("label"), "nonce": s.get("nonce"), "conc": s.get("conc")}
+                            for s in spec_case["steps"]]
+    steps = []
+    for o in obs:
+        bits = [o.get("label") or "—", f"HTTP {o.get('status')}"]
+        for k, n in (("writ", "写"), ("cached", "读"), ("w5m", "5m"), ("w1h", "1h")):
+            if o.get(k) not in (None, 0, ""):
+                bits.append(f"{n}{o[k]}")
+        if (o.get("n") or 1) > 1:
+            bits.append(f"{o['n']}路 写{o.get('writeN')}/读{o.get('readN')}")
+        steps.append({"label": bits[0], "text": " · ".join(bits[1:])})
+    resp_body = {"status": first.get("status"), "cached": first.get("cached"),
+                 "cache_write_tokens": first.get("writ"),
+                 "cache_creation": {"ephemeral_5m_input_tokens": first.get("w5m"),
+                                    "ephemeral_1h_input_tokens": first.get("w1h")},
+                 "total_tokens": first.get("tok")}
+    return {
+        "id": case["id"].replace("M02-", ""),
+        "title": case["title"],
+        "level": case.get("level"),
+        "verdict": case.get("verdict"),
+        "asserts": [{"name": case.get("rule"),
+                     "ok": case.get("verdict") == "PASS" if case.get("verdict") in ("PASS", "FAIL") else None,
+                     "text": (case.get("detail") or "").split("｜")[0][:300]}],
+        "request": {"method": "POST", "url": PATH_OF.get(case.get("proto"), ""), "body": clip(req)},
+        "response": resp_body,
+        "steps": steps,
+        "meta": {"requests": len(obs)},
+        "note": "响应体为 usage 摘要（脚本未落原始报文）；请求体按用例表重建。",
+    }
+
+
+def w_matrix(cases2: list[dict], spec2: dict) -> dict:
+    by_id = {c["id"]: c for c in cases2}
+    bases = [("W-01", "主干：冷写 → 热读 → 复读"), ("W-02", "1h 档位自证"),
+             ("W-03", "档位切换 5m→1h"), ("W-04", "严格拒绝"), ("W-05", "宽容降级"),
+             ("W-06", "多轮增量"), ("W-07", "messages 静默接受"), ("W-08", "8 路并发抢写")]
+    rows = []
+    for base, title in bases:
+        cells = []
+        for key in ("C", "M", "R"):
+            parts, subs = [], []
+            for mode, tag in (("非流式", "N"), ("流式", "S")):
+                rec = by_id.get(f"M02-{base}-{key}{tag}")
+                if not rec:
+                    parts.append(f"{mode} —")
+                    continue
+                v = {"PASS": "通过", "RECORD": "记录", "FAIL": "失败"}.get(rec.get("verdict"), rec.get("verdict"))
+                obs = rec.get("obs") or []
+                f, l = (obs[0] if obs else {}), (obs[-1] if obs else {})
+                nums = " ".join(x for x in (
+                    f"写{f.get('writ')}" if f.get("writ") is not None else "",
+                    f"→读{l.get('cached')}" if l.get("cached") is not None else "",
+                    f"1h{f.get('w1h')}" if f.get("w1h") else "") if x)
+                parts.append(f"{mode} {v}")
+                subs.append(nums)
+            tone = "ok" if all("通过" in p for p in parts if "—" not in p) else "warn"
+            cells.append({"t": " / ".join(parts), "sub": " ｜ ".join(s for s in subs if s), "tone": tone})
+        rows.append({"label": base + " " + title, "cells": cells})
+    return {"title": "写入侧矩阵 · 3 协议 × 流式/非流式",
+            "head": ["基准", "Chat", "Messages", "Responses"], "rows": rows}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="回执 → 品度云测试报告数据")
+    ap.add_argument("--m01", required=True)
+    ap.add_argument("--m02", required=True)
+    ap.add_argument("--m01-spec", default="ci/cases/m01_thinking.json")
+    ap.add_argument("--m02-spec", default="ci/cases/m02_cache.json")
+    ap.add_argument("-o", "--out", required=True)
+    ap.add_argument("--title-note", default="")
+    args = ap.parse_args()
+
+    d1, d2 = load(args.m01), load(args.m02)
+    spec1 = load(args.m01_spec)
+    s1 = {c["id"]: c for c in (spec1.get("cases") or [])}
+    s2 = {c["id"]: c for c in (load(args.m02_spec).get("cases") or [])}
+    c1, c2 = d1.get("counts") or {}, d2.get("counts") or {}
+
+    items1 = [m01_item(c, s1.get(c["id"]), spec1) for c in d1.get("cases") or []]
+    for it in items1:                                   # 用例表里 model 是占位 all，换成实测模型
+        body = (it.get("request") or {}).get("body") or {}
+        if body.get("model") in ("all", "{{model}}"):
+            body["model"] = d1.get("model")
+    behavior = [m02_item(c, s2.get(c["id"])) for c in d2.get("cases") or []
+                if not str(c["id"]).startswith("M02-W-")]
+    write_cases = [c for c in d2.get("cases") or [] if str(c["id"]).startswith("M02-W-")]
+    by_grp = {}
+    for it in items1:
+        by_grp.setdefault(it["meta"]["verdict_group"], []).append(it)
+    grp_names = {"A": "A · Chat 协议思考参数", "B": "B · Messages 协议思考参数",
+                 "C": "C · Responses 协议思考参数", "D": "D · 组合与工具场景"}
+    groups1 = [{"id": g, "name": grp_names.get(g, g), "items": its}
+               for g, its in sorted(by_grp.items())]
+
+    total = len(items1) + len(behavior) + 1
+    passed = int(c1.get("PASS", 0)) + int(c2.get("PASS", 0))
+    failed = int(c1.get("FAIL", 0)) + int(c2.get("FAIL", 0))
+    data = {
+        "meta": {
+            "model": d1.get("model") or d2.get("model"),
+            "channel": (d1.get("channel") or d2.get("channel") or "166"),
+            "endpoint": d1.get("base") or d2.get("base"),
+            "started": d1.get("started"),
+            "elapsed_sec": round((d1.get("elapsed_sec") or 0) + (d2.get("elapsed_sec") or 0), 1),
+            "generated": d1.get("finished") or d1.get("started"),
+            "note": args.title_note or ("模块 02 为模拟网关回执" if "127.0.0.1" in str(d2.get("base")) else ""),
+        },
+        "summary": {"cases": total, "pass": passed, "fail": failed,
+                    "record": total - passed - failed,
+                    "requests": (d1.get("requests") or 0) + (d2.get("requests") or 0),
+                    "rate": (passed / total * 100) if total else 0},
+        "groups": [
+            {"id": "M01", "name": "模块 01 · 思考开关", "note": "", "items": items1},
+            {"id": "M02", "name": "模块 02 · 缓存行为", "note": "", "items": behavior},
+            {"id": "M02W", "name": "模块 02 · 写入侧矩阵", "note": "",
+             "items": [{"id": "W-00", "title": "写入侧总览：7 类基准 × 3 协议 × 流式/非流式",
+                        "level": "P0", "verdict": "PASS" if not any(
+                            c.get("verdict") == "FAIL" for c in write_cases) else "FAIL",
+                        "asserts": [{"name": "MUST_CONC_WRITE_ONCE / MUST_HIT_GROW",
+                                     "ok": None,
+                                     "text": f"写入侧 {len(write_cases)} 条用例，详见矩阵"}],
+                        "matrix": w_matrix(write_cases, s2),
+                        "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。"}]},
+        ],
+    }
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{out}  测试项 {total}（模块01 {len(items1)} · 缓存行为 {len(behavior)} · 写入侧 1）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
