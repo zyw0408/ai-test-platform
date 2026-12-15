@@ -620,7 +620,23 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
              w5m=w5m, w1h=w1h,
              req_bytes=len(json.dumps(payload, ensure_ascii=False)),
              hdr=dict(C.LAST_HEADERS), payload=payload)
+    if case.get("stream"):
+        o["resp"] = {"stream": True, "usage_event": _usage_event(events), "text": raw}
+    else:
+        o["resp"] = body
     return o
+
+
+def _usage_event(events: list) -> dict:
+    """从 SSE 事件里摘出带 usage 的那条，报告里当响应体证据用。"""
+    for e in reversed(events):
+        if not isinstance(e, dict):
+            continue
+        if e.get("usage") or (e.get("type") == "response.completed"):
+            if e.get("type") == "response.completed":
+                return {"type": "response.completed", "response": e.get("response")}
+            return {k: v for k, v in e.items() if k in ("type", "usage", "choices", "message")}
+    return {}
 
 
 def run_step_concurrent(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
@@ -867,7 +883,8 @@ def main(argv=None) -> int:
         if obs:
             rec["obs"] = [{k: o.get(k) for k in ("label", "status", "cached", "tok",
                                                  "writ", "w5m", "w1h", "ms", "req_bytes",
-                                                 "n", "writeN", "readN", "hdr")}
+                                                 "n", "writeN", "readN", "hdr",
+                                                 "payload", "resp")}
                           for o in obs]
         results.append(rec)
         mark = {"PASS": "✓", "FAIL": "✗", "RECORD": "·", "ERROR": "!"}.get(verdict, "?")

@@ -132,6 +132,16 @@ def m02_item(case: dict, spec_case: dict | None) -> dict:
                  "cache_creation": {"ephemeral_5m_input_tokens": first.get("w5m"),
                                     "ephemeral_1h_input_tokens": first.get("w1h")},
                  "total_tokens": first.get("tok")}
+    packets = []
+    for o in obs:
+        if not (o.get("payload") or o.get("resp")):
+            continue
+        packets.append({
+            "title": f"{o.get('label') or '请求'} · HTTP {o.get('status')} · {o.get('tok') or '—'} token",
+            "request": o.get("payload"),
+            "response": o.get("resp"),
+            "headers": o.get("hdr") or {},
+        })
     return {
         "id": case["id"].replace("M02-", ""),
         "title": case["title"],
@@ -140,11 +150,14 @@ def m02_item(case: dict, spec_case: dict | None) -> dict:
         "asserts": [{"name": case.get("rule"),
                      "ok": case.get("verdict") == "PASS" if case.get("verdict") in ("PASS", "FAIL") else None,
                      "text": (case.get("detail") or "").split("｜")[0][:300]}],
-        "request": {"method": "POST", "url": PATH_OF.get(case.get("proto"), ""), "body": clip(req)},
-        "response": resp_body,
+        "request": {"method": "POST", "url": PATH_OF.get(case.get("proto"), ""),
+                    "body": clip(first.get("payload") or req)},
+        "response": {"status": first.get("status"), "body": clip(first.get("resp") or resp_body),
+                     "headers": first.get("hdr") or {}},
+        "packets": packets,
         "steps": steps,
         "meta": {"requests": len(obs)},
-        "note": "响应体为 usage 摘要（脚本未落原始报文）；请求体按用例表重建。",
+        "note": "报文取自回执：请求体 obs.payload、响应体 obs.resp、响应头 obs.hdr。",
     }
 
 
@@ -223,6 +236,23 @@ def w_wide(cases2: list[dict]) -> dict:
                     "头 5m/1h 为响应头里的分档写入量；头档位/body 档位 优先取响应头 cache-ttl，缺失时按分档写入量反推；Msh 头=响应头是否回 cache-msh 类字段；"
                     "间隔=第 1→2、2→3 轮耗时（秒）。"}
 
+
+
+def w_packets(cases2: list[dict]) -> list[dict]:
+    """写入侧逐轮原始报文：请求体 / 响应头 / 响应体。"""
+    out = []
+    for rec in sorted(cases2, key=lambda c: c["id"]):
+        cid = rec["id"].replace("M02-", "")
+        for o in rec.get("obs") or []:
+            if not (o.get("payload") or o.get("resp")):
+                continue
+            out.append({
+                "title": f"{cid} · {o.get('label') or '请求'} · HTTP {o.get('status')}",
+                "request": o.get("payload"),
+                "response": o.get("resp"),
+                "headers": o.get("hdr") or {},
+            })
+    return out
 
 
 def w_evidence(cases2: list[dict], spec: dict | None = None, spec_map: dict | None = None) -> list[dict]:
@@ -333,8 +363,8 @@ def main() -> int:
                                      "ok": None,
                                      "text": f"写入侧 {len(write_cases)} 条用例，详见矩阵"}],
                         "matrix": w_wide(write_cases),
-                        "evidence": w_evidence(write_cases, spec2, s2),
-                        "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。"}]},
+                        "packets": w_packets(write_cases),
+                        "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。报文见下方逐轮请求体 / 响应头 / 响应体。"}]},
         ],
     }
     out = Path(args.out)

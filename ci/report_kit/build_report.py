@@ -109,6 +109,12 @@ pre{margin:0;background:var(--code);color:var(--codetx);border-radius:8px;paddin
 .mx td.cell{white-space:pre-wrap}
 .mx .sub{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:2px}
 .mx tr.rowlabel td{background:#fafbfd;font-weight:650}
+details.pk{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fff}
+details.pk>summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13px;color:#2b3440}
+details.pk[open]>summary{border-bottom:1px solid var(--line);background:#f8fafc}
+.pk-b{padding:6px 12px 10px}
+.pk-h{font-size:11.5px;color:var(--dim);margin:6px 0 4px;letter-spacing:.03em}
+details.pk pre{margin:0;max-height:none}
 .t-ok{color:var(--ok);font-weight:600}.t-bad{color:var(--bad);font-weight:600}
 .t-warn{color:var(--warn);font-weight:600}.t-muted{color:var(--muted)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -217,6 +223,29 @@ def item_html(it: dict) -> str:
     for ev in (it.get("evidence") or []):
         parts.append(f"<div class='blk'><div class='blk-h'>{esc(ev.get('title') or '证据')}</div>"
                      f"{matrix_html(ev)}</div>")
+
+    packets = it.get("packets") or []
+    if packets:
+        parts.append("<div class='blk'><div class='blk-h'>请求体 / 响应头 / 响应体"
+                     f"（{len(packets)} 条报文）</div>")
+        for pk in packets:
+            parts.append("<details class='pk'><summary>"
+                         f"{esc(pk.get('title') or '报文')}</summary>")
+            if pk.get("request"):
+                parts.append("<div class='pk-b'><div class='pk-h'>请求体</div>"
+                             f"<pre>{esc(pretty(pk.get('request')))}</pre></div>")
+            hdrs = pk.get("headers") or {}
+            if hdrs:
+                parts.append("<div class='pk-b'><div class='pk-h'>响应头</div>"
+                             "<table class='kv'><tbody>")
+                for k, val in hdrs.items():
+                    parts.append(f"<tr><td class='k'>{esc(k)}</td><td>{esc(val)}</td></tr>")
+                parts.append("</tbody></table></div>")
+            if pk.get("response") is not None:
+                parts.append("<div class='pk-b'><div class='pk-h'>响应体</div>"
+                             f"<pre>{esc(pretty(pk.get('response')))}</pre></div>")
+            parts.append("</details>")
+        parts.append("</div>")
 
     req = it.get("request")
     if req:
