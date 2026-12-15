@@ -48,6 +48,7 @@ RULES = {"MUST_200", "MUST_400", "MUST_COLD_MISS", "MUST_CACHE_HIT",
          # 写入侧：命中量(cached)管「读」，这五条管「写」——写入量、写后不重写、写按块、档位证据、多轮增量
          "MUST_WRITE_COLD", "MUST_NO_REWRITE", "MUST_WRITE_BLOCK",
          "MUST_WRITE_1H", "MUST_WRITE_5M", "MUST_WRITE_DELTA",
+                  "MUST_SWITCH_HIT", "MUST_400_NAMED", "MUST_LENIENT_WRITE",
          # 流式：写入字段在流里到底给不给
          "MUST_STREAM_WRITE"}
 
@@ -103,7 +104,7 @@ def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
     n = case.get("prefix_chars") or int((case.get("prefix_tokens") or 0) * TOK2CH)
     if n:
         # 每例前缀带自己的编号：用例之间互不串味，否则 A 组预热的块会被 C 组当成"首轮就命中"
-        head = f"【{case['id']}-{RUN_SALT}】" + filler(n)
+        head = f"【{case['id']}-{RUN_SALT}{step.get('nonce') or ''}】" + filler(n)
         if step.get("mutate_middle"):
             mid = len(head) // 2
             head = head[:mid] + "【已被改写】" + head[mid + 6:]
@@ -118,10 +119,20 @@ def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
     else:
         base["messages"][0]["content"] = prompt
 
-    if case.get("patch"):
-        base.update(json.loads(json.dumps(case["patch"], ensure_ascii=False)))
-    if step.get("patch"):
-        base.update(json.loads(json.dumps(step["patch"], ensure_ascii=False)))
+    cc = None
+    for src in (case.get("patch"), step.get("patch")):
+        if not src:
+            continue
+        base.update(json.loads(json.dumps({k: v for k, v in src.items()
+                                           if k != "cache_control"}, ensure_ascii=False)))
+        if "cache_control" in src:
+            cc = json.loads(json.dumps(src["cache_control"], ensure_ascii=False))
+    if cc is not None and proto == "messages":
+        # messages 协议的缓存开关挂在 content block 上，顶层没有 prompt_cache_options
+        msg = base["messages"][0]
+        if isinstance(msg.get("content"), str):
+            msg["content"] = [{"type": "text", "text": msg["content"]}]
+        msg["content"][-1]["cache_control"] = cc
 
     # responses 统一用条目列表：字符串与列表混用会让多轮的前缀对不上，测出来的是构造差异
     if proto == "responses" and isinstance(base.get("input"), str):
@@ -508,6 +519,39 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
             return "RECORD", f"写入 {w} ≥ 输入 {tok}：整段重写，没走增量｜{line}"
         return "PASS", f"增量写入 {w} < 输入 {tok}（只写新增部分）｜{line}"
 
+    if rule == "MUST_SWITCH_HIT":
+        last = obs[-1]
+        if last["status"] != 200:
+            return "FAIL", f"切档后 {last['status']}｜{line}"
+        if not (last.get("cached") or 0):
+            return "FAIL", f"切到 1h 后 cached=0：既有块没被复用｜{line}"
+        w = last.get("writ")
+        if w is None:
+            return "RECORD", f"命中 cached={last.get('cached')} 但未回传写入量，无法确认是否重写｜{line}"
+        if w > 0:
+            return "FAIL", f"切档后命中 {last.get('cached')} 却又写 {w}：整段重写｜{line}"
+        return "PASS", f"切档后命中 cached={last.get('cached')} 且写入 0｜{line}"
+
+    if rule == "MUST_400_NAMED":
+        bad = [f"{o['label']}→{o['status']}" for o in obs if o["status"] not in (400, 422)]
+        if bad:
+            return "FAIL", f"非法缓存参数被放行：{'、'.join(bad)}（应 400）｜{line}"
+        unnamed = [o["label"] for o in obs
+                   if not any(k in str(o.get("text") or "") for k in ("ttl", "mode", "cache"))]
+        if len(unnamed) == len(obs):
+            return "RECORD", f"全部 400 但错误信息没点名 ttl/mode｜{line}"
+        return "PASS", f"{len(obs)} 个非法值全部 400{'，点名缺失：' + '、'.join(unnamed) if unnamed else ''}｜{line}"
+
+    if rule == "MUST_LENIENT_WRITE":
+        bad = [f"{o['label']}→{o['status']}" for o in obs if o["status"] != 200]
+        if bad:
+            return "FAIL", f"宽容值被拒：{'、'.join(bad)}（应 200 降级处理）｜{line}"
+        w = obs[-1].get("writ")
+        if w is None:
+            return "RECORD", f"全部 200 但未回传写入量｜{line}"
+        if w <= 0:
+            return "RECORD", f"全部 200 但末轮写入 0，测不到降级后是否仍写｜{line}"
+        return "PASS", f"{len(obs)} 个边界值全部 200，末轮仍写入 {w}（降级后照常写）｜{line}"
     # RECORD：能跑就给记录，5xx 仍算记录（基础设施问题不该判渠道违规）
     codes = sorted({o["status"] for o in obs})
     extra = ""
@@ -782,3 +826,6 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+

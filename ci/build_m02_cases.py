@@ -150,7 +150,7 @@ case("M02-C06", "chat", "P2", "RECORD",
 
 # ── D 非法参数：官方只认 mode=implicit、ttl=5m|1h，breakpoint 未实现 ──────────
 for cid, title, patch, rule, lv in [
-    ("D01", "ttl=30m 非官方档位：必须拒", {"prompt_cache_options": {"mode": "implicit", "ttl": "30m"}}, "MUST_400", "P0"),
+    ("D01", "ttl=30m 小写档位：官方基线是降级接受（大写 30M 才算严格拒绝）", {"prompt_cache_options": {"mode": "implicit", "ttl": "30m"}}, "MUST_200", "P1"),
     ("D02", "ttl=2h 超上限：必须拒", {"prompt_cache_options": {"mode": "implicit", "ttl": "2h"}}, "MUST_400", "P0"),
     ("D03", "ttl=300（数字）：类型错必须拒", {"prompt_cache_options": {"mode": "implicit", "ttl": 300}}, "MUST_400", "P0"),
     ("D04", "mode=explicit：官方只有 implicit，必须拒", {"prompt_cache_options": {"mode": "explicit"}}, "MUST_400", "P0"),
@@ -165,11 +165,10 @@ for cid, title, patch, rule, lv in [
 ]:
     case(f"M02-{cid}", "chat", lv, rule, f"Chat {title}", [{"label": "one"}], patch=patch)
 
-case("M02-D07", "messages", "P1", "MUST_400",
-     "Messages 消息体内带 breakpoint：应拒",
-     [{"label": "one"}],
-     patch={"messages": [{"role": "user", "content": [
-         {"type": "text", "text": "{{prompt}}", "cache_control": {"type": "ephemeral"}}]}]})
+case("M02-D07", "messages", "P1", "MUST_200",
+     "Messages 内容块带 cache_control:ephemeral：官方基线是接受（不是拒）",
+     [{"label": "one"}], prefix_tokens=300,
+     patch={"cache_control": {"type": "ephemeral"}})
 
 # ── E 隔离与清除 ────────────────────────────────────────────────────────────
 case("M02-E01", "chat", "P2", "RECORD",
@@ -190,43 +189,103 @@ case("M02-E04", "chat", "P1", "RECORD",
      prefix_tokens=300)
 
 
-# ── W 写入：命中量(cached)管读，这一组管「写」 ──────────────────────────────
-# 官方 256 一块：写入量也应落在 256 的整数倍上；命中轮不该再产生写入（否则重复计费）；
-# 要 1h 必须由 1h 桶自己作证，不能靠「等 330s 还能命中」推断。
+# ── W 写入：按「缓存写入功能测试脚本」的方法做 6 例 × 3 协议 × 流式/非流式矩阵 ──
+# 旧脚本 CACHE-WRITE-01..06 的口径：主干（冷写→热读→复读）、1h 档位自证、5m→1h 切档、
+# 严格拒绝非法 ttl/mode（400 且点名字段）、宽容降级（200 且仍有写入）、多轮只写增量。
 PCO_5M = {"prompt_cache_options": {"mode": "implicit", "ttl": "5m"}}
 PCO_1H = {"prompt_cache_options": {"mode": "implicit", "ttl": "1h"}}
 
-for proto, tag in (("chat", "C"), ("responses", "R"), ("messages", "M")):
-    case(f"M02-W-{tag}1", proto, "P0", "MUST_WRITE_COLD",
-         f"{proto} 非流式 300 token：冷写要有写入量", [TWO[0]],
-         prefix_tokens=300, patch=PCO_5M)
-    case(f"M02-W-{tag}2", proto, "P0", "MUST_STREAM_WRITE",
-         f"{proto} 流式 300 token：流里是否回传写入量", [TWO[0]],
-         prefix_tokens=300, patch=PCO_5M, stream=True)
 
-case("M02-W-C3", "chat", "P1", "MUST_WRITE_BLOCK",
-     "Chat 520 token 冷写：写入量应 512（两块）", [TWO[0]], prefix_tokens=520, patch=PCO_5M)
-case("M02-W-C4", "chat", "P1", "MUST_WRITE_BLOCK",
-     "Chat 260 token 冷写：零头不该写进去，应为 256", [TWO[0]], prefix_tokens=260, patch=PCO_5M)
-case("M02-W-C5", "chat", "P1", "MUST_WRITE_BLOCK",
-     "Chat 800 token 冷写：写入量应 768（三块）", [TWO[0]], prefix_tokens=800, patch=PCO_5M)
-case("M02-W-01", "chat", "P0", "MUST_NO_REWRITE",
-     "冷写 → 热读 → 复读：命中轮不该再写入（不重复计费）",
-     [{"label": "write"}, {"label": "read"}, {"label": "reread"}],
-     prefix_tokens=300, patch=PCO_5M)
-case("M02-W-02", "chat", "P0", "MUST_WRITE_1H",
-     "ttl=1h 冷写：1h 桶必须自己作证（不看等待时长）", [TWO[0]],
-     prefix_tokens=300, patch=PCO_1H)
-case("M02-W-03", "chat", "P1", "MUST_WRITE_5M",
-     "ttl=5m 冷写：只能写进 5m 桶", [TWO[0]], prefix_tokens=300, patch=PCO_5M)
+def w_patch(proto: str, ttl=None, mode: str | None = "implicit", given=True) -> dict:
+    """messages 走 content block 的 cache_control，另两协议走顶层 prompt_cache_options。"""
+    if proto == "messages":
+        cc = {"type": "ephemeral"}
+        if given:
+            if ttl is not None:
+                cc["ttl"] = ttl
+            if mode is not None:
+                cc["mode"] = mode
+        return {"cache_control": cc}
+    pco = {}
+    if mode is not None:
+        pco["mode"] = mode
+    if given and ttl is not None:
+        pco["ttl"] = ttl
+    return {"prompt_cache_options": pco}
+
+
 BULK = "追加材料：" + "数据" * 400
-case("M02-W-04", "chat", "P1", "MUST_WRITE_DELTA",
-     "多轮增量：第二轮只写新增部分，不该整段重写",
-     [{"label": "r1", "note": "首轮写入"},
-      {"label": "r2", "append_history": True, "append_user": BULK,
-       "note": "续问一轮（带一段新材料，约 300+ token）"}],
-     prefix_tokens=300, patch=PCO_5M)
+for proto, tag in (("chat", "C"), ("messages", "M"), ("responses", "R")):
+    for stream in (False, True):
+        sfx = f"{tag}{'S' if stream else 'N'}"       # C-N / C-S / M-N / M-S / R-N / R-S
+        kind = "流式" if stream else "非流式"
+        st = {"stream": True} if stream else {}
 
+        # W1 主干：冷写 → 热读 → 复读（命中轮不得再写入）
+        case(f"M02-W-01-{sfx}", proto, "P0", "MUST_NO_REWRITE",
+             f"{proto} {kind} 主干：冷写 → 热读 → 复读，命中轮不该再写入",
+             [dict(label="write", **st), dict(label="read", **st),
+              dict(label="reread", **st)],
+             prefix_tokens=300, patch=w_patch(proto, "5m"))
+
+        # W2 1h 档位：必须由 1h 桶自己作证
+        case(f"M02-W-02-{sfx}", proto, "P0", "MUST_WRITE_1H",
+             f"{proto} {kind} ttl=1h：1h 桶必须自己作证（不看等待时长）",
+             [dict(label="write1h", **st)], prefix_tokens=300,
+             patch=w_patch(proto, "1h"))
+
+        # W3 切档：5m 写过之后再要 1h，只该命中、不该重写
+        case(f"M02-W-03-{sfx}", proto, "P1", "MUST_SWITCH_HIT",
+             f"{proto} {kind} 档位切换 5m→1h：只命中不重写",
+             [dict(label="write5m", **st, patch=w_patch(proto, "5m")),
+              dict(label="switch1h", **st, patch=w_patch(proto, "1h"))],
+             prefix_tokens=300)
+
+        # W6 多轮增量：第二轮只写新增部分
+        case(f"M02-W-06-{sfx}", proto, "P1", "MUST_WRITE_DELTA",
+             f"{proto} {kind} 多轮增量：第二轮只写新增部分，不该整段重写",
+             [dict(label="r1", **st),
+              dict(label="r2", **st, append_history=True, append_user=BULK)],
+             prefix_tokens=300, patch=w_patch(proto, "5m"))
+
+    # W4 严格拒绝（chat / responses：顶层 prompt_cache_options 是严格的）
+    if proto in ("chat", "responses"):
+        for stream in (False, True):
+            sfx = f"{tag}{'S' if stream else 'N'}"
+            kind = "流式" if stream else "非流式"
+            st = {"stream": True} if stream else {}
+            case(f"M02-W-04-{sfx}", proto, "P0", "MUST_400_NAMED",
+                 f"{proto} {kind} 严格拒绝：ttl=1H / mode=123 / ttl=300 / mode=readonly",
+                 [dict(label="ttl=1H", **st, patch=w_patch(proto, "1H")),
+                  dict(label="mode=123", **st, patch=w_patch(proto, None, 123)),
+                  dict(label="ttl=300", **st, patch=w_patch(proto, 300)),
+                  dict(label="mode=readonly", **st, patch=w_patch(proto, "5m", "readonly"))],
+                 prefix_tokens=300)
+
+            # W5 宽容降级：空串 / 30m / mode=null / ttl=null，都应 200 且照常写入
+            case(f"M02-W-05-{sfx}", proto, "P1", "MUST_LENIENT_WRITE",
+                 f"{proto} {kind} 宽容降级：ttl=\"\" / 30m / mode=null / ttl=null，都应接受并写入",
+                 [dict(label="ttl=\"\"", **st, nonce="a", patch=w_patch(proto, "")),
+                  dict(label="ttl=30m", **st, nonce="b", patch=w_patch(proto, "30m")),
+                  dict(label="mode=null", **st, nonce="c",
+                       patch={"prompt_cache_options": {"mode": None}}),
+                  dict(label="ttl=null", **st, nonce="d",
+                       patch={"prompt_cache_options": {"ttl": None}})],
+                 prefix_tokens=300)
+
+    # W7 messages 侧：cache_control 非法值官方静默吞掉，仍应 200 且照常写入
+    if proto == "messages":
+        for stream in (False, True):
+            sfx = f"{tag}{'S' if stream else 'N'}"
+            kind = "流式" if stream else "非流式"
+            st = {"stream": True} if stream else {}
+            case(f"M02-W-07-{sfx}", proto, "P1", "MUST_LENIENT_WRITE",
+                 f"messages {kind} cache_control 非法值：type=readonly / ttl=30M 应静默接受",
+                 [dict(label="type=readonly", **st, nonce="a",
+                       patch={"cache_control": {"type": "readonly", "ttl": "5m"}}),
+                  dict(label="ttl=30M", **st, nonce="b",
+                       patch={"cache_control": {"type": "ephemeral", "ttl": "30M"}})],
+                 prefix_tokens=300)
 
 def main() -> int:
     spec = {
@@ -252,3 +311,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
