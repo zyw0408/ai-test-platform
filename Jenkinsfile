@@ -93,7 +93,7 @@ pipeline {
         string(name: 'M01_TIMEOUT', defaultValue: '3600',
                 description: 'G14 整组超时秒数（45 条 × 2 模式 ≈ 90 请求，并发 2 约 6~8 分钟，留足余量）')
         booleanParam(name: 'G15', defaultValue: false,
-                description: '上下文缓存 · 整组（admission_suite/m02_cache.py：50 条 × 写入/命中/TTL/非法参数/隔离/组合，82 请求，报告按测试项→用例号排序）')
+                description: '上下文缓存 · 整组（admission_suite/m02_cache.py：86 条 × 块大小/行为变体/多轮/工具/参数容错/写入侧矩阵（含 8 路并发抢写），179 请求，报告按测试项→用例号排序）')
         string(name: 'M02_ONLY', defaultValue: '',
                 description: 'G15 只跑指定用例号，逗号分隔（如 M02-C01,M02-C09）；留空=全部 50 条')
         string(name: 'M02_CHANNEL', defaultValue: '166',
@@ -288,6 +288,19 @@ ${lines.join('\n')}
                         publishHTML(target: [
                             allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,
                             reportDir: 'results/G15', reportFiles: 'm02_cache.html', reportName: '模块02 上下文缓存'
+                        ])
+                    }
+                    // 模块 01+02 合并页：版式与 119 项官方基线报告一致，两份回执都在才出
+                    def m01r = 'results/G14/m01/m01_thinking_result.json'
+                    def m02r = 'results/G15/m02/m02_cache_result.json'
+                    if (fileExists(m01r) && fileExists(m02r)) {
+                        runCapture("\"${pyExe()}\" ci/render_modules_html.py --m01 \"${m01r}\" " +
+                                   "--m02 \"${m02r}\" -o \"results/modules_0102.html\"",
+                                   'results/modules_0102.log')
+                        publishHTML(target: [
+                            allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true,
+                            reportDir: 'results', reportFiles: 'modules_0102.html',
+                            reportName: '模块01+02 接入验收'
                         ])
                     }
                 }
@@ -794,3 +807,4 @@ def firstEnvValue(String path, List names) {
     }
     return ''
 }
+

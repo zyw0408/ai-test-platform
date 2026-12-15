@@ -575,7 +575,8 @@ def evaluate(case: dict, obs: list[dict]) -> tuple[str, str]:
     extra = ""
     if any(500 <= c < 600 for c in codes):
         extra = " ⚠5xx "
-    return "RECORD", f"status={codes} cached={[o.get('cached') for o in obs]}{extra}｜{line}"
+    seen_c = [o.get("cached") for o in obs if o.get("cached") is not None]
+    return "RECORD", f"status={codes} cached={seen_c if seen_c else '—'}{extra}｜{line}"
 
 
 # ── 执行 ────────────────────────────────────────────────────────────────────
