@@ -1,23 +1,18 @@
-# -*- coding: utf-8 -*-
-"""模块 02 · 写入侧专用报告（对齐 scripts/缓存写入功能测试脚本.py 的表形）。
-
-旧脚本的呈现方式：用例 × 协议 × 流式 的矩阵，每格一个判定，明细里逐步给出
-HTTP / 写入 / 读 / 5m / 1h —— 这里照搬这个形状，只是换成 HTML。
+"""模块 02 写入侧（W 组）渲染：一条基准一行、三协议一列，流式/非流式收到同一格里，
+具体每一步折叠在行末「明细」里。
 
 用法：
-  python ci/render_m02_write.py --spec ci/cases/m02_cache.json --out reports/2026-12/m02_cache_write_plan.html
-  python ci/render_m02_write.py --spec ci/cases/m02_cache.json --result temp/_m02_mock.json --out reports/2026-12/m02_cache_write.html
+    python ci/render_m02_write.py --spec ci/cases/m02_cache.json --out reports/2026-12/m02_cache_write_plan.html
+    python ci/render_m02_write.py --spec ci/cases/m02_cache.json --result temp/_m02_mock.json \
+        --out reports/2026-12/m02_cache_write.html
 """
 from __future__ import annotations
 
 import argparse
 import html
 import json
-from collections import Counter, OrderedDict
-from datetime import datetime
+from collections import OrderedDict
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
 
 BASES = OrderedDict([
     ("W-01", ("主干：冷写 → 热读 → 复读", "命中轮不得再写入（不重复计费）")),
@@ -27,223 +22,237 @@ BASES = OrderedDict([
     ("W-05", ("宽容降级", "ttl=\"\" / 30m / mode=null / ttl=null → 200 且照常写入")),
     ("W-06", ("多轮增量", "第二轮只写新增部分，writ < 输入 token")),
     ("W-07", ("messages 静默接受", "cache_control 非法值官方吞掉仍 200")),
-    ("W-08", ("8 路并发抢写", "同时冷写只该落 1 份，命中轮不再写（旧脚本 conc=8）")),
+    ("W-08", ("8 路并发抢写", "同时冷写只该落 1 份，命中轮不再写")),
 ])
 
-PROTOS = [("chat", "Chat"), ("messages", "Messages"), ("responses", "Responses")]
+PROTOS = [("C", "Chat"), ("M", "Messages"), ("R", "Responses")]
 VERDICT_CN = {"PASS": "通过", "FAIL": "失败", "RECORD": "记录", "ERROR": "异常", "SKIP": "未跑"}
 VC = {"PASS": "ok", "FAIL": "bad", "RECORD": "warn", "ERROR": "bad", "SKIP": "muted"}
 
+CSS = """
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e8ee;--dim:#9aa4b2;
+      --ok:#2ea043;--bad:#d1495b;--warn:#e08b00;--muted:#6b7280;--cw:#e08b00;--cr:#3b82f6;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{padding:26px 32px 12px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:21px;font-weight:650}
+.sub{color:var(--dim);font-size:13px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;padding:16px 32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:104px}
+.card .k{color:var(--dim);font-size:12px}
+.card .v{font-size:19px;font-weight:650;margin-top:2px}
+.wrap{padding:0 32px 46px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{background:#1d222b;color:var(--dim);font-size:12px;font-weight:600}
+tbody th{width:250px;font-weight:600}
+tbody th .crit{display:block;color:var(--dim);font-size:12px;font-weight:400;margin-top:2px}
+td.pcell{width:196px}
+.pill{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:600;margin-right:6px}
+.pill.ok{background:rgba(46,160,67,.16);color:var(--ok)}
+.pill.bad{background:rgba(209,73,91,.16);color:var(--bad)}
+.pill.warn{background:rgba(224,139,0,.16);color:var(--warn)}
+.pill.muted{background:rgba(107,114,128,.18);color:var(--muted)}
+.mrow{display:flex;align-items:center;gap:4px;margin:3px 0;white-space:nowrap}
+.mrow .tag{color:var(--dim);font-size:11.5px;width:38px;flex:none}
+.num{color:var(--dim);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.num b{color:var(--fg);font-weight:600}
+.num .cw{color:var(--cw)}
+.num .cr{color:var(--cr)}
+.num .c1h{color:#a78bfa}
+.na{color:var(--muted);font-size:12px}
+details{display:inline-block;width:100%}
+.more{background:#1b2230;border:1px solid #2b3446;color:#7aa2f7;font-size:12.5px;
+      padding:3px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.more:hover{background:#222b3c}
+tr.drawer>td{background:#11141a;padding:12px 14px 14px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dcol{border-left:2px solid var(--line);padding-left:10px}
+.dcolh{color:var(--dim);font-size:11.5px;letter-spacing:.04em;margin-bottom:6px}
+.dl{margin-top:8px}
+.dcase{margin-bottom:11px}
+.dcase .h{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--fg)}
+.step{display:inline-block;background:#161a22;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:3px 4px 0 0;font-size:11.5px;color:var(--dim)}
+.step b{color:var(--fg);font-weight:600}
+.step .s{color:var(--ok)}
+.why{color:var(--dim);font-size:12px;margin-top:3px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#c9d1d9;background:#11141a;padding:1px 5px;border-radius:4px}
+footer{color:var(--dim);font-size:12px;padding:0 32px 30px}
+"""
 
-def esc(s) -> str:
-    return html.escape(str(s if s is not None else ""))
+
+def esc(v) -> str:
+    return html.escape("" if v is None else str(v))
 
 
-def base_of(cid: str) -> str:
-    """M02-W-04-CN → W-04"""
-    tail = cid.split("-", 1)[-1]          # W-04-CN
-    parts = tail.split("-")
-    return "-".join(parts[:2]) if len(parts) >= 2 else tail
+def load(p: str) -> dict:
+    return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
-def proto_stream(cid: str) -> tuple[str, str]:
-    tail = cid.rsplit("-", 1)[-1]          # CN / CS / MN / MS / RN / RS
-    m = {"C": "chat", "M": "messages", "R": "responses"}
-    return m.get(tail[:1], "chat"), ("流式" if tail[1:] == "S" else "非流式")
-
-
-def cell(rec: dict | None) -> str:
-    if not rec:
-        return '<td class="cell na">—</td>'
-    v = rec.get("verdict", "SKIP")
-    obs = rec.get("obs") or []
+def brief(obs: list[dict]) -> str:
+    """把一条用例压成「写X →读Y/写Z」；并发步压成「8路 写1/读7」。"""
+    if not obs:
+        return ""
+    first, last = obs[0], obs[-1]
+    if first.get("status") not in (200, None):
+        return f"首{esc(first.get('status'))}"
     bits = []
-    if obs and (obs[0].get("n") or 1) > 1:          # 并发步骤：看「几路写了几份」
-        first, last = obs[0], obs[-1]
-        bits.append(f"{first['n']}路 写{first.get('writeN')}/读{first.get('readN')}")
+    if (first.get("n") or 1) > 1:
+        bits.append(f"{first['n']}路 <span class='cw'>写{esc(first.get('writeN'))}</span>"
+                    f"/<span class='cr'>读{esc(first.get('readN'))}</span>")
         if len(obs) > 1:
-            bits.append(f"→写{last.get('writeN')}/读{last.get('readN')}")
-    elif obs:
-        first, last = obs[0], obs[-1]
-        if first.get("status") not in (200, None):
-            bits.append(f"首{fist_status(first)}")
-        elif first.get("writ") is not None:
-            bits.append(f"写{first['writ']}")
-        if len(obs) > 1:
-            if last.get("cached") is not None:
-                bits.append(f"→读{last['cached']}/写{last.get('writ')}")
+            bits.append(f"→<span class='cw'>写{esc(last.get('writeN'))}</span>"
+                        f"/<span class='cr'>读{esc(last.get('readN'))}</span>")
+    else:
+        if first.get("writ") is not None:
+            bits.append(f"写<b class='cw'>{esc(first['writ'])}</b>")
+        if len(obs) > 1 and last.get("cached") is not None:
+            bits.append(f"→读<b class='cr'>{esc(last['cached'])}</b>/写<b class='cw'>{esc(last.get('writ'))}</b>")
         elif last.get("cached") is not None:
-            bits.append(f"读{last['cached']}")
-        one1h = next((o["w1h"] for o in obs if o.get("w1h")), 0)
-        if one1h:
-            bits.append(f"1h{one1h}")
-    tail = " ".join(bits[:3])
-    return (f'<td class="cell"><span class="pill {VC.get(v, "muted")}">{VERDICT_CN.get(v, v)}</span>'
-            f'<span class="num">{esc(tail)}</span></td>')
+            bits.append(f"读<b class='cr'>{esc(last['cached'])}</b>")
+    one1h = next((o["w1h"] for o in obs if o.get("w1h")), 0)
+    if one1h:
+        bits.append(f"1h<b class='c1h'>{esc(one1h)}</b>")
+    return " ".join(bits)
 
 
-def fist_status(o: dict) -> str:
-    return esc(o.get("status"))
-
-
-def detail_row(rec: dict) -> str:
-    obs = rec.get("obs") or []
-    steps = []
+def steps_of(obs: list[dict]) -> str:
+    out = []
     for o in obs:
-        w = o.get("writ")
-        c = o.get("cached")
-        parts = [f'<b>{esc(o.get("label"))}</b>',
-                 f'<span class="s">{esc(o.get("status"))}</span>']
-        if (o.get("n") or 1) > 1:                   # 并发步：几路写了几份、几路命中
-            parts.append(f'{o["n"]}路 写<b class="cw">{esc(o.get("writeN"))}</b>'
-                         f'/读<b class="cr">{esc(o.get("readN"))}</b>')
-            steps.append('<span class="step">' + " ".join(parts) + "</span>")
+        if o.get("status") is None:
             continue
-        if w is not None:
-            parts.append(f'写<b class="cw">{esc(w)}</b>')
-        if c is not None:
-            parts.append(f'读<b class="cr">{esc(c)}</b>')
+        parts = [f"<b>{esc(o.get('label'))}</b>", f"<span class='s'>{esc(o.get('status'))}</span>"]
+        if (o.get("n") or 1) > 1:
+            parts.append(f"{o['n']}路 写<b class='cw'>{esc(o.get('writeN'))}</b>"
+                         f"/读<b class='cr'>{esc(o.get('readN'))}</b>")
+            out.append("<span class='step'>" + " ".join(parts) + "</span>")
+            continue
+        if o.get("writ") is not None:
+            parts.append(f"写<b class='cw'>{esc(o.get('writ'))}</b>")
+        if o.get("cached") is not None:
+            parts.append(f"读<b class='cr'>{esc(o.get('cached'))}</b>")
         if o.get("w5m"):
-            parts.append(f'5m<b>{esc(o.get("w5m"))}</b>')
+            parts.append(f"5m<b>{esc(o.get('w5m'))}</b>")
         if o.get("w1h"):
-            parts.append(f'1h<b class="c1h">{esc(o.get("w1h"))}</b>')
-        steps.append('<span class="step">' + " ".join(parts) + "</span>")
+            parts.append(f"1h<b class='c1h'>{esc(o.get('w1h'))}</b>")
+        out.append("<span class='step'>" + " ".join(parts) + "</span>")
+    return "".join(out)
+
+
+def line(rec: dict | None, mode: str) -> str:
+    tag = f"<span class='tag'>{mode}</span>"
+    if not rec:
+        return f"<div class='mrow'>{tag}<span class='na'>—</span></div>"
     v = rec.get("verdict", "SKIP")
-    return ("<tr>"
-            f'<td class="mono">{esc(rec["id"])}</td>'
-            f'<td class="mono">{esc(rec.get("proto"))}</td>'
-            f'<td>{"流式" if rec.get("stream") else "非流式"}</td>'
-            f'<td>{"".join(steps)}</td>'
-            f'<td><span class="pill {VC.get(v, "muted")}">{VERDICT_CN.get(v, v)}</span></td>'
-            f'<td class="reason">{esc((rec.get("detail") or "").split("｜")[0])}</td>'
-            "</tr>")
+    return (f"<div class='mrow'>{tag}<span class='pill {VC.get(v, 'muted')}'>{VERDICT_CN.get(v, v)}</span>"
+            f"<span class='num'>{brief(rec.get('obs') or [])}</span></div>")
 
 
-def render(spec: dict, result: dict | None) -> str:
-    cases = [c for c in spec["cases"] if c["id"].startswith("M02-W-")]
-    recs = {r["id"]: r for r in (result or {}).get("cases", [])}
-    for c in cases:
-        p, st = proto_stream(c["id"])
-        c["_p"], c["_s"] = p, st
-        if c["id"] in recs:
-            recs[c["id"]].setdefault("proto", p)
-            recs[c["id"]].setdefault("stream", st == "流式")
-    cnt = Counter(r["verdict"] for r in recs.values())
-    reqs = (result or {}).get("requests") or sum(len(c.get("steps") or [{}]) for c in cases)
-    elapsed = (result or {}).get("elapsed_sec")
-    model = (result or {}).get("model") or "kimi-k3.1-pro（计划）"
-    base_url = (result or {}).get("base") or "未指定渠道"
-    when = (result or {}).get("started") or datetime.now().strftime("%Y-%m-%d %H:%M")
-    ran = bool(result)
-
-    # 矩阵：行=基线用例，列=协议×流式
-    grid = OrderedDict()
-    for b in BASES:
-        grid[b] = {}
-    for c in cases:
-        grid.setdefault(base_of(c["id"]), {})[(c["_p"], c["_s"])] = c
-
-    head_cols = "".join(f'<th>{esc(n)}<br><span class="th2">{"非流式" if s == "非流式" else "流式"}</span></th>'
-                        for p, n in PROTOS for s in ("非流式", "流式"))
-
-    rows = []
-    for b, (title, sub) in BASES.items():
-        cells = []
-        for p, _ in PROTOS:
-            for s in ("非流式", "流式"):
-                c = grid.get(b, {}).get((p, s))
-                cells.append(cell(recs.get(c["id"]) if c else None))
-        rows.append(f'<tr><td class="bname"><b>{b}</b> {esc(title)}<div class="sub">{esc(sub)}</div></td>'
-                    + "".join(cells) + "</tr>")
-
-    wrecs = [r for k, r in recs.items() if k.startswith("M02-W-")]
-    detail = "".join(detail_row(r) for r in sorted(wrecs, key=lambda r: r["id"])) or \
-             '<tr><td colspan="6" class="na">计划视图：尚无结果</td></tr>'
-
-    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>模块 02 写入侧 · {esc(base_url)}</title>
-<style>
-:root{{--bg:#0b0d12;--ink:#e6edf3;--dim:#8b949e;--line:#232a36;--card:#12161f;
- --good:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff;--mono:ui-monospace,Consolas,monospace;}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}}
-header{{padding:22px 28px 12px;border-bottom:1px solid var(--line)}}
-h1{{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:.2px}}
-.meta{{color:var(--dim);font-size:12.5px}}
-.cards{{display:flex;gap:12px;padding:16px 28px;flex-wrap:wrap}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:96px}}
-.card b{{display:block;font-size:22px;line-height:1.2}}
-.card span{{color:var(--dim);font-size:12px}}
-.wrap{{padding:6px 28px 40px}}
-h2{{font-size:15px;margin:26px 0 10px;font-weight:600}}
-table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
-th,td{{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}}
-th{{background:#151b26;font-size:12.5px;text-align:left;font-weight:600;white-space:nowrap}}
-.th2{{color:var(--dim);font-weight:400;font-size:11px}}
-tr:last-child td{{border-bottom:none}}
-td.cell{{text-align:center;min-width:112px}}
-.bname{{min-width:210px}}
-.sub{{color:var(--dim);font-size:11.5px;margin-top:2px}}
-.num{{display:block;color:var(--dim);font:11px var(--mono);margin-top:3px}}
-.na{{color:var(--dim);text-align:center}}
-.pill{{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid}}
-.pill.ok{{color:var(--good);border-color:#1f6f36;background:#0f2417}}
-.pill.bad{{color:var(--bad);border-color:#7d2424;background:#2a1213}}
-.pill.warn{{color:var(--warn);border-color:#6b4c14;background:#241c0e}}
-.pill.muted{{color:var(--dim);border-color:var(--line)}}
-.mono{{font-family:var(--mono);font-size:12.5px}}
-.step{{display:inline-block;margin:0 6px 4px 0;padding:1px 7px;border:1px solid var(--line);border-radius:6px;font:11.5px var(--mono)}}
-.step .s{{color:var(--dim)}}
-.cw{{color:#7ee787}} .cr{{color:var(--acc)}} .c1h{{color:#d2a8ff}}
-.reason{{color:#c9d1d9;font-size:12.5px}}
-.foot{{color:var(--dim);font-size:12px;padding:0 28px 30px}}
-code{{font-family:var(--mono);background:#151b26;padding:1px 5px;border-radius:4px}}
-</style></head><body>
-<header>
- <h1>模块 02 · 写入侧（缓存写入量 / 不重复计费 / 档位桶）</h1>
- <div class="meta">{esc(base_url)} · {esc(model)} · {esc(when)} · {"实测" if ran else "计划视图（未跑）"}</div>
-</header>
-<div class="cards">
- <div class="card"><b>{len(cases)}</b><span>用例</span></div>
- <div class="card"><b>{cnt.get("PASS", 0)}</b><span>通过</span></div>
- <div class="card"><b>{cnt.get("RECORD", 0)}</b><span>记录</span></div>
- <div class="card"><b>{cnt.get("FAIL", 0)}</b><span>失败</span></div>
- <div class="card"><b>{reqs}</b><span>请求数</span></div>
- <div class="card"><b>{f"{elapsed:.0f}s" if elapsed else "—"}</b><span>耗时</span></div>
-</div>
-<div class="wrap">
- <h2>一、矩阵（用例 × 协议 × 流式）</h2>
- <table><colgroup><col style="width:230px"></colgroup><thead><tr><th>用例</th>{head_cols}</tr></thead>
- <tbody>{"".join(rows)}</tbody></table>
-
- <h2>二、明细（逐步给 HTTP / 写入 / 读 / 分桶）</h2>
- <table><colgroup><col style="width:120px"><col style="width:92px"><col style="width:66px"><col><col style="width:70px"><col style="width:280px"></colgroup><thead><tr><th>用例</th><th>协议</th><th>流式</th><th>步骤</th><th>判定</th><th>依据</th></tr></thead>
- <tbody>{detail}</tbody></table>
-</div>
-<div class="foot">判据口径：<code>cached</code> 管读、<code>writ</code> 管写；写入量取
-<code>cache_write_tokens</code> / <code>cache_creation_input_tokens</code>，分桶取
-<code>cache_creation.ephemeral_5m/1h_input_tokens</code>。1h 档位只看桶，不看等待时长。</div>
-</body></html>"""
+def detail_block(recs: list[dict]) -> str:
+    if not recs:
+        return "<span class='na'>本行无适用用例</span>"
+    cols = []
+    for i, (_key, label) in enumerate(PROTOS):
+        group = recs[i * 2:i * 2 + 2]
+        if not group:
+            cols.append(f"<div class='dcol'><div class='dcolh'>{label}</div><span class='na'>不适用</span></div>")
+            continue
+        body = []
+        for rec in group:
+            v = rec.get("verdict", "SKIP")
+            why = (rec.get("detail") or "").split("｜")[0]
+            body.append(
+                f"<div class='dcase'><div class='h'>{esc(rec.get('id'))} "
+                f"<span class='pill {VC.get(v, 'muted')}'>{VERDICT_CN.get(v, v)}</span></div>"
+                f"{steps_of(rec.get('obs') or [])}"
+                f"<div class='why'>{esc(why)}</div></div>"
+            )
+        cols.append(f"<div class='dcol'><div class='dcolh'>{label}</div>{''.join(body)}</div>")
+    return f"<div class='dgrid'>{''.join(cols)}</div>"
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--spec", default="ci/cases/m02_cache.json")
-    ap.add_argument("--result")
+    ap = argparse.ArgumentParser(description="模块 02 写入侧矩阵（三协议合并 + 折叠明细）")
+    ap.add_argument("--spec", required=True)
+    ap.add_argument("--result", help="回执 JSON；不给就是计划视图")
     ap.add_argument("--out", required=True)
-    a = ap.parse_args()
-    spec = json.loads((ROOT / a.spec).read_text(encoding="utf-8"))
-    result = json.loads(Path(a.result).read_text(encoding="utf-8")) if a.result else None
-    out = Path(a.out)
+    ap.add_argument("--title", default="模块 02 写入侧 · 缓存写入矩阵")
+    args = ap.parse_args()
+
+    spec = load(args.spec)
+    by_id = {c["id"]: c for c in spec.get("cases") or []}
+    recs = {c["id"]: c for c in (load(args.result).get("cases") or [])} if args.result else {}
+    meta = load(args.result) if args.result else {}
+
+    rows, n_all, n_pass, n_fail, n_rec = [], 0, 0, 0, 0
+    for base, (title, crit) in BASES.items():
+        cells, detail = [], []
+        for key, _label in PROTOS:
+            pair = []
+            inner = []
+            for mode, suffix in (("非流式", "N"), ("流式", "S")):
+                cid = f"M02-{base}-{key}{suffix}"
+                rec = recs.get(cid)
+                pair.append(line(rec, mode))
+                if rec:
+                    inner.append(rec)
+                    n_all += 1
+                    v = rec.get("verdict")
+                    n_pass += v == "PASS"
+                    n_fail += v == "FAIL"
+                    n_rec += v in ("RECORD", "SKIP")
+                elif cid in by_id:
+                    n_all += 1
+            cells.append("<td class='pcell'>" + "".join(pair) + "</td>")
+            detail.extend(inner)
+        rows.append(
+            f"<tr><th>{esc(title)}<span class='crit'>{esc(crit)}</span></th>"
+            + "".join(cells)
+            + f"<td><button class='more' data-n='{len(detail)}'>展开 {len(detail)} 条 ▾</button></td></tr>"
+            + f"<tr class='drawer' hidden><td colspan='5'>{detail_block(detail)}</td></tr>"
+        )
+
+    count = len([c for c in by_id if c.startswith("M02-W-")])
+    cards = [
+        ("写入侧用例", count),
+        ("已判", n_all if args.result else 0),
+        ("通过", n_pass),
+        ("记录", n_rec),
+        ("失败", n_fail),
+        ("请求", meta.get("requests") or "—"),
+    ]
+    head = "".join(f"<div class='card'><div class='k'>{k}</div><div class='v'>{esc(v)}</div></div>"
+                   for k, v in cards)
+    mode = ("实测回执 " + esc(Path(args.result).name)) if args.result else "计划视图（尚未执行）"
+    body = f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
+<title>{esc(args.title)}</title><style>{CSS}</style></head><body>
+<header><h1>{esc(args.title)}</h1>
+<div class='sub'>{mode} · 一列一协议，同格的「非流式 / 流式」两行并排；每一步的写入/命中折叠在行末</div></header>
+<div class='cards'>{head}</div>
+<div class='wrap'>
+<table><thead><tr><th>基准（7 类 + 并发）</th><th>Chat</th><th>Messages</th><th>Responses</th><th style='width:230px'>明细</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table>
+<div class='sub' style='margin-top:12px'>读 <code>cached</code> 管读、<code>writ</code> 管写；
+写入量取 <code>cache_write_tokens</code> / <code>cache_creation_input_tokens</code>，分桶取
+<code>cache_creation.ephemeral_5m_input_tokens</code> / <code>..._1h_...</code>。</div>
+</div>
+<footer>由 ci/render_m02_write.py 生成 · 用例表 {esc(Path(args.spec).name)}</footer>
+<script>
+document.querySelectorAll('button.more').forEach(function (b) {{
+  b.addEventListener('click', function () {{
+    var tr = b.closest('tr'), d = tr.nextElementSibling;
+    d.hidden = !d.hidden;
+    b.textContent = d.hidden ? ('展开 ' + b.dataset.n + ' 条 ▾') : '收起 ▴';
+  }});
+}});
+</script>
+</body></html>"""
+    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    body = render(spec, result)
-    out.write_text(body, encoding="utf-8", newline="\n")
-    print(f"{out}  {len(body.encode('utf-8'))} 字节  写入侧用例 "
-          f"{sum(1 for c in spec['cases'] if c['id'].startswith('M02-W-'))}")
+    out.write_text(body, encoding="utf-8")
+    print(f"{out}  {out.stat().st_size} 字节  写入侧用例 {count}（已判 {n_all}）")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
