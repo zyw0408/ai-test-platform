@@ -2220,6 +2220,171 @@
      "ttl": "5m"
     }
    }
+  },
+  {
+   "id": "M02-F01",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "RECORD",
+   "title": "Chat 写入后，Messages 打同前缀是否命中（跨协议是否共享缓存池）",
+   "steps": [
+    {
+     "label": "chat 冷写"
+    },
+    {
+     "label": "messages 读",
+     "proto": "messages"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-F02",
+   "proto": "chat",
+   "model": "all",
+   "level": "P0",
+   "rule": "RECORD",
+   "title": "Chat 写入后，Responses 打同前缀是否命中",
+   "steps": [
+    {
+     "label": "chat 冷写"
+    },
+    {
+     "label": "responses 读",
+     "proto": "responses"
+    }
+   ],
+   "prefix_tokens": 300,
+   "patch": {
+    "prompt_cache_options": {
+     "mode": "implicit",
+     "ttl": "5m"
+    }
+   }
+  },
+  {
+   "id": "M02-F03",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "400 之后同前缀是否仍能正常写入并命中（错误请求不该污染缓存）",
+   "steps": [
+    {
+     "label": "bad 400",
+     "patch": {
+      "prompt_cache_options": {
+       "mode": "explicit"
+      }
+     }
+    },
+    {
+     "label": "冷写"
+    },
+    {
+     "label": "命中"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-F05-255",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "边界三点：255 token 前缀的写入量（看是否凑整到 256）",
+   "steps": [
+    {
+     "label": "写"
+    },
+    {
+     "label": "读"
+    }
+   ],
+   "prefix_tokens": 255
+  },
+  {
+   "id": "M02-F05-256",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "边界三点：256 token 前缀的写入量（看是否凑整到 256）",
+   "steps": [
+    {
+     "label": "写"
+    },
+    {
+     "label": "读"
+    }
+   ],
+   "prefix_tokens": 256
+  },
+  {
+   "id": "M02-F05-257",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "MUST_BLOCK_ALIGNED",
+   "title": "边界三点：257 token 前缀的写入量（看是否凑整到 256）",
+   "steps": [
+    {
+     "label": "写"
+    },
+    {
+     "label": "读"
+    }
+   ],
+   "prefix_tokens": 257
+  },
+  {
+   "id": "M02-F06",
+   "proto": "chat",
+   "model": "all",
+   "level": "P2",
+   "rule": "RECORD",
+   "title": "末条 assistant 预填（prefill）下缓存是否仍命中",
+   "steps": [
+    {
+     "label": "写"
+    },
+    {
+     "label": "读",
+     "prefill": "好的，"
+    }
+   ],
+   "prefix_tokens": 300
+  },
+  {
+   "id": "M02-F07",
+   "proto": "chat",
+   "model": "all",
+   "level": "P1",
+   "rule": "RECORD",
+   "title": "同文本不同 reasoning_effort：缓存是否串味（low 写 → high 读）",
+   "steps": [
+    {
+     "label": "low 写",
+     "patch": {
+      "reasoning_effort": "low"
+     }
+    },
+    {
+     "label": "high 读",
+     "patch": {
+      "reasoning_effort": "high"
+     }
+    }
+   ],
+   "prefix_tokens": 300
   }
  ]
 }

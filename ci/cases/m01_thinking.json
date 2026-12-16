@@ -939,6 +939,66 @@
       "patch": {
         "max_tokens": 256
       }
+    },
+    {
+      "id": "M01-E01",
+      "proto": "chat",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Chat reasoning_effort 四档：思考长度是否随档位递增",
+      "tiers": [
+        {
+          "label": "low",
+          "patch": {
+            "reasoning_effort": "low"
+          }
+        },
+        {
+          "label": "medium",
+          "patch": {
+            "reasoning_effort": "medium"
+          }
+        },
+        {
+          "label": "high",
+          "patch": {
+            "reasoning_effort": "high"
+          }
+        },
+        {
+          "label": "max",
+          "patch": {
+            "reasoning_effort": "max"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01-E02",
+      "proto": "chat",
+      "model": "all",
+      "level": "P1",
+      "rule": "RECORD",
+      "title": "Chat 多轮保留思考：回报思考后再问，思考是否被复用",
+      "multi_turn": {
+        "turns": [
+          "请判断 3.3 与 9.9 哪个大，只回较大的数。",
+          "那这个数和 12 比呢？"
+        ],
+        "keep_reasoning": true
+      }
+    },
+    {
+      "id": "M01-E03",
+      "proto": "chat",
+      "model": "all",
+      "level": "P2",
+      "rule": "RECORD",
+      "title": "Chat max_tokens 小于思考长度：截断还是报错",
+      "patch": {
+        "max_tokens": 64
+      }
     }
   ]
 }

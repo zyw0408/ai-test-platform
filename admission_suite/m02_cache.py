@@ -95,7 +95,7 @@ def case_sort_key(cid: str) -> tuple:
 # ── 请求构造 ────────────────────────────────────────────────────────────────
 def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
                   max_tokens: int = 0) -> tuple[str, dict]:
-    proto = case["proto"]
+    proto = step.get("proto") or case["proto"]
     pdef = spec["protocols"][proto]
     prompts = spec["prompts"]
 
@@ -159,6 +159,19 @@ def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
                 {"role": "assistant", "content": "收到，这是上一轮的回答。"},
                 {"role": "user", "content": "那第一个数字是多少？"},
             ])
+
+    if step.get("prefill"):
+        # 末条 assistant 预填：有些渠道对 prefill 走不同上下文路径，缓存可能不共享
+        if proto == "responses":
+            cur = base.get("input")
+            if isinstance(cur, str):
+                base["input"] = [{"role": "user",
+                                  "content": [{"type": "input_text", "text": cur}]}]
+            base["input"].append({"role": "assistant", "content": [
+                {"type": "output_text", "text": step["prefill"]}]})
+        else:
+            base.setdefault("messages", []).append(
+                {"role": "assistant", "content": step["prefill"]})
 
     if base.pop("vision_placeholder", False):
         if proto == "chat":
@@ -596,9 +609,10 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
         return o
 
     path, payload = build_payload(spec, case, step, ctx.model, max_tokens)
+    proto = step.get("proto") or case["proto"]
     t0 = time.time()
     if case.get("stream"):
-        if case["proto"] == "chat":
+        if proto == "chat":
             payload.setdefault("stream_options", {"include_usage": True})
         payload["stream"] = True
         events, meta = C.stream_sse(ctx, path, payload, max_events=6000)
@@ -610,11 +624,11 @@ def run_step(ctx: C.Ctx, spec: dict, case: dict, step: dict, timeout: int,
     else:
         status, body = C.post_json(ctx, path, payload, timeout)
         ms = int((time.time() - t0) * 1000)
-        cached = cached_of(body, case["proto"])
-        tok = tokens_of(body, case["proto"])
+        cached = cached_of(body, proto)
+        tok = tokens_of(body, proto)
         write = write_of(body)
         w5m, w1h = tier_of(body)
-        text = text_of(body, case["proto"])
+        text = text_of(body, proto)
         raw = text if status == 200 else str(body)[:220]
     o.update(status=status, cached=cached, tok=tok, ms=ms, text=raw, writ=write,
              w5m=w5m, w1h=w1h,

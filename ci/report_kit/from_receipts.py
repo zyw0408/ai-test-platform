@@ -44,6 +44,26 @@ def d1_model(spec: dict) -> str:
     return "{{model}}"
 
 
+def _m01_packets(modes: dict) -> list:
+    """从 tiers / multi_turn 的聚合 obs 里抽报文（E01/E02 这类多步用例）。"""
+    out = []
+    for mode, label in (("ns", "非流式"), ("s", "流式")):
+        obs = ((modes.get(mode) or {}).get("obs")) or {}
+        if not isinstance(obs, dict):
+            continue
+        for key, sub in obs.items():
+            if not isinstance(sub, dict) or sub.get("req") is None:
+                continue
+            resp = sub.get("resp")
+            out.append({
+                "title": f"{label} · {key} · HTTP {sub.get('status')}",
+                "request": sub.get("req"),
+                "response": resp if resp is not None else {"text": sub.get("text")},
+                "headers": sub.get("hdr") or {},
+            })
+    return out
+
+
 def m01_item(case: dict, spec_case: dict | None, spec: dict) -> dict:
     modes = case.get("modes") or {}
     ns = (modes.get("ns") or {}).get("obs") or {}
@@ -90,7 +110,7 @@ def m01_item(case: dict, spec_case: dict | None, spec: dict) -> dict:
     grp = GROUP_OF.get(cid[:1], "D")
     body = first.get("body")
     return {
-        "id": cid,
+        "id": case["id"],
         "title": case["title"],
         "level": case.get("level"),
         "verdict": case.get("verdict"),
@@ -100,6 +120,7 @@ def m01_item(case: dict, spec_case: dict | None, spec: dict) -> dict:
                      "body": clip(body) if body is not None else {"text": clip(first.get("text"), 400)},
                      "headers": first.get("hdr") or {}},
         "steps": steps,
+        "packets": _m01_packets(modes),
         "meta": {"requests": 2 if len(modes) == 2 else 1, "verdict_group": grp},
         "note": ("请求体按用例表的 patch 重建（脚本未落原始请求报文）；响应体与响应头取自回执。"
                  if req is not None else "响应体与响应头取自回执。"),
@@ -143,7 +164,7 @@ def m02_item(case: dict, spec_case: dict | None) -> dict:
             "headers": o.get("hdr") or {},
         })
     return {
-        "id": case["id"].replace("M02-", ""),
+        "id": case["id"],
         "title": case["title"],
         "level": case.get("level"),
         "verdict": case.get("verdict"),

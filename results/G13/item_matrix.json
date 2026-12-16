@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "channel": "—",
+  "model": "kimi-k3.1-pro",
+  "base_url": "https://pinducloud.com.cn/v1",
+  "runner": "ci/run_item_matrix.py",
+  "dry_run": true,
+  "units": 5,
+  "generated_at": "2026-12-09 12:47:31",
+  "matrix_clean": "D:/AI接入测试平台/ci/item_matrix.json"
+ },
+ "overall": "DRY_RUN",
+ "counts": {
+  "GATED": 9
+ },
+ "cases": [
+  {
+   "id": "1h",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "[pindu_cache_write_test] DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "5m",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "[pindu_cache_write_test] DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "bogus_mode",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "[pindu_cache_write_test] DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "implicit",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "[pindu_cache_write_test] DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "readonly",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "[pindu_cache_write_test] DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "C-097",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "C-098",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "C-099",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  },
+  {
+   "id": "C-100",
+   "tier": "A9 上下文缓存",
+   "verdict": "GATED",
+   "latency_s": null,
+   "note": "DRY_RUN：只列计划，未发请求",
+   "asserts": []
+  }
+ ]
+}

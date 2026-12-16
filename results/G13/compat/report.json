@@ -1,0 +1,31 @@
+{
+  "tool": "api-compat-probe",
+  "version": "1.1.0",
+  "generated_at": "2026-12-09T12:44:12+0800",
+  "model": "smoke",
+  "summary": {
+    "cases": 1,
+    "calls": 1,
+    "passed": 0,
+    "review": 0,
+    "failed": 1
+  },
+  "results": [
+    {
+      "case_id": "control.json",
+      "run_id": "control.json",
+      "repeat": 1,
+      "category": "对照组",
+      "title": "control.json",
+      "status": "failed",
+      "passed": false,
+      "http_status": 0,
+      "elapsed_seconds": 0.0,
+      "issues": [
+        "请求失败: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"
+      ],
+      "reviews": [],
+      "wire": ""
+    }
+  ]
+}

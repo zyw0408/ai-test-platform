@@ -293,6 +293,39 @@ for proto, tag in (("chat", "C"), ("messages", "M"), ("responses", "R")):
          [dict(label="cold8", conc=8), dict(label="hit8", conc=8)],
          prefix_tokens=300, patch=w_patch(proto, "5m"))
 
+# ── F 补充项：跨协议共享 / 错误不污染 / 块边界三点 / prefill / effort 不串味 ────
+case("M02-F01", "chat", "P0", "RECORD",
+     "Chat 写入后，Messages 打同前缀是否命中（跨协议是否共享缓存池）",
+     [dict(label="chat 冷写"), dict(label="messages 读", proto="messages")],
+     prefix_tokens=300, patch=w_patch("chat", "5m"))
+
+case("M02-F02", "chat", "P0", "RECORD",
+     "Chat 写入后，Responses 打同前缀是否命中",
+     [dict(label="chat 冷写"), dict(label="responses 读", proto="responses")],
+     prefix_tokens=300, patch=w_patch("chat", "5m"))
+
+case("M02-F03", "chat", "P1", "RECORD",
+     "400 之后同前缀是否仍能正常写入并命中（错误请求不该污染缓存）",
+     [dict(label="bad 400", patch={"prompt_cache_options": {"mode": "explicit"}}),
+      dict(label="冷写"), dict(label="命中")],
+     prefix_tokens=300)
+
+for tokn in (255, 256, 257):
+    case(f"M02-F05-{tokn}", "chat", "P1", "MUST_BLOCK_ALIGNED",
+         f"边界三点：{tokn} token 前缀的写入量（看是否凑整到 256）",
+         [dict(label="写"), dict(label="读")], prefix_tokens=tokn)
+
+case("M02-F06", "chat", "P2", "RECORD",
+     "末条 assistant 预填（prefill）下缓存是否仍命中",
+     [dict(label="写"), dict(label="读", prefill="好的，")], prefix_tokens=300)
+
+case("M02-F07", "chat", "P1", "RECORD",
+     "同文本不同 reasoning_effort：缓存是否串味（low 写 → high 读）",
+     [dict(label="low 写", patch={"reasoning_effort": "low"}),
+      dict(label="high 读", patch={"reasoning_effort": "high"})],
+     prefix_tokens=300)
+
+
 def main() -> int:
     spec = {
         "_comment": "模块 02 上下文缓存用例表。生成器 ci/build_m02_cases.py，勿手改。"

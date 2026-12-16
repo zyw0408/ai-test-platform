@@ -109,7 +109,9 @@ def fetch_logs(
     base_url = base_url.rstrip("/")
     ctx = ssl.create_default_context()
     all_logs = []
-    page = 0
+    # NewAPI /api/log/ 的 p 是 1-based：p=0 与 p=1 都返回第一页，
+    # 从 0 起翻会重复首页并在尾部漏掉 (total - 20*page_size) 条。必须从 1 起。
+    page = 1
 
     print(f"[*] 开始拉取日志: URL={base_url}, 时间戳区间={start_ts} ~ {end_ts}, Token={token_name or '全部'}, User={username or '全部'}")
 
@@ -146,8 +148,8 @@ def fetch_logs(
                 items = data.get("items", [])
                 total = data.get("total", 0)
                 
-                if page == 0:
-                    print(f"[*] 接口命中总记录数: {total} 条 (第 0 页响应耗时: {round(t1 - t0, 2)}s)")
+                if page == 1:
+                    print(f"[*] 接口命中总记录数: {total} 条 (第 1 页响应耗时: {round(t1 - t0, 2)}s)")
 
                 if not items:
                     break

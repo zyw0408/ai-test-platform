@@ -492,7 +492,9 @@ def run_mode(ctx, spec, case, mode, anthropic_prefix, raw_dir=None) -> tuple[str
         metric = "reasoning_tokens" if all(metas) and len(set(metas)) > 1 else "think_chars"
         agg = {t["label"]: {"status": o.get("status"), "think_chars": o.get("think_chars"),
                             "reasoning_tokens": o.get("reasoning_tokens"),
-                            "budget": o.get("budget")}
+                            "budget": o.get("budget"),
+                            "req": o.get("req"), "resp": o.get("body") or o.get("text"),
+                            "hdr": o.get("hdr")}
                for t, o in zip(case["tiers"], obs_list)}
         if mode == "s":
             # 流式只有字符口径，166 实测 low/high 会互有高低 → 只记录值
@@ -643,7 +645,10 @@ def run_multi_turn(ctx, spec, case, mode, anthropic_prefix, timeout, raw_dir=Non
     C.need((o2.get("think_chars") or 0) > 0, "第二轮思考消失（回传后应仍思考）")
     C.need(len((o2.get("text") or "").strip()) > 0, "第二轮没有正文，任务未完成")
     mode_cn = _mode_name(mode)
-    agg = {"r1": {"think_chars": think}, "r2": {"think_chars": o2.get("think_chars")}}
+    agg = {"r1": {"think_chars": think, "req": o1.get("req"),
+                  "resp": o1.get("body") or o1.get("text"), "hdr": o1.get("hdr")},
+           "r2": {"think_chars": o2.get("think_chars"), "req": o2.get("req"),
+                  "resp": o2.get("body") or o2.get("text"), "hdr": o2.get("hdr")}}
     return "PASS", f"{mode_cn} 两轮 200；轮1 think={think}字；轮2 think={o2.get('think_chars')}字", agg
 
 
