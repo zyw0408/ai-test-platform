@@ -701,7 +701,9 @@ def pyExe() {
         // agent 镜像差异很大（有的只装 python3、有的只装 python、有的在 /usr/local/bin），
         // 现场探一轮，把命中的第一个当解释器；全都没有就退回 python3 并在 0-Plan 里亮出来
         def found = sh(returnStdout: true, script: '''
-for c in python3 python /usr/local/bin/python3 /usr/bin/python3 /opt/conda/bin/python /opt/venv/bin/python; do
+JH="${JENKINS_HOME:-/var/jenkins_home}"
+for c in python3 python "$JH/tools/python/bin/python3" /var/jenkins_home/tools/python/bin/python3 \
+         /usr/local/bin/python3 /usr/bin/python3 /opt/conda/bin/python /opt/venv/bin/python; do
   if command -v "$c" >/dev/null 2>&1; then echo "$c"; break; fi
 done''').trim()
         return found ?: 'python3'
