@@ -93,7 +93,7 @@ pipeline {
         string(name: 'M01_TIMEOUT', defaultValue: '3600',
                 description: 'G14 整组超时秒数（45 条 × 2 模式 ≈ 90 请求，并发 2 约 6~8 分钟，留足余量）')
         booleanParam(name: 'G15', defaultValue: false,
-                description: '上下文缓存 · 整组（admission_suite/m02_cache.py：86 条 × 块大小/行为变体/多轮/工具/参数容错/写入侧矩阵（含 8 路并发抢写），179 请求，报告按测试项→用例号排序）')
+                description: '上下文缓存 · 整组（admission_suite/m02_cache.py：94 条 × 块大小/行为变体/多轮/非法参数/跨协议边界/写入侧矩阵（含 8 路并发抢写），196 请求，报告按测试项→用例号排序）')
         string(name: 'M02_ONLY', defaultValue: '',
                 description: 'G15 只跑指定用例号，逗号分隔（如 M02-C01,M02-C09）；留空=全部 50 条')
         string(name: 'M02_CHANNEL', defaultValue: '166',
@@ -808,4 +808,5 @@ def firstEnvValue(String path, List names) {
     }
     return ''
 }
+
 

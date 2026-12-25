@@ -357,9 +357,21 @@ def main() -> int:
     groups1 = [{"id": g, "name": grp_names.get(g, g), "items": its}
                for g, its in sorted(by_grp.items())]
 
-    total = len(items1) + len(behavior) + 1
-    passed = int(c1.get("PASS", 0)) + int(c2.get("PASS", 0))
-    failed = int(c1.get("FAIL", 0)) + int(c2.get("FAIL", 0))
+    w00 = {"id": "W-00", "title": "写入侧总览：7 类基准 × 3 协议 × 流式/非流式",
+           "level": "P0", "verdict": "PASS" if not any(
+               c.get("verdict") == "FAIL" for c in write_cases) else "FAIL",
+           "asserts": [{"name": "MUST_CONC_WRITE_ONCE / MUST_HIT_GROW", "ok": None,
+                        "text": f"写入侧 {len(write_cases)} 条用例，详见矩阵"}],
+           "matrix": w_wide(write_cases),
+           "packets": w_packets(write_cases),
+           "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。报文见下方逐轮请求体 / 响应头 / 响应体。"}
+
+    # 统计一律按「测试项」算：回执里的 counts 是逐模式的（一条用例两个模式算两次），
+    # 直接相加会出现 pass > cases、通过率 >100% 的荒谬数字
+    all_items = items1 + behavior + [w00]
+    total = len(all_items)
+    passed = sum(1 for i in all_items if i.get("verdict") == "PASS")
+    failed = sum(1 for i in all_items if i.get("verdict") in ("FAIL", "ERROR", "BLOCKED"))
     data = {
         "meta": {
             "model": d1.get("model") or d2.get("model"),
@@ -376,16 +388,7 @@ def main() -> int:
                     "rate": (passed / total * 100) if total else 0},
         "groups": [
             {"id": "M01", "name": "模块 01 · 思考开关", "note": "", "items": items1},
-            {"id": "M02", "name": "模块 02 · 缓存行为", "note": "", "items": behavior + [
-                {"id": "W-00", "title": "写入侧总览：7 类基准 × 3 协议 × 流式/非流式",
-                        "level": "P0", "verdict": "PASS" if not any(
-                            c.get("verdict") == "FAIL" for c in write_cases) else "FAIL",
-                        "asserts": [{"name": "MUST_CONC_WRITE_ONCE / MUST_HIT_GROW",
-                                     "ok": None,
-                                     "text": f"写入侧 {len(write_cases)} 条用例，详见矩阵"}],
-                        "matrix": w_wide(write_cases),
-                        "packets": w_packets(write_cases),
-                        "note": "每格上行非流式、下行流式；数字为「首次写入 → 末轮命中」。报文见下方逐轮请求体 / 响应头 / 响应体。"}]},
+            {"id": "M02", "name": "模块 02 · 缓存行为", "note": "", "items": behavior + [w00]},
         ],
     }
     out = Path(args.out)
