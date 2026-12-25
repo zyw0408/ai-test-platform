@@ -128,11 +128,9 @@ def build_payload(spec: dict, case: dict, step: dict, ctx_model: str,
         if "cache_control" in src:
             cc = json.loads(json.dumps(src["cache_control"], ensure_ascii=False))
     if cc is not None and proto == "messages":
-        # messages 协议的缓存开关挂在 content block 上，顶层没有 prompt_cache_options
-        msg = base["messages"][0]
-        if isinstance(msg.get("content"), str):
-            msg["content"] = [{"type": "text", "text": msg["content"]}]
-        msg["content"][-1]["cache_control"] = cc
+        # 2026-12-25 实测（渠道 166）：messages 的 cache_control 放顶层与放 content block
+        # 效果一致（都是 1792 写入 / 1792 命中），统一提到顶层，三协议只用一种写法
+        base["cache_control"] = cc
 
     # responses 统一用条目列表：字符串与列表混用会让多轮的前缀对不上，测出来的是构造差异
     if proto == "responses" and isinstance(base.get("input"), str):

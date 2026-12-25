@@ -78,12 +78,14 @@ def _pin(raw: str, channel: int) -> str:
     return "%s-%d" % (head, channel)
 
 
-def pinned_key_for_channel(channel: int) -> str:
-    from site_creds import resolve  # 工作区脚本，延迟导入避免自检时依赖
+def pinned_key_for_channel(channel: int, site: str = "cn") -> str:
+    from site_creds import normalize_site, resolve  # 工作区脚本，延迟导入避免自检时依赖
 
-    raw = resolve("cn", "token") or resolve("cn", "pat")
+    key = normalize_site(site)
+    raw = resolve(key, "token") or resolve(key, "pat")
     if not raw:
-        raise SystemExit("未配置站点令牌 PINDU_CN_TOKEN（.secrets/sites.env 或环境变量）")
+        raise SystemExit("未配置站点令牌 PINDU_%s_TOKEN（.secrets/sites.env 或环境变量）"
+                         % key.upper())
     return _pin(raw, channel)
 
 
@@ -402,6 +404,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="长输入无前缀 TTFT 探针")
     ap.add_argument("--url", default="https://pinducloud.com.cn/v1")
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--site", default="cn", help="站点：cn / global / video，决定 --pin-channel 用哪套令牌（默认 cn）")
     ap.add_argument("--pin-channel", type=int, default=0, help="渠道号，自动拼占位 Key")
     ap.add_argument("--key", default="", help="不推荐，优先用环境变量或 --pin-channel")
     ap.add_argument("--tokens", type=int, default=65536, help="目标输入 token 数")
@@ -455,7 +458,8 @@ def main(argv: list[str] | None = None) -> int:
         print("计量：首事件 TTFT / 首 reasoning / 首正文 TTFT / 总耗时 / cached_tokens")
         return 0
 
-    cfg["key"] = pinned_key_for_channel(args.pin_channel) if args.pin_channel else (args.key or key_from_env())
+    cfg["key"] = (pinned_key_for_channel(args.pin_channel, args.site)
+                  if args.pin_channel else (args.key or key_from_env()))
     if not cfg["key"]:
         print("缺凭据：用 --pin-channel <渠道号> 或设置 SUPPLIER_API_KEY", file=sys.stderr)
         return 2

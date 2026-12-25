@@ -392,6 +392,20 @@ def build(proto, sys_text, stream, include_usage, ttl=None, mode=None):
             }
         if THINKING_DISABLE:
             payload["thinking"] = {"type": "disabled"}
+        # 档位双挂：顶层 cache_control 与内容块 cache_control 同值各挂一处。
+        #
+        # 依据 2026-12-25 渠道 529（jdcloud kimi-k3.1-pro）十组矩阵实测：
+        #   · Kimi Messages **只认请求体顶层** 的 cache_control；内容块内的同名字段
+        #     一律被静默忽略——挂 ttl=1h 也只写 5m 桶，且完全不挂 cc 时同样写 5m，
+        #     证明块内字段零作用（不是"部分生效"）；未传顶层时按默认 5m 写入。
+        #   · 交叉双挂实测：顶层1h+块内5m → 写 1h；顶层5m+块内1h → 写 5m，
+        #     即块内既不能覆盖顶层也不会报 400。
+        #   · Anthropic 原生 Claude 两种位置都认（块内=显式断点，顶层=自动作用到
+        #     最后一个可缓存块），双挂合计 2 个断点，远低于 4 个上限。
+        # 故双挂可一次覆盖两种语义，调用方无需判断模型厂商。
+        # 反面教训：旧版只写块内，导致所有 Kimi 系渠道的 messages 1h 恒被判"降级"，
+        # 实为探针写在了 Kimi 明确规定不生效的位置。
+        payload["cache_control"] = dict(cc)
     elif proto == "responses":
         url = "%s/v1/responses" % GATEWAY
         h["Authorization"] = "Bearer __KEY__"
@@ -1131,6 +1145,10 @@ def self_test():
             ccs = [c for c in ccs if c]
             chk("messages 用 cache_control.ttl=5m 表达档位",
                 bool(ccs) and ccs[0].get("ttl") == "5m", str(ccs))
+            chk("messages 顶层也挂 cache_control.ttl=5m（Kimi 只认顶层，块内被忽略）",
+                (p.get("cache_control") or {}).get("type") == "ephemeral"
+                and (p.get("cache_control") or {}).get("ttl") == "5m",
+                str(p.get("cache_control")))
         else:
             chk("%s 请求体带 prompt_cache_options.ttl" % proto,
                 (p.get("prompt_cache_options") or {}).get("ttl") == "5m")

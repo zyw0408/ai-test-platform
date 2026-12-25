@@ -158,7 +158,9 @@ def build_request(proto, model, *, sys_text, user_text, stream,
             if ttl is not None:
                 ccv["ttl"] = ttl
         body = {"model": model,
-                "system": [{"type": "text", "text": sys_text, "cache_control": ccv}],
+                "system": [{"type": "text", "text": sys_text}],
+                # 2026-12-25 渠道 166 实测：顶层 cache_control 与块级等效，统一放顶层
+                "cache_control": ccv,
                 "messages": [{"role": "user", "content": user_text}],
                 "max_tokens": max_out or MAX_OUT["messages"],
                 "stream": bool(stream)}
@@ -1105,8 +1107,8 @@ def _ct_steps(case_):
                 body = json.loads(json.dumps(st["payload"]).replace(
                     "__SYS__", ct_sys(case_, st["sys"])))
             else:
-                body = {"system": [{"type": "text", "text": ct_sys(case_, st["sys"]),
-                                    "cache_control": st["cc"]}],
+                body = {"system": [{"type": "text", "text": ct_sys(case_, st["sys"])}],
+                        "cache_control": st["cc"],
                         "messages": [{"role": "user", "content": USER_TEXT}],
                         "max_tokens": MAX_OUT["messages"]}
             body.setdefault("model", "{{model}}")
@@ -1132,8 +1134,8 @@ def _ct_steps(case_):
                 for p in case_["protos"]:
                     if p == "messages":
                         pp[p] = {"model": "{{model}}",
-                                 "system": [{"type": "text", "text": sys_text,
-                                             "cache_control": ccv}],
+                                 "system": [{"type": "text", "text": sys_text}],
+                                 "cache_control": ccv,
                                  "messages": [{"role": "user", "content": USER_TEXT}],
                                  "max_tokens": MAX_OUT["messages"],
                                  "stream": False}
@@ -1336,10 +1338,8 @@ def validate_ct(catalog):
                     elif b.get("stream") not in (True, False):
                         errs.append("%s step %s protocolPayloads.%s.stream 必须是布尔值"
                                     % (n, s.get("id"), p))
-                    if p == "messages" and not any(
-                            isinstance(t, dict) and t.get("cache_control")
-                            for t in (b.get("system") or [])):
-                        errs.append("%s step %s protocolPayloads.messages 未带 cache_control"
+                    if p == "messages" and not b.get("cache_control"):
+                        errs.append("%s step %s protocolPayloads.messages 未带顶层 cache_control"
                                     "（messages 只认 cache_control，不带就等于没测缓存）"
                                     % (n, s.get("id")))
         pinned = any(s.get("payload") is not None or s.get("protocolPayloads") for s in steps)
@@ -1538,8 +1538,8 @@ def self_test():
             pp = s.get("protocolPayloads") or {}
             chk(bool(pp), "%s step %s 未生成 protocolPayloads" % (item["name"], s["id"]))
             mb = pp.get("messages") or {}
-            chk(any(t.get("cache_control") for t in (mb.get("system") or [])),
-                "%s step %s 的 messages 分支未带 cache_control" % (item["name"], s["id"]))
+            chk(bool(mb.get("cache_control")),
+                "%s step %s 的 messages 分支未带顶层 cache_control" % (item["name"], s["id"]))
             for p, b in pp.items():
                 chk(b.get("model") == "{{model}}", "%s step %s %s body 缺 {{model}}"
                     % (item["name"], s["id"], p))
@@ -1547,8 +1547,7 @@ def self_test():
                     % (item["name"], s["id"], p))
         # 反向：抽掉 messages 的 cache_control 必须被拦下
         broken = json.loads(json.dumps(item))
-        for t in broken["customSpec"]["steps"][0]["protocolPayloads"]["messages"]["system"]:
-            t.pop("cache_control", None)
+        broken["customSpec"]["steps"][0]["protocolPayloads"]["messages"].pop("cache_control", None)
         chk(bool(validate_ct({"items": [broken]})),
             "messages payload 缺 cache_control 未被拦下")
         # 反向：protocolPayloads 与 systemPrompt 并存必须被拦下
@@ -1564,8 +1563,8 @@ def self_test():
     _, h2, b2 = build_request("messages", "m", sys_text="S", user_text="U", stream=False,
                               ttl="1h")
     chk("prompt_cache_options" not in b2, "messages 不应发 prompt_cache_options")
-    chk(b2["system"][0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"},
-        "messages cache_control 构造错误")
+    chk(b2.get("cache_control") == {"type": "ephemeral", "ttl": "1h"},
+        "messages cache_control 未放顶层或构造错误")
     chk(h2.get("x-api-key") == "__KEY__", "messages 缺 x-api-key")
     _, _, b3 = build_request("responses", "m", sys_text="S", user_text="U", stream=False,
                              pco={"mode": None})

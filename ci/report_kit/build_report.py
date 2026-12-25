@@ -283,7 +283,7 @@ def item_html(it: dict) -> str:
     return "".join(parts)
 
 
-def build(data: dict, title: str) -> str:
+def build(data: dict, title: str, brand: str = "") -> str:
     meta = data.get("meta") or {}
     sm = dict(data.get("summary") or {})
     groups = data.get("groups") or []
@@ -349,7 +349,7 @@ def build(data: dict, title: str) -> str:
 <title>{esc(title)} · {esc(meta.get('model', ''))}</title>
 <style>{CSS_LIGHT}</style></head><body>
 <div class='topbar'>
-  <div class='left'><span class='brand'>品度云</span>
+  <div class='left'>{"<span class='brand'>" + esc(brand) + "</span>" if brand else ""}
     <span class='model'>{esc(meta.get('model') or '未指定模型')}</span>
     {f"<span class='ts'>渠道 {esc(meta['channel'])}</span>" if meta.get('channel') else ""}
   </div>
@@ -366,7 +366,7 @@ def build(data: dict, title: str) -> str:
   <aside class='nav'>{''.join(nav)}</aside>
   <main class='content'>{''.join(body)}</main>
 </div>
-<div class='foot'>品度云测试报告 · 单文件离线可查 · 由 pindu-test-report skill 生成</div>
+<div class='foot'>{'%s测试报告' % esc(brand) if brand else '测试报告'} · 单文件离线可查</div>
 <script>
 (function () {{
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
@@ -405,13 +405,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="品度云测试报告生成器")
     ap.add_argument("--data", required=True, help="报告 JSON")
     ap.add_argument("-o", "--out", required=True, help="输出 HTML")
-    ap.add_argument("--title", default="品度云测试")
+    ap.add_argument("--title", default="测试报告")
+    ap.add_argument("--brand", default="", help="顶栏品牌标记，留空则不显示")
     args = ap.parse_args()
 
     data = json.loads(Path(args.data).read_text(encoding="utf-8"))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(build(data, args.title), encoding="utf-8")
+    out.write_text(build(data, args.title, args.brand), encoding="utf-8")
     n = sum(len(g.get("items") or []) for g in data.get("groups") or [])
     print(f"HTML {out}  ({out.stat().st_size} B, 测试项 {n})")
     return 0

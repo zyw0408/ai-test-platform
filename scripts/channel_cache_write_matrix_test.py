@@ -75,9 +75,10 @@ def build_request(proto, stream, prompt, key):
                 "content": [{
                     "type": "text",
                     "text": prompt,
-                    "cache_control": {"type": "ephemeral"},
                 }],
             }],
+            # 顶层缓存开关（166 实测与块级等效，统一放顶层）
+            "cache_control": {"type": "ephemeral"},
             "max_tokens": 1,
             "thinking": {"type": "disabled"},
             "stream": stream,

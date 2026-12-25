@@ -145,16 +145,17 @@ def build_prompt(nonce, tier):
 def build_request(proto, stream, prompt, key, cache_control):
     if proto == "messages":
         path = "/v1/messages"
-        block = {"type": "text", "text": prompt}
-        if cache_control:
-            block["cache_control"] = cache_control
         body = {
             "model": MODEL,
-            "messages": [{"role": "user", "content": [block]}],
+            "messages": [{"role": "user", "content": [{"type": "text", "text": prompt}]}],
             "max_tokens": 1,
             "thinking": {"type": "disabled"},
             "stream": stream,
         }
+        # 2026-12-25 渠道 166（Moonshot 原厂）实测：顶层 cache_control 与块级等效，
+        # 统一放顶层，避免三协议三种位置
+        if cache_control:
+            body["cache_control"] = cache_control
         extra = f"x-api-key: {key}\r\nanthropic-version: 2023-06-01\r\n"
     elif proto == "responses":
         path = "/v1/responses"

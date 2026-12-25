@@ -23,6 +23,13 @@
     python scripts/space_body_ceiling_probe.py --channels 166 319 --dry-run
     python scripts/space_body_ceiling_probe.py --channels 166 319
     python scripts/space_body_ceiling_probe.py --channels 319 --mib 8,16,16.5,17,18
+    python scripts/space_body_ceiling_probe.py --channels 531 --model deepseek-v4.1-flash-1214 --path /v1/messages --mib 70
+
+协议
+----
+  --path 默认 /v1/chat/completions（OpenAI Chat）。传 /v1/messages 走 Anthropic
+  Messages：body 结构对本用例兼容（content 为字符串、max_tokens 必填已有），
+  仅额外补 anthropic-version 头。空格臂的 body 大小在两协议下同构。
 """
 from __future__ import annotations
 
@@ -121,12 +128,15 @@ def classify(text: str, status) -> str:
     return "其他"
 
 
-def post(url: str, key: str, body: bytes, timeout: float) -> dict:
+def post(url: str, key: str, body: bytes, timeout: float,
+         extra_headers: dict | None = None) -> dict:
     headers = {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + key,
         "User-Agent": "dsh-space-ceiling-probe",
     }
+    if extra_headers:
+        headers.update(extra_headers)
     out = {"status": None, "elapsed_s": None, "error": None, "usage": None,
            "cache_headers": {}, "raw_head": ""}
     raw, hdrs = "", {}
@@ -261,6 +271,8 @@ def main() -> int:
     ap.add_argument("--model", default=MODEL_DEFAULT)
     ap.add_argument("--mib", default=DEFAULT_MIB, help="空格体积梯度（MiB，逗号分隔）")
     ap.add_argument("--gateway", default=GATEWAY_DEFAULT)
+    ap.add_argument("--path", default="/v1/chat/completions",
+                    help="默认 /v1/chat/completions；/v1/messages 走 Anthropic Messages")
     ap.add_argument("--timeout", type=float, default=240.0)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--self-test", action="store_true")
@@ -285,7 +297,10 @@ def main() -> int:
     print("Key %s" % mask_key(raw_key))
     rows_all, summary = [], {}
     t_all = time.time()
-    url = args.gateway.rstrip("/") + "/v1/chat/completions"
+    path = args.path if args.path.startswith("/") else "/" + args.path
+    url = args.gateway.rstrip("/") + path
+    extra = ({"anthropic-version": "2023-06-01"} if "/messages" in path else {})
+    print("端点 POST %s%s" % (url, "（anthropic-version: 2023-06-01）" if extra else ""))
 
     for ch in args.channels:
         key = pinned_key(raw_key, ch)
@@ -298,10 +313,10 @@ def main() -> int:
             body = build_body(args.model, spaces)
             print("  [%5.1f MiB] body %,d 字节 ...".replace("%,d", "%d")
                   % (mib, len(body)), end=" ", flush=True)
-            r = post(url, key, body, args.timeout)
+            r = post(url, key, body, args.timeout, extra)
             pt = prompt_tokens_of(r)
             bpt = round(len(body) / pt, 2) if pt else None
-            rec = {"channel": ch, "mib": mib, "spaces": spaces,
+            rec = {"channel": ch, "path": path, "mib": mib, "spaces": spaces,
                    "body_bytes": len(body), "status": r.get("status"),
                    "elapsed_s": r.get("elapsed_s"), "prompt_tokens": pt,
                    "cached": cached_of(r), "bytes_per_token": bpt,
@@ -338,7 +353,7 @@ def main() -> int:
 
     dur = round(time.time() - t_all, 1)
     out = {"meta": {"suite": "纯空格梯度 · 请求体字节墙",
-                    "gateway": args.gateway, "model": args.model,
+                    "gateway": args.gateway, "path": path, "model": args.model,
                     "channels": args.channels, "mibs": mibs,
                     "started_at": time.strftime("%Y-%m-%d %H:%M:%S",
                                                 time.localtime(t_all)),
