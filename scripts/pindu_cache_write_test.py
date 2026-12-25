@@ -376,7 +376,7 @@ def build(proto, sys_text, stream, include_usage, ttl=None, mode=None):
             payload = {
                 "model": MODEL,
                 "messages": [{"role": "user", "content": [
-                    {"type": "text", "text": sys_text, "cache_control": cc},
+                    {"type": "text", "text": sys_text},
                     {"type": "text", "text": USER_TEXT},
                 ]}],
                 "max_tokens": max_out,
@@ -385,14 +385,15 @@ def build(proto, sys_text, stream, include_usage, ttl=None, mode=None):
         else:
             payload = {
                 "model": MODEL,
-                "system": [{"type": "text", "text": sys_text, "cache_control": cc}],
+                "system": [{"type": "text", "text": sys_text}],
                 "messages": [{"role": "user", "content": USER_TEXT}],
                 "max_tokens": max_out,
                 "stream": bool(stream),
             }
         if THINKING_DISABLE:
             payload["thinking"] = {"type": "disabled"}
-        # 档位双挂：顶层 cache_control 与内容块 cache_control 同值各挂一处。
+        # 只挂顶层：Kimi Messages 只认请求体顶层的 cache_control，块内字段零作用。
+        # （2026-12-25 复核：顶层与块级在 166 上写入/命中完全一致，块内去掉不影响结果）
         #
         # 依据 2026-12-25 渠道 529（jdcloud kimi-k3.1-pro）十组矩阵实测：
         #   · Kimi Messages **只认请求体顶层** 的 cache_control；内容块内的同名字段
@@ -1136,16 +1137,13 @@ def self_test():
             # 网关 Claude DTO 里没有这个键，发了会被静默丢弃（还会与 cache_control 双重控制）
             chk("messages 不携带 prompt_cache_options（非本协议字段）",
                 "prompt_cache_options" not in p)
-            ccs = [b.get("cache_control") for b in (p.get("system") or [])
-                   if isinstance(b, dict)]
+            blocks = [b for b in (p.get("system") or []) if isinstance(b, dict)]
             for m in (p.get("messages") or []):
                 if isinstance(m.get("content"), list):
-                    ccs += [b.get("cache_control") for b in m["content"]
-                            if isinstance(b, dict)]
-            ccs = [c for c in ccs if c]
-            chk("messages 用 cache_control.ttl=5m 表达档位",
-                bool(ccs) and ccs[0].get("ttl") == "5m", str(ccs))
-            chk("messages 顶层也挂 cache_control.ttl=5m（Kimi 只认顶层，块内被忽略）",
+                    blocks += [b for b in m["content"] if isinstance(b, dict)]
+            chk("messages 内容块里不再挂 cache_control（统一顶层）",
+                not any(b.get("cache_control") for b in blocks), str(blocks)[:120])
+            chk("messages 顶层挂 cache_control.ttl=5m（Kimi 只认顶层）",
                 (p.get("cache_control") or {}).get("type") == "ephemeral"
                 and (p.get("cache_control") or {}).get("ttl") == "5m",
                 str(p.get("cache_control")))
