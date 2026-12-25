@@ -368,6 +368,13 @@ def main() -> int:
 
     # 统计一律按「测试项」算：回执里的 counts 是逐模式的（一条用例两个模式算两次），
     # 直接相加会出现 pass > cases、通过率 >100% 的荒谬数字
+    mock1 = "127.0.0.1" in str(d1.get("base") or "")
+    mock2 = "127.0.0.1" in str(d2.get("base") or "")
+    for it in items1:
+        it["source"] = "mock" if mock1 else "real"
+    for it in behavior + [w00]:
+        it["source"] = "mock" if mock2 else "real"
+
     all_items = items1 + behavior + [w00]
     total = len(all_items)
     passed = sum(1 for i in all_items if i.get("verdict") == "PASS")
@@ -380,6 +387,8 @@ def main() -> int:
             "started": d1.get("started"),
             "elapsed_sec": round((d1.get("elapsed_sec") or 0) + (d2.get("elapsed_sec") or 0), 1),
             "generated": d1.get("finished") or d1.get("started"),
+            "mock_items": sum(1 for i in (items1 + behavior + [w00])
+                              if i.get("source") == "mock"),
             "note": args.title_note or ("模块 02 为模拟网关回执" if "127.0.0.1" in str(d2.get("base")) else ""),
         },
         "summary": {"cases": total, "pass": passed, "fail": failed,

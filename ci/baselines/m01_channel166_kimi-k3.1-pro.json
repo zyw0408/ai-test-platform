@@ -33,17 +33,17 @@
       "ns": {
         "low": {
           "think": true,
-          "rtok": 80,
+          "rtok": 141,
           "status_class": "2xx"
         },
         "high": {
           "think": true,
-          "rtok": 132,
+          "rtok": 333,
           "status_class": "2xx"
         },
         "max": {
           "think": true,
-          "rtok": 157,
+          "rtok": 164,
           "status_class": "2xx"
         }
       },
@@ -109,18 +109,18 @@
       "ns": {
         "status_class": "2xx",
         "think": true,
-        "text": true,
+        "text": false,
         "tools": 0,
-        "finish": "stop",
+        "finish": "length",
         "json_ok": null,
         "budget": 256
       },
       "s": {
         "status_class": "2xx",
         "think": true,
-        "text": false,
+        "text": true,
         "tools": 0,
-        "finish": "length",
+        "finish": "stop",
         "json_ok": null,
         "budget": 256
       }
@@ -509,17 +509,17 @@
       "ns": {
         "low": {
           "think": true,
-          "rtok": 139,
+          "rtok": 69,
           "status_class": "2xx"
         },
         "high": {
           "think": true,
-          "rtok": 182,
+          "rtok": 149,
           "status_class": "2xx"
         },
         "max": {
           "think": true,
-          "rtok": 238,
+          "rtok": 260,
           "status_class": "2xx"
         }
       },
@@ -665,7 +665,7 @@
       "ns": {
         "status_class": "2xx",
         "think": true,
-        "text": false,
+        "text": true,
         "tools": 1,
         "finish": "tool_calls",
         "json_ok": null,
@@ -674,7 +674,7 @@
       "s": {
         "status_class": "2xx",
         "think": true,
-        "text": false,
+        "text": true,
         "tools": 1,
         "finish": "tool_calls",
         "json_ok": null,
@@ -791,7 +791,7 @@
       "ns": {
         "status_class": "2xx",
         "think": true,
-        "text": false,
+        "text": true,
         "tools": 1,
         "finish": "tool_use",
         "json_ok": null,
@@ -800,7 +800,7 @@
       "s": {
         "status_class": "2xx",
         "think": true,
-        "text": true,
+        "text": false,
         "tools": 1,
         "finish": "tool_use",
         "json_ok": null,
@@ -811,7 +811,7 @@
       "ns": {
         "status_class": "2xx",
         "think": true,
-        "text": false,
+        "text": true,
         "tools": 1,
         "finish": "completed",
         "json_ok": null,
@@ -820,7 +820,7 @@
       "s": {
         "status_class": "2xx",
         "think": true,
-        "text": true,
+        "text": false,
         "tools": 1,
         "finish": "",
         "json_ok": null,
@@ -915,20 +915,112 @@
       "ns": {
         "status_class": "2xx",
         "think": true,
-        "text": false,
+        "text": true,
         "tools": 0,
-        "finish": "length",
+        "finish": "stop",
         "json_ok": null,
         "budget": 256
       },
       "s": {
         "status_class": "2xx",
         "think": true,
-        "text": true,
+        "text": false,
         "tools": 0,
-        "finish": "stop",
+        "finish": "length",
         "json_ok": null,
         "budget": 256
+      }
+    },
+    "M01-E01": {
+      "ns": {
+        "low": {
+          "think": true,
+          "rtok": 107,
+          "status_class": "2xx"
+        },
+        "medium": {
+          "think": true,
+          "rtok": 193,
+          "status_class": "2xx"
+        },
+        "high": {
+          "think": true,
+          "rtok": 280,
+          "status_class": "2xx"
+        },
+        "max": {
+          "think": true,
+          "rtok": 376,
+          "status_class": "2xx"
+        }
+      },
+      "s": {
+        "low": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "medium": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "high": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        },
+        "max": {
+          "think": true,
+          "rtok": 0,
+          "status_class": "2xx"
+        }
+      }
+    },
+    "M01-E02": {
+      "ns": {
+        "r1": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        },
+        "r2": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        }
+      },
+      "s": {
+        "r1": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        },
+        "r2": {
+          "think": true,
+          "rtok": null,
+          "status_class": "Nxx"
+        }
+      }
+    },
+    "M01-E03": {
+      "ns": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 0,
+        "finish": "length",
+        "json_ok": null,
+        "budget": 64
+      },
+      "s": {
+        "status_class": "2xx",
+        "think": true,
+        "text": false,
+        "tools": 0,
+        "finish": "length",
+        "json_ok": null,
+        "budget": 64
       }
     }
   }

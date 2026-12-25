@@ -188,9 +188,16 @@ def item_html(it: dict) -> str:
     v = it.get("verdict", "RECORD")
     vtxt, vtone = VERDICT.get(v, (v, "muted"))
     parts = [f"<article class='item' id='i-{esc(it.get('id'))}' data-item='{esc(it.get('id'))}'>"]
+    src = it.get("source")
+    src_tag = ""
+    if src == "mock":
+        src_tag = "<span class='src src-mock'>模拟网关</span>"
+    elif src == "real":
+        src_tag = "<span class='src src-real'>真渠道</span>"
     parts.append("<div class='item-h'>"
                  f"<span class='id'>{esc(it.get('id'))}</span>"
                  f"<span class='t'>{esc(it.get('title', ''))}</span>"
+                 f"{src_tag}"
                  "<span class='sp'></span>")
     meta = it.get("meta") or {}
     bits = []
@@ -347,7 +354,11 @@ def build(data: dict, title: str, brand: str = "") -> str:
     return f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>{esc(title)} · {esc(meta.get('model', ''))}</title>
-<style>{CSS_LIGHT}</style></head><body>
+<style>
+.src{{font-size:11px;padding:1px 6px;border-radius:4px;margin-left:8px;border:1px solid}}
+.src-mock{{color:#92400e;background:#fef3c7;border-color:#fcd34d}}
+.src-real{{color:#065f46;background:#d1fae5;border-color:#6ee7b7}}
+{CSS_LIGHT}</style></head><body>
 <div class='topbar'>
   <div class='left'>{"<span class='brand'>" + esc(brand) + "</span>" if brand else ""}
     <span class='model'>{esc(meta.get('model') or '未指定模型')}</span>
